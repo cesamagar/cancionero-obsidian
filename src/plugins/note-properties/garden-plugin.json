@@ -1,0 +1,23 @@
+{
+  "id": "note-properties",
+  "name": "Note Properties",
+  "version": "1.0.0",
+  "description": "Displays selected YAML properties at the top of published notes.",
+  "author": "Cesar Samaniego",
+  "hooks": "index.js",
+  "slots": {
+    "notes.header": "templates/properties.njk"
+  },
+  "styles": ["styles/note-properties.scss"],
+  "noteSettings": ["dgShowProperties"],
+  "settings": [
+    {
+      "key": "fields",
+      "name": "Visible properties",
+      "description": "Comma-separated YAML property names to display, in order. Use * to show every non-empty property except internal Digital Garden fields and Letra.",
+      "type": "text",
+      "default": "Autor,Ámbito,Tiempo-Litúrgico,Tipo-Archivo,Idioma,Tonalidad,Capo,CitaBiblia,Grabación,Tutorial-Canto,Link-Acordes,Archivos,BPM,Compás,Duración",
+      "env": "NOTE_PROPERTIES_FIELDS"
+    }
+  ]
+}

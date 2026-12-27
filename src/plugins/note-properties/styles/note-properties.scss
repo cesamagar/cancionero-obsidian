@@ -1,0 +1,44 @@
+.note-properties {
+  margin: 1rem 0 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.3));
+  border-radius: 12px;
+  background: var(--background-secondary, rgba(128, 128, 128, 0.08));
+}
+
+.note-properties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.65rem 1.25rem;
+  margin: 0;
+}
+
+.note-properties-row {
+  min-width: 0;
+}
+
+.note-properties-row dt {
+  margin: 0 0 0.15rem;
+  color: var(--text-muted, inherit);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.note-properties-row dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.note-properties-row a {
+  color: var(--text-accent, var(--interactive-accent, currentColor));
+}
+
+@media print {
+  .note-properties {
+    break-inside: avoid;
+  }
+}
