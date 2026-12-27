@@ -22,6 +22,13 @@ views:
     order:
       - file.name
       - Autor
+  - type: table
+    name: Todo 2
+    order:
+      - file.name
+      - Autor
+      - Tiempo-Litúrgico
+      - Ámbito
 
 ```
 
