@@ -1,19 +1,13 @@
-const DEFAULT_FIELDS = [
-  "Autor",
-  "Idioma",
-  "Tonalidad",
-  "Capo",
-  "BPM",
-  "Compás",
-  "Duración",
-  "Grabación",
-  "Tutorial-Canto",
-  "Tipo-Archivo",
-  "Archivos",
-  "Tiempo-Litúrgico",
-  "Ámbito",
-  "CitaBiblia",
+const DEFAULT_FIELD_ROWS = [
+  ["Autor", "Idioma"],
+  ["Tonalidad", "Capo"],
+  ["BPM", "Compás", "Duración"],
+  ["Grabación", "Tutorial-Canto"],
+  ["Tipo-Archivo", "Archivos"],
+  ["Tiempo-Litúrgico", "Ámbito", "CitaBiblia"],
 ];
+
+const DEFAULT_FIELDS = DEFAULT_FIELD_ROWS.flat();
 
 const FIELD_LABELS = {
   citabiblia: "Cita Biblia",
@@ -65,60 +59,94 @@ function toItems(value) {
   });
 }
 
-function parseFields(fields) {
+function defaultFieldRows() {
+  return DEFAULT_FIELD_ROWS.map((row) => row.slice());
+}
+
+function parseFieldRows(fields) {
   if (fields === undefined || fields === null) {
     fields = process.env.NOTE_PROPERTIES_FIELDS;
   }
   if (fields === undefined || fields === null || fields === "") {
-    return DEFAULT_FIELDS.slice();
+    return defaultFieldRows();
   }
   if (Array.isArray(fields)) {
-    return fields.map(String).map((field) => field.trim()).filter(Boolean);
+    if (fields.length === 0) return defaultFieldRows();
+    if (fields.every(Array.isArray)) {
+      const rows = fields
+        .map((row) => row.map(String).map((field) => field.trim()).filter(Boolean))
+        .filter((row) => row.length > 0);
+      return rows.length > 0 ? rows : defaultFieldRows();
+    }
+    const row = fields.map(String).map((field) => field.trim()).filter(Boolean);
+    return row.length > 0 ? [row] : defaultFieldRows();
   }
   if (typeof fields === "string") {
     const trimmed = fields.trim();
-    if (!trimmed) return DEFAULT_FIELDS.slice();
+    if (!trimmed) return defaultFieldRows();
     if (trimmed === "*") return "*";
-    return trimmed
-      .split(",")
-      .map((field) => field.trim())
-      .filter(Boolean);
+    const rows = trimmed
+      .split("|")
+      .map((row) =>
+        row
+          .split(",")
+          .map((field) => field.trim())
+          .filter(Boolean)
+      )
+      .filter((row) => row.length > 0);
+    return rows.length > 0 ? rows : defaultFieldRows();
   }
-  return DEFAULT_FIELDS.slice();
+  return defaultFieldRows();
 }
 
-function visibleProperties(noteProps, fields) {
+function parseFields(fields) {
+  const rows = parseFieldRows(fields);
+  return rows === "*" ? "*" : rows.flat();
+}
+
+function visiblePropertyGroups(noteProps, fields) {
   if (!noteProps || typeof noteProps !== "object" || Array.isArray(noteProps)) {
     return [];
   }
 
-  const parsed = parseFields(fields);
-  const keys = parsed === "*" ? Object.keys(noteProps) : parsed;
+  const parsedRows = parseFieldRows(fields);
+  const rows =
+    parsedRows === "*" ? [Object.keys(noteProps)] : parsedRows;
   const byNormalized = new Map(
     Object.keys(noteProps).map((key) => [normalizeKey(key), key])
   );
   const seen = new Set();
-  const rows = [];
+  const groups = [];
 
-  for (const requested of keys) {
-    const actual = byNormalized.get(normalizeKey(requested));
-    if (!actual) continue;
+  for (const rowFields of rows) {
+    const group = [];
 
-    const normalized = normalizeKey(actual);
-    if (seen.has(normalized) || isSystemKey(actual)) continue;
-    seen.add(normalized);
+    for (const requested of rowFields) {
+      const actual = byNormalized.get(normalizeKey(requested));
+      if (!actual) continue;
 
-    const items = toItems(noteProps[actual]);
-    if (items.length === 0) continue;
+      const normalized = normalizeKey(actual);
+      if (seen.has(normalized) || isSystemKey(actual)) continue;
+      seen.add(normalized);
 
-    rows.push({
-      key: actual,
-      label: labelFor(actual),
-      items,
-    });
+      const items = toItems(noteProps[actual]);
+      if (items.length === 0) continue;
+
+      group.push({
+        key: actual,
+        label: labelFor(actual),
+        items,
+      });
+    }
+
+    if (group.length > 0) groups.push(group);
   }
 
-  return rows;
+  return groups;
+}
+
+function visibleProperties(noteProps, fields) {
+  return visiblePropertyGroups(noteProps, fields).flat();
 }
 
 function searchableProperties(noteProps, fields) {
@@ -128,8 +156,11 @@ function searchableProperties(noteProps, fields) {
 }
 
 module.exports = {
+  DEFAULT_FIELD_ROWS,
   DEFAULT_FIELDS,
+  parseFieldRows,
   parseFields,
+  visiblePropertyGroups,
   visibleProperties,
   searchableProperties,
 };

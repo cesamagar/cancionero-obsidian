@@ -1,22 +1,26 @@
-{% set properties = noteProps | visibleNoteProperties(pluginSettings.fields) %}
-{% if settings.dgShowProperties != false and properties.length > 0 %}
+{% set propertyGroups = noteProps | visibleNotePropertyGroups(pluginSettings.fields) %}
+{% if settings.dgShowProperties != false and propertyGroups.length > 0 %}
 <section class="note-properties" aria-label="Propiedades de la nota">
-  <dl class="note-properties-grid">
-    {% for property in properties %}
-    <div class="note-properties-row">
-      <dt>{{ property.label }}</dt>
-      <dd>
-        {%- for item in property.items -%}
-          {%- if item.isLink -%}
-            <a href="{{ item.href }}" target="_blank" rel="noopener noreferrer">{{ item.text }}</a>
-          {%- else -%}
-            {{ item.text }}
-          {%- endif -%}
-          {%- if not loop.last %}, {% endif -%}
-        {%- endfor -%}
-      </dd>
-    </div>
+  <div class="note-properties-groups">
+    {% for group in propertyGroups %}
+    <dl class="note-properties-group">
+      {% for property in group %}
+      <div class="note-properties-item">
+        <dt>{{ property.label }}</dt>
+        <dd>
+          {%- for item in property.items -%}
+            {%- if item.isLink -%}
+              <a href="{{ item.href }}" target="_blank" rel="noopener noreferrer">{{ item.text }}</a>
+            {%- else -%}
+              {{ item.text }}
+            {%- endif -%}
+            {%- if not loop.last %}, {% endif -%}
+          {%- endfor -%}
+        </dd>
+      </div>
+      {% endfor %}
+    </dl>
     {% endfor %}
-  </dl>
+  </div>
 </section>
 {% endif %}

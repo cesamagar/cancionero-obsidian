@@ -4,8 +4,10 @@ import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 const {
   visibleProperties,
+  visiblePropertyGroups,
   searchableProperties,
   parseFields,
+  parseFieldRows,
 } = require("../noteProperties");
 
 const NOTE = {
@@ -76,7 +78,19 @@ describe("noteProperties", () => {
     ).toBe(false);
   });
 
-  it("skips empty values and null properties", () => {
+  it("groups the default allowlist into rows", () => {
+    const groups = visiblePropertyGroups(NOTE);
+    expect(groups.map((group) => group.map((row) => row.key))).toEqual([
+      ["Autor", "Idioma"],
+      ["Tonalidad", "Capo"],
+      ["BPM", "Compás", "Duración"],
+      ["Grabación", "Tutorial-Canto"],
+      ["Tipo-Archivo", "Archivos"],
+      ["Tiempo-Litúrgico", "Ámbito", "CitaBiblia"],
+    ]);
+  });
+
+  it("skips empty values and omits empty groups", () => {
     const rows = visibleProperties({
       Autor: "Ain Karem",
       BPM: null,
@@ -86,10 +100,32 @@ describe("noteProperties", () => {
       CitaBiblia: "   ",
     });
     expect(rows.map((row) => row.key)).toEqual(["Autor"]);
+
+    const groups = visiblePropertyGroups({
+      Autor: "Ain Karem",
+      BPM: null,
+      Compás: "",
+      Duración: "",
+      Grabación: "https://example.com/video",
+      Ámbito: "",
+    });
+    expect(groups.map((group) => group.map((row) => row.key))).toEqual([
+      ["Autor"],
+      ["Grabación"],
+    ]);
   });
 
-  it("supports custom comma-separated and wildcard allowlists", () => {
+  it("supports custom comma-separated, row-separated and wildcard allowlists", () => {
     expect(parseFields(" Autor , ambito , ")).toEqual(["Autor", "ambito"]);
+    expect(parseFieldRows(" Autor, Idioma | Tonalidad ")).toEqual([
+      ["Autor", "Idioma"],
+      ["Tonalidad"],
+    ]);
+    expect(parseFields("Autor,Idioma|Tonalidad")).toEqual([
+      "Autor",
+      "Idioma",
+      "Tonalidad",
+    ]);
     expect(parseFields("*")).toBe("*");
 
     expect(visibleProperties(NOTE, "autor, ambito, missing").map((row) => row.key)).toEqual([

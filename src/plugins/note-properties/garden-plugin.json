@@ -14,9 +14,9 @@
     {
       "key": "fields",
       "name": "Visible properties",
-      "description": "Comma-separated YAML property names to display, in order. Use * to show every non-empty property except internal Digital Garden fields and Letra.",
+      "description": "Rows separated by |, with YAML property names in each row separated by commas and displayed in order. Use * to show every non-empty property except internal Digital Garden fields and Letra.",
       "type": "text",
-      "default": "Autor,Idioma,Tonalidad,Capo,BPM,Compás,Duración,Grabación,Tutorial-Canto,Tipo-Archivo,Archivos,Tiempo-Litúrgico,Ámbito,CitaBiblia",
+      "default": "Autor,Idioma|Tonalidad,Capo|BPM,Compás,Duración|Grabación,Tutorial-Canto|Tipo-Archivo,Archivos|Tiempo-Litúrgico,Ámbito,CitaBiblia",
       "env": "NOTE_PROPERTIES_FIELDS"
     }
   ]
