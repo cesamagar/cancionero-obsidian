@@ -12,9 +12,9 @@
 }
 
 .note-properties-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
   gap: 0.65rem 1.25rem;
   margin: 0;
   padding: 0.7rem 0;
@@ -31,7 +31,6 @@
 }
 
 .note-properties-item {
-  flex: 1 1 140px;
   min-width: 0;
 }
 
@@ -53,6 +52,12 @@
 
 .note-properties-item a {
   color: var(--text-accent, var(--interactive-accent, currentColor));
+}
+
+@media (max-width: 640px) {
+  .note-properties-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media print {
