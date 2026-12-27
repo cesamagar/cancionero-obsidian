@@ -96,11 +96,11 @@
 }
 
 .chordpro-output .chord {
-  min-height: 1.25em;
+  min-height: 1.35em;
   color: var(--interactive-accent, #8b5cf6);
   font-size: 0.82em;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.35;
   white-space: pre;
 }
 
@@ -109,7 +109,7 @@
 }
 
 .chordpro-output .lyrics {
-  line-height: 1.5;
+  line-height: 1.65;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
