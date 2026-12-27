@@ -18,6 +18,14 @@
       "type": "text",
       "default": "Autor,Idioma|Tonalidad,Capo|BPM,Compás,Duración|Grabación,Tutorial-Canto|Tipo-Archivo,Archivos|Tiempo-Litúrgico,Ámbito,CitaBiblia",
       "env": "NOTE_PROPERTIES_FIELDS"
+    },
+    {
+      "key": "showEmpty",
+      "name": "Show empty properties",
+      "description": "Show configured properties even when they have no value.",
+      "type": "boolean",
+      "default": true,
+      "env": "NOTE_PROPERTIES_SHOW_EMPTY"
     }
   ]
 }

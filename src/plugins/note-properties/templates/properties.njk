@@ -1,4 +1,4 @@
-{% set propertyGroups = noteProps | visibleNotePropertyGroups(pluginSettings.fields) %}
+{% set propertyGroups = noteProps | visibleNotePropertyGroups(pluginSettings.fields, pluginSettings.showEmpty) %}
 {% if settings.dgShowProperties != false and propertyGroups.length > 0 %}
 <section class="note-properties" aria-label="Propiedades de la nota">
   <div class="note-properties-groups">

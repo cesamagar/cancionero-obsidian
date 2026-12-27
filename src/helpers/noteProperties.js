@@ -117,14 +117,14 @@ function parseFields(fields) {
   return rows === "*" ? "*" : rows.flat();
 }
 
-function visiblePropertyGroups(noteProps, fields) {
+function visiblePropertyGroups(noteProps, fields, showEmpty = true) {
   if (!noteProps || typeof noteProps !== "object" || Array.isArray(noteProps)) {
     return [];
   }
 
   const parsedRows = parseFieldRows(fields);
-  const rows =
-    parsedRows === "*" ? [Object.keys(noteProps)] : parsedRows;
+  const isWildcard = parsedRows === "*";
+  const rows = isWildcard ? [Object.keys(noteProps)] : parsedRows;
   const byNormalized = new Map(
     Object.keys(noteProps).map((key) => [normalizeKey(key), key])
   );
@@ -136,18 +136,20 @@ function visiblePropertyGroups(noteProps, fields) {
 
     for (const requested of rowFields) {
       const actual = byNormalized.get(normalizeKey(requested));
-      if (!actual) continue;
+      const key = actual || requested;
+      if (!actual && isWildcard) continue;
+      if (!actual && isSystemKey(requested)) continue;
 
-      const normalized = normalizeKey(actual);
-      if (seen.has(normalized) || isSystemKey(actual)) continue;
+      const normalized = normalizeKey(key);
+      if (seen.has(normalized) || isSystemKey(key)) continue;
       seen.add(normalized);
 
-      const items = toItems(noteProps[actual]);
-      if (items.length === 0) continue;
+      const items = actual ? toItems(noteProps[actual]) : [];
+      if (!showEmpty && items.length === 0) continue;
 
       group.push({
-        key: actual,
-        label: labelFor(actual),
+        key,
+        label: labelFor(key),
         items,
       });
     }
@@ -158,12 +160,14 @@ function visiblePropertyGroups(noteProps, fields) {
   return groups;
 }
 
-function visibleProperties(noteProps, fields) {
-  return visiblePropertyGroups(noteProps, fields).flat();
+function visibleProperties(noteProps, fields, showEmpty = true) {
+  return visiblePropertyGroups(noteProps, fields, showEmpty).flat();
 }
 
 function searchableProperties(noteProps, fields) {
-  return visibleProperties(noteProps, fields)
+  return visiblePropertyGroups(noteProps, fields)
+    .flat()
+    .filter((row) => row.items.length > 0)
     .map((row) => `${row.label}: ${row.items.map((item) => item.text).join(", ")}`)
     .join(" ");
 }

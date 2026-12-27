@@ -12,8 +12,8 @@ module.exports = {
     });
     eleventyConfig.addFilter(
       "visibleNotePropertyGroups",
-      function (noteProps, fields) {
-        return visiblePropertyGroups(noteProps, fields);
+      function (noteProps, fields, showEmpty) {
+        return visiblePropertyGroups(noteProps, fields, showEmpty);
       }
     );
   },

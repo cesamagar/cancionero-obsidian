@@ -3,6 +3,7 @@ import { createRequire } from "module";
 
 const require = createRequire(import.meta.url);
 const {
+  DEFAULT_FIELDS,
   visibleProperties,
   visiblePropertyGroups,
   searchableProperties,
@@ -90,25 +91,61 @@ describe("noteProperties", () => {
     ]);
   });
 
-  it("skips empty values and omits empty groups", () => {
-    const rows = visibleProperties({
+  it("shows configured properties and groups even when empty", () => {
+    const data = {
       Autor: "Ain Karem",
       BPM: null,
       Compás: "",
       Duración: [],
       Archivos: ["", null],
       CitaBiblia: "   ",
-    });
-    expect(rows.map((row) => row.key)).toEqual(["Autor"]);
+    };
+    const rows = visibleProperties(data);
 
-    const groups = visiblePropertyGroups({
-      Autor: "Ain Karem",
-      BPM: null,
-      Compás: "",
-      Duración: "",
-      Grabación: "https://example.com/video",
-      Ámbito: "",
-    });
+    expect(rows.map((row) => row.key)).toEqual(DEFAULT_FIELDS);
+    expect(rows.find((row) => row.key === "Autor").items.map((item) => item.text)).toEqual([
+      "Ain Karem",
+    ]);
+    for (const key of [
+      "Idioma",
+      "BPM",
+      "Compás",
+      "Duración",
+      "Grabación",
+      "Tutorial-Canto",
+      "Archivos",
+      "Tiempo-Litúrgico",
+      "Ámbito",
+      "CitaBiblia",
+    ]) {
+      expect(rows.find((row) => row.key === key).items).toEqual([]);
+    }
+
+    const groups = visiblePropertyGroups(data);
+    expect(groups.map((group) => group.map((row) => row.key))).toEqual([
+      ["Autor", "Idioma"],
+      ["Tonalidad", "Capo"],
+      ["BPM", "Compás", "Duración"],
+      ["Grabación", "Tutorial-Canto"],
+      ["Tipo-Archivo", "Archivos"],
+      ["Tiempo-Litúrgico", "Ámbito", "CitaBiblia"],
+    ]);
+    expect(searchableProperties(data)).toBe("Autor: Ain Karem");
+  });
+
+  it("can omit empty fields when showEmpty is false", () => {
+    const groups = visiblePropertyGroups(
+      {
+        Autor: "Ain Karem",
+        BPM: null,
+        Compás: "",
+        Duración: "",
+        Grabación: "https://example.com/video",
+        Ámbito: "",
+      },
+      undefined,
+      false
+    );
     expect(groups.map((group) => group.map((row) => row.key))).toEqual([
       ["Autor"],
       ["Grabación"],
@@ -131,6 +168,7 @@ describe("noteProperties", () => {
     expect(visibleProperties(NOTE, "autor, ambito, missing").map((row) => row.key)).toEqual([
       "Autor",
       "Ámbito",
+      "missing",
     ]);
 
     const all = visibleProperties(NOTE, "*").map((row) => row.key);
@@ -167,7 +205,7 @@ describe("noteProperties", () => {
     });
     expect(byKey.Capo.items[0].text).toBe("0");
     expect(byKey.BPM.items[0].text).toBe("false");
-    expect(byKey.Vacío).toBeUndefined();
+    expect(byKey.Vacío.items).toEqual([]);
     expect(byKey.Lista.items.map((item) => item.text)).toEqual(["A", "B"]);
   });
 
