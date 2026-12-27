@@ -86,6 +86,24 @@ describe("chordpro plugin", () => {
 		);
 	});
 
+	it("exposes chorus paragraphs for section styling", () => {
+		const library = loadChordSheetBundle();
+		const source = [
+			"{start_of_verse}",
+			"[G]Verso",
+			"{end_of_verse}",
+			"",
+			"{start_of_chorus}",
+			"[C]Estribillo",
+			"{end_of_chorus}",
+		].join("\n");
+		const song = new library.ChordProParser().parse(source);
+		const html = new library.HtmlDivFormatter().format(song);
+
+		expect(html).toContain('<div class="paragraph verse">');
+		expect(html).toContain('<div class="paragraph chorus">');
+	});
+
 	it("vendored bundle parses, formats and transposes chords", () => {
 		const library = loadChordSheetBundle();
 

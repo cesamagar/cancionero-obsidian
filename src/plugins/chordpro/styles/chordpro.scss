@@ -64,11 +64,15 @@
 }
 
 .chordpro-output .paragraph {
-  margin-bottom: 1.1rem;
+  margin-bottom: 2rem;
 }
 
 .chordpro-output .paragraph:last-child {
   margin-bottom: 0;
+}
+
+.chordpro-output .paragraph.chorus {
+  font-weight: 700;
 }
 
 .chordpro-output .row {
