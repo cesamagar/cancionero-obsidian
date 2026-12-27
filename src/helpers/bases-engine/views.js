@@ -283,9 +283,14 @@ function formatCellValue(value, column, row) {
 				return `<a href="/404" class="internal-link is-unresolved">${escapeHtml(decodeURIComponent(slug))}</a>`;
 			}
 			if (typeof item === "string" && !item.startsWith("/") && item.includes("/")) {
-				// Non-URL path with slashes (e.g. raw wikilink stem like "04 - PERMANENT/Note Name") — dead link
-				const slug = item.split("/").pop().replace(/\.md$/, "") || item;
-				return `<a href="/404" class="internal-link is-unresolved">${escapeHtml(slug)}</a>`;
+				// Raw slash-separated note path (e.g. "04 - PERMANENT/Note Name")
+				// only becomes a link when it resolves to a published note;
+				// ordinary values such as "Misa/Entrada" stay plain text.
+				const resolved = noteIndex ? noteIndex.resolve(item) : null;
+				if (resolved) {
+					return `<a href="${escapeHtml(resolved.url)}" class="internal-link">${escapeHtml(resolved.title)}</a>`;
+				}
+				return escapeHtml(String(item));
 			}
 			return escapeHtml(String(item));
 		}).join(", ");

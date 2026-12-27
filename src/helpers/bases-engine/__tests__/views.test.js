@@ -1065,6 +1065,23 @@ describe("renderViews", () => {
 				'class="internal-link is-unresolved">Missing Person</a>',
 			);
 		});
+
+		it("renders slash-separated array values as plain text when they are not notes", () => {
+			const result = renderWithNotes({
+				Ámbito: ["Misa/Entrada", "Misa/Aleluya"],
+			});
+			expect(result).toContain("<td>Misa/Entrada, Misa/Aleluya</td>");
+			expect(result).not.toContain("is-unresolved");
+		});
+
+		it("resolves raw slash-separated note paths inside arrays", () => {
+			const result = renderWithNotes({
+				authors: ["06 Assets/Lyrics/Artists/David Berman"],
+			});
+			expect(result).toContain(
+				'<a href="/06 Assets/Lyrics/Artists/David Berman/" class="internal-link">David Berman</a>',
+			);
+		});
 	});
 });
 
