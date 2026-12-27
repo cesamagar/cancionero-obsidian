@@ -72,7 +72,13 @@
 }
 
 .chordpro-output .paragraph.chorus {
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--interactive-accent, #8b5cf6);
   font-weight: 700;
+}
+
+.chordpro-output .paragraph.chorus .chord {
+  font-weight: 800;
 }
 
 .chordpro-output .row {
