@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/a-la-tarde-te-examinaran-en-el-amor/","dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":null,"tags":null,"Enlace":null,"Creado":"2026-01-18T10:55:00"}}
+{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":null,"tags":null,"Enlace":null,"Creado":"2026-01-18T10:55:00","dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/a-la-tarde-te-examinaran-en-el-amor/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":null,"tags":null,"Enlace":null,"Creado":"2026-01-18T10:55:00"}}
 ---
 
 

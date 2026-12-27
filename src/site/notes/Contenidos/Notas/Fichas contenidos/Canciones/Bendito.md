@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/bendito/","dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":null,"tags":null,"Enlace":null}}
+{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":null,"tags":null,"Enlace":null,"dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/bendito/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":null,"tags":null,"Enlace":null}}
 ---
 
 ## Acordes

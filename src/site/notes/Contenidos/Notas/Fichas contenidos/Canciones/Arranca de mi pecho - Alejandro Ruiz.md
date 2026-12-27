@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/arranca-de-mi-pecho-alejandro-ruiz/","tags":["CitaBiblia/Ez/36/26","carisma/renovación-carismática","oración/musical/alabanza"],"dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["Alejandro Ruiz"],"tags":["CitaBiblia/Ez/36/26","carisma/renovación-carismática","oración/musical/alabanza"],"Enlace":"https://www.youtube.com/watch?time_continue=24&v=2kRp2Xp903c&embeds_referring_euri=https%3A%2F%2Ftealabamos.com%2F&source_ve_path=MjM4NTE"}}
+{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["Alejandro Ruiz"],"tags":["CitaBiblia/Ez/36/26","carisma/renovación-carismática","oración/musical/alabanza"],"Enlace":"https://www.youtube.com/watch?time_continue=24&v=2kRp2Xp903c&embeds_referring_euri=https%3A%2F%2Ftealabamos.com%2F&source_ve_path=MjM4NTE","dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/arranca-de-mi-pecho-alejandro-ruiz/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["Alejandro Ruiz"],"tags":["CitaBiblia/Ez/36/26","carisma/renovación-carismática","oración/musical/alabanza"],"Enlace":"https://www.youtube.com/watch?time_continue=24&v=2kRp2Xp903c&embeds_referring_euri=https%3A%2F%2Ftealabamos.com%2F&source_ve_path=MjM4NTE"}}
 ---
 
 

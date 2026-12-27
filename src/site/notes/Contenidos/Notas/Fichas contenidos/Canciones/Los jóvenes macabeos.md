@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/los-jovenes-macabeos/","tags":["pasión","martirio","verdad","constancia","cristianismo"],"dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["[[Hermana Clare Crockett]]"],"tags":["pasión","martirio","verdad","constancia","cristianismo"],"Enlace":"https://www.youtube.com/watch?v=d8nfiZK8Zmg"}}
+{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["[[Hermana Clare Crockett]]"],"tags":["pasión","martirio","verdad","constancia","cristianismo"],"Enlace":"https://www.youtube.com/watch?v=d8nfiZK8Zmg","dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/los-jovenes-macabeos/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["[[Hermana Clare Crockett]]"],"tags":["pasión","martirio","verdad","constancia","cristianismo"],"Enlace":"https://www.youtube.com/watch?v=d8nfiZK8Zmg"}}
 ---
 
 ---

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/por-amor-ain-karem/","tags":["Espiritualidad","cristianismo"],"dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["[[Ain Karem]]"],"tags":["Espiritualidad","cristianismo"],"Enlace":"https://www.youtube.com/watch?v=02Gg55dWUYo"}}
+{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["[[Ain Karem]]"],"tags":["Espiritualidad","cristianismo"],"Enlace":"https://www.youtube.com/watch?v=02Gg55dWUYo","dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/por-amor-ain-karem/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["[[Ain Karem]]"],"tags":["Espiritualidad","cristianismo"],"Enlace":"https://www.youtube.com/watch?v=02Gg55dWUYo"}}
 ---
 
 ---

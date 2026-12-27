@@ -1,10 +1,8 @@
 ---
-{"dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/en-ti-ain-karem/","tags":["cristianismo","Espiritualidad"],"dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["[[Ain Karem]]"],"tags":["cristianismo","Espiritualidad"],"Enlace":"https://www.youtube.com/watch?v=iTZOo_q1KA0"}}
+{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["[[Ain Karem]]"],"tags":["cristianismo","Espiritualidad"],"Enlace":"https://www.youtube.com/watch?v=iTZOo_q1KA0","dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/en-ti-ain-karem/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["[[Ain Karem]]"],"tags":["cristianismo","Espiritualidad"],"Enlace":"https://www.youtube.com/watch?v=iTZOo_q1KA0"}}
 ---
 
----
-# En ti - Ain Karem
----
+
 <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/iTZOo_q1KA0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ---

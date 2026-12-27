@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/mira-a-la-estrella-emmanuel-music-espanol/","tags":["María","virgen","estrella","oración"],"dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["Emmanuel Music Español","[[San Bernardo de Claraval]]"],"tags":["María","virgen","estrella","oración"],"Enlace":"https://www.youtube.com/watch?v=uGTk2kzY7m0"}}
+{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["Emmanuel Music Español","[[San Bernardo de Claraval]]"],"tags":["María","virgen","estrella","oración"],"Enlace":"https://www.youtube.com/watch?v=uGTk2kzY7m0","dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/mira-a-la-estrella-emmanuel-music-espanol/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["Emmanuel Music Español","[[San Bernardo de Claraval]]"],"tags":["María","virgen","estrella","oración"],"Enlace":"https://www.youtube.com/watch?v=uGTk2kzY7m0"}}
 ---
 
 

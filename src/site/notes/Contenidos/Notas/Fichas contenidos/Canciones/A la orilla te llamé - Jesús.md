@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/a-la-orilla-te-llame-jesus/","tags":["acordes","Espiritualidad","Bartimeo","fe","CitaBiblia/Mc/10/46-52","CitaBiblia/Mt/20/29-34","CitaBiblia/Lc/18/35-43"],"dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["Jesús novicio 24-25"],"tags":["acordes","Espiritualidad","Bartimeo","fe","CitaBiblia/Mc/10/46-52","CitaBiblia/Mt/20/29-34","CitaBiblia/Lc/18/35-43"]}}
+{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["Jesús novicio 24-25"],"tags":["acordes","Espiritualidad","Bartimeo","fe","CitaBiblia/Mc/10/46-52","CitaBiblia/Mt/20/29-34","CitaBiblia/Lc/18/35-43"],"dg-publish":true,"permalink":"/contenidos/notas/fichas-contenidos/canciones/a-la-orilla-te-llame-jesus/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["Contenido/Audio/Música/Canción"],"Autor":["Jesús novicio 24-25"],"tags":["acordes","Espiritualidad","Bartimeo","fe","CitaBiblia/Mc/10/46-52","CitaBiblia/Mt/20/29-34","CitaBiblia/Lc/18/35-43"]}}
 ---
 
 # A la orilla te llamé
