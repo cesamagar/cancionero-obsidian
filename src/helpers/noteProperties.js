@@ -1,38 +1,22 @@
 const DEFAULT_FIELDS = [
   "Autor",
-  "Ámbito",
-  "Tiempo-Litúrgico",
-  "Tipo-Archivo",
   "Idioma",
   "Tonalidad",
   "Capo",
-  "CitaBiblia",
-  "Grabación",
-  "Tutorial-Canto",
-  "Link-Acordes",
-  "Archivos",
   "BPM",
   "Compás",
   "Duración",
+  "Grabación",
+  "Tutorial-Canto",
+  "Tipo-Archivo",
+  "Archivos",
+  "Tiempo-Litúrgico",
+  "Ámbito",
+  "CitaBiblia",
 ];
 
 const FIELD_LABELS = {
-  autor: "Autor",
-  ámbito: "Ámbito",
-  "tiempo-litúrgico": "Tiempo litúrgico",
-  "tipo-archivo": "Tipo de archivo",
-  idioma: "Idioma",
-  tonalidad: "Tonalidad",
-  capo: "Capo",
-  citabiblia: "Cita bíblica",
-  grabación: "Grabación",
-  "tutorial-canto": "Tutorial del canto",
-  "link-acordes": "Enlace a acordes",
-  archivos: "Archivos",
-  bpm: "BPM",
-  compás: "Compás",
-  duración: "Duración",
-  tipo: "Tipo",
+  citabiblia: "Cita Biblia",
 };
 
 const SYSTEM_KEYS = new Set(["tags", "cssclasses", "permalink", "letra"]);
@@ -50,10 +34,8 @@ function isSystemKey(key) {
 }
 
 function labelFor(key) {
-  const normalized = key.toLowerCase();
-  if (FIELD_LABELS[normalized]) return FIELD_LABELS[normalized];
-  const text = key.replace(/[-_]+/g, " ").trim();
-  return text ? text.charAt(0).toUpperCase() + text.slice(1) : key;
+  const normalized = normalizeKey(key);
+  return FIELD_LABELS[normalized] || key;
 }
 
 function hasValue(value) {

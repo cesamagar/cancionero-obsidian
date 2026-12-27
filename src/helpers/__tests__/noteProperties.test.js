@@ -11,48 +11,81 @@ const {
 const NOTE = {
   Tipo: ["Contenido/Audio/Música/Canción"],
   Autor: ["Ain Karem"],
-  "Tipo-Archivo": ["Letra", "Acordes"],
-  Archivos: null,
-  "Tiempo-Litúrgico": ["Navidad"],
-  Ámbito: ["Misa/Ofertorio", "Misa/Comunión"],
-  tags: ["encarnación"],
-  Grabación: "https://www.youtube.com/watch?v=hSQ17dDCQIw",
-  Letra: "Desde abajo, desde dentro, desde cerca",
   Idioma: "Español",
   Tonalidad: ["G#"],
   Capo: "1",
-  BPM: null,
+  BPM: "72",
+  Compás: "4/4",
+  Duración: "3:45",
+  Grabación: "https://www.youtube.com/watch?v=hSQ17dDCQIw",
+  "Tutorial-Canto": "https://example.com/tutorial",
+  "Tipo-Archivo": ["Letra", "Acordes"],
+  Archivos: ["partitura.pdf"],
+  "Tiempo-Litúrgico": ["Navidad"],
+  Ámbito: ["Misa/Ofertorio", "Misa/Comunión"],
+  CitaBiblia: "Mt 1, 18-25",
+  tags: ["encarnación"],
+  "Link-Acordes": "https://example.com/acordes",
+  Letra: "Desde abajo, desde dentro, desde cerca",
   dgShowProperties: true,
 };
 
 describe("noteProperties", () => {
-  it("returns the default allowlist in order, skipping hidden and empty values", () => {
+  it("returns the default allowlist in order and hides internal properties", () => {
     const rows = visibleProperties(NOTE);
     expect(rows.map((row) => row.key)).toEqual([
       "Autor",
-      "Ámbito",
-      "Tiempo-Litúrgico",
-      "Tipo-Archivo",
       "Idioma",
       "Tonalidad",
       "Capo",
+      "BPM",
+      "Compás",
+      "Duración",
       "Grabación",
+      "Tutorial-Canto",
+      "Tipo-Archivo",
+      "Archivos",
+      "Tiempo-Litúrgico",
+      "Ámbito",
+      "CitaBiblia",
     ]);
     expect(rows.map((row) => row.label)).toEqual([
       "Autor",
-      "Ámbito",
-      "Tiempo litúrgico",
-      "Tipo de archivo",
       "Idioma",
       "Tonalidad",
       "Capo",
+      "BPM",
+      "Compás",
+      "Duración",
       "Grabación",
+      "Tutorial-Canto",
+      "Tipo-Archivo",
+      "Archivos",
+      "Tiempo-Litúrgico",
+      "Ámbito",
+      "Cita Biblia",
     ]);
     expect(rows.find((row) => row.key === "Ámbito").items).toEqual([
       { text: "Misa/Ofertorio", href: null, isLink: false },
       { text: "Misa/Comunión", href: null, isLink: false },
     ]);
-    expect(rows.some((row) => ["Letra", "tags", "Tipo", "dgShowProperties"].includes(row.key))).toBe(false);
+    expect(
+      rows.some((row) =>
+        ["Letra", "tags", "Tipo", "Link-Acordes", "dgShowProperties"].includes(row.key)
+      )
+    ).toBe(false);
+  });
+
+  it("skips empty values and null properties", () => {
+    const rows = visibleProperties({
+      Autor: "Ain Karem",
+      BPM: null,
+      Compás: "",
+      Duración: [],
+      Archivos: ["", null],
+      CitaBiblia: "   ",
+    });
+    expect(rows.map((row) => row.key)).toEqual(["Autor"]);
   });
 
   it("supports custom comma-separated and wildcard allowlists", () => {
@@ -105,10 +138,13 @@ describe("noteProperties", () => {
   it("builds searchable text from the visible properties", () => {
     const text = searchableProperties(NOTE);
     expect(text).toContain("Autor: Ain Karem");
+    expect(text).toContain("Idioma: Español");
     expect(text).toContain("Ámbito: Misa/Ofertorio, Misa/Comunión");
-    expect(text).toContain("Tiempo litúrgico: Navidad");
+    expect(text).toContain("Tiempo-Litúrgico: Navidad");
+    expect(text).toContain("Cita Biblia: Mt 1, 18-25");
     expect(text).toContain("Grabación: https://www.youtube.com/watch?v=hSQ17dDCQIw");
     expect(text).not.toContain("Desde abajo, desde dentro");
+    expect(text).not.toContain("example.com/acordes");
   });
 
   it("handles missing or malformed note props", () => {
