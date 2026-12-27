@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/cancionero/cancionero-digital/","tags":["gardenEntry"],"dg-note-properties":{"cssclasses":["wide-page"]}}
+{"dg-publish":true,"dg-home":true,"cssclasses":["wide-page"],"permalink":"/cancionero/cancionero-digital/","tags":["gardenEntry"],"dgPassFrontmatter":true,"dg-note-properties":{"cssclasses":["wide-page"]}}
 ---
 
 
