@@ -4,6 +4,7 @@
  */
 
 const { parseWikilink, createNoteIndex } = require("./noteLinks");
+const { parseMarkdownLink } = require("../noteProperties");
 const { headerToId } = require("../utils");
 const { resolveFileProperty } = require("./exprEval");
 
@@ -73,6 +74,12 @@ function formatNoteLinkValue(value) {
 	}
 
 	return `<a href="${escapeHtml(href)}" class="internal-link">${escapeHtml(label)}</a>`;
+}
+
+function formatMarkdownLinkValue(value) {
+	const link = parseMarkdownLink(value);
+	if (!link) return null;
+	return `<a href="${escapeHtml(link.href)}" class="external-link" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`;
 }
 
 // --- Date formatting ---
@@ -269,6 +276,8 @@ function formatCellValue(value, column, row) {
 		return value.map((item) => {
 			const linkHtml = formatNoteLinkValue(item);
 			if (linkHtml) return linkHtml;
+			const markdownHtml = formatMarkdownLinkValue(item);
+			if (markdownHtml) return markdownHtml;
 			if (isImageValue(item)) return formatImage(item);
 			if (typeof item === "string" && item.startsWith("/")) {
 				// URL path — render as clickable internal link with title
@@ -303,6 +312,8 @@ function formatCellValue(value, column, row) {
 	if (typeof value === "string") {
 		const linkHtml = formatNoteLinkValue(value);
 		if (linkHtml) return linkHtml;
+		const markdownHtml = formatMarkdownLinkValue(value);
+		if (markdownHtml) return markdownHtml;
 	}
 
 	// Render ISO dates using the same pattern as the existing site —

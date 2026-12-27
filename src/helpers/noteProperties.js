@@ -50,10 +50,23 @@ function toText(value) {
   }
 }
 
+function parseMarkdownLink(value) {
+  if (typeof value !== "string") return null;
+  const match = value.trim().match(/^\[([^\]]+)\]\((https?:\/\/\S+)\)$/i);
+  if (!match) return null;
+  const label = match[1].trim();
+  if (!label) return null;
+  return { label, href: match[2] };
+}
+
 function toItems(value) {
   const values = Array.isArray(value) ? value : [value];
   return values.filter(hasValue).map((entry) => {
     const text = toText(entry);
+    const markdown = parseMarkdownLink(text);
+    if (markdown) {
+      return { text: markdown.label, href: markdown.href, isLink: true };
+    }
     const href = /^https?:\/\/\S+$/i.test(text.trim()) ? text.trim() : null;
     return { text, href, isLink: Boolean(href) };
   });
@@ -160,6 +173,7 @@ module.exports = {
   DEFAULT_FIELDS,
   parseFieldRows,
   parseFields,
+  parseMarkdownLink,
   visiblePropertyGroups,
   visibleProperties,
   searchableProperties,

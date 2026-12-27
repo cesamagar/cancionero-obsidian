@@ -1082,6 +1082,26 @@ describe("renderViews", () => {
 				'<a href="/06 Assets/Lyrics/Artists/David Berman/" class="internal-link">David Berman</a>',
 			);
 		});
+
+		it("renders markdown links in arrays as labeled external links", () => {
+			const result = renderWithNotes({
+				Grabación: ["[Original](https://www.youtube.com/watch?v=GIA_O2ZK9SY)"],
+			});
+			expect(result).toContain(
+				'<a href="https://www.youtube.com/watch?v=GIA_O2ZK9SY" class="external-link" target="_blank" rel="noopener noreferrer">Original</a>',
+			);
+			expect(result).not.toContain("[Original]");
+		});
+
+		it("renders markdown links in scalar values as labeled external links", () => {
+			const result = renderWithNotes({
+				Grabación: "[Original](https://www.youtube.com/watch?v=GIA_O2ZK9SY)",
+			});
+			expect(result).toContain(
+				'<a href="https://www.youtube.com/watch?v=GIA_O2ZK9SY" class="external-link" target="_blank" rel="noopener noreferrer">Original</a>',
+			);
+			expect(result).not.toContain("[Original]");
+		});
 	});
 });
 

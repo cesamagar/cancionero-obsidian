@@ -171,6 +171,37 @@ describe("noteProperties", () => {
     expect(byKey.Lista.items.map((item) => item.text)).toEqual(["A", "B"]);
   });
 
+  it("shows markdown links as their label and hides the URL", () => {
+    const rows = visibleProperties({
+      Grabación: [
+        "[Original](https://www.youtube.com/watch?v=GIA_O2ZK9SY)",
+        "[No válido](javascript:alert(1))",
+      ],
+      "Tutorial-Canto": "[Tutorial](https://example.com/tutorial)",
+    });
+    const byKey = Object.fromEntries(rows.map((row) => [row.key, row]));
+
+    expect(byKey.Grabación.items).toEqual([
+      {
+        text: "Original",
+        href: "https://www.youtube.com/watch?v=GIA_O2ZK9SY",
+        isLink: true,
+      },
+      {
+        text: "[No válido](javascript:alert(1))",
+        href: null,
+        isLink: false,
+      },
+    ]);
+    expect(byKey["Tutorial-Canto"].items).toEqual([
+      {
+        text: "Tutorial",
+        href: "https://example.com/tutorial",
+        isLink: true,
+      },
+    ]);
+  });
+
   it("builds searchable text from the visible properties", () => {
     const text = searchableProperties(NOTE);
     expect(text).toContain("Autor: Ain Karem");
