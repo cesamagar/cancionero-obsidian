@@ -6,6 +6,7 @@
 ```base
 filters:
   and:
+    - file.inFolder("Cancionero/Cantos")
     - Tipo.containsAny("Contenido/Audio/Música/Canción")
 views:
   - type: cards

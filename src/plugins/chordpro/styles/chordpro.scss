@@ -1,0 +1,116 @@
+.chordpro {
+  margin: 1.25rem 0;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.3));
+  border-radius: 12px;
+  background: var(--background-secondary, rgba(128, 128, 128, 0.08));
+}
+
+.chordpro-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.chordpro-toolbar[hidden] {
+  display: none;
+}
+
+.chordpro-btn {
+  min-width: 2.25rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.4));
+  border-radius: 999px;
+  background: var(--background-primary, transparent);
+  color: var(--text-normal, inherit);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.chordpro-btn:hover {
+  border-color: var(--interactive-accent, currentColor);
+  color: var(--interactive-accent, inherit);
+}
+
+.chordpro-btn:focus-visible {
+  outline: 2px solid var(--interactive-accent, currentColor);
+  outline-offset: 2px;
+}
+
+.chordpro-offset {
+  min-width: 3rem;
+  color: var(--text-muted, inherit);
+  font-size: 0.85rem;
+}
+
+.chordpro-output {
+  overflow-x: auto;
+}
+
+.chordpro-fallback {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chordpro-output .paragraph {
+  margin-bottom: 1.1rem;
+}
+
+.chordpro-output .paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.chordpro-output .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.chordpro-output .column {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.chordpro-output .chord {
+  min-height: 1.25em;
+  color: var(--interactive-accent, #8b5cf6);
+  font-size: 0.82em;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: pre;
+}
+
+.chordpro-output .chordpro-row--no-chords .chord {
+  display: none;
+}
+
+.chordpro-output .lyrics {
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chordpro-output .comment {
+  color: var(--text-muted, inherit);
+  font-style: italic;
+}
+
+@media print {
+  .chordpro-toolbar {
+    display: none;
+  }
+}

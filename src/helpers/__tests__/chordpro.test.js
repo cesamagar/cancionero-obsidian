@@ -1,0 +1,108 @@
+import { describe, it, expect } from "vitest";
+import fs from "fs";
+import path from "path";
+import vm from "vm";
+import { createRequire } from "module";
+
+const require = createRequire(import.meta.url);
+const markdownIt = require("markdown-it");
+const chordpro = require("../../plugins/chordpro/index.js");
+
+const SAMPLE = `{start_of_verse}
+Desde a[G]bajo, (desde dentro), [C]desde [G]cerca
+te en[C]carnas en Naza[D]ret
+y en las [G]cosas [C] más pe[B-]queñas [E-]
+nos in[G]vitas [C]a [D]cre-[G]er.  [C/D]
+{end_of_verse}`;
+
+function renderMarkdown(markdown) {
+	const md = markdownIt({ breaks: true, html: true, linkify: true });
+	chordpro.setupMarkdown(md);
+	return md.render(markdown);
+}
+
+function loadChordSheetBundle() {
+	const source = fs.readFileSync(
+		path.join(
+			__dirname,
+			"../../plugins/chordpro/assets/chordsheetjs.bundle.js",
+		),
+		"utf8",
+	);
+	const context = {};
+	vm.createContext(context);
+	vm.runInContext(
+		`${source}\n;globalThis.__ChordSheetJS = ChordSheetJS;`,
+		context,
+	);
+	return context.__ChordSheetJS;
+}
+
+describe("chordpro plugin", () => {
+	it("extracts clean lyrics without directives or chords", () => {
+		expect(chordpro.cleanLyrics(SAMPLE)).toBe(
+			[
+				"Desde abajo, (desde dentro), desde cerca",
+				"te encarnas en Nazaret",
+				"y en las cosas más pequeñas",
+				"nos invitas a cre-er.",
+			].join("\n"),
+		);
+	});
+
+	it("renders a chords fence with a clean searchable fallback", () => {
+		const html = renderMarkdown(`\`\`\`chords\n${SAMPLE}\n\`\`\``);
+
+		expect(html).toContain('<div class="chordpro" data-chordpro="');
+		expect(html).toContain(
+			'<div class="chordpro-toolbar" data-chordpro-toolbar hidden></div>',
+		);
+		expect(html).not.toContain("data-chordpro-step");
+
+		const fallback = html.match(
+			/<pre class="chordpro-fallback">([\s\S]*?)<\/pre>/,
+		)?.[1];
+		expect(fallback).toContain("Desde abajo, (desde dentro), desde cerca");
+		expect(fallback).not.toContain("[G]");
+		expect(fallback).not.toContain("{start_of_verse}");
+		expect(fallback).not.toContain("B-");
+	});
+
+	it("supports the chordpro fence alias", () => {
+		const html = renderMarkdown("```chordpro\n[G]Hola\n```");
+		expect(html).toContain('<div class="chordpro" data-chordpro="[G]Hola">');
+	});
+
+	it("leaves other fenced blocks untouched", () => {
+		const html = renderMarkdown("```js\nconst chord = '[G]Hola';\n```");
+		expect(html).not.toContain('class="chordpro"');
+		expect(html).toContain('<code class="language-js">');
+	});
+
+	it("escapes quotes and markup in the raw ChordPro attribute", () => {
+		const html = chordpro.renderChordBlock('[G]Di "hola" & adiós');
+		expect(html).toContain(
+			'data-chordpro="[G]Di &quot;hola&quot; &amp; adiós"',
+		);
+	});
+
+	it("vendored bundle parses, formats and transposes chords", () => {
+		const library = loadChordSheetBundle();
+
+		expect(typeof library.ChordProParser).toBe("function");
+		expect(typeof library.HtmlDivFormatter).toBe("function");
+
+		const song = new library.ChordProParser().parse(SAMPLE);
+		const original = new library.HtmlDivFormatter().format(song);
+		const transposed = new library.HtmlDivFormatter().format(
+			song.transpose(1),
+		);
+
+		expect(original).toContain('<div class="chord">G</div>');
+		expect(original).toContain('<div class="chord">Bm</div>');
+		expect(original).toContain('<div class="chord">Em</div>');
+		expect(transposed).toContain('<div class="chord">G#</div>');
+		expect(transposed).toContain('<div class="chord">Cm</div>');
+		expect(transposed).not.toBe(original);
+	});
+});

@@ -1,0 +1,15 @@
+{
+  "id": "chordpro",
+  "name": "ChordPro",
+  "version": "1.0.0",
+  "description": "Renders ChordPro song blocks with a clean lyrics fallback and optional client-side transposition.",
+  "author": "Cesar Samaniego",
+  "hooks": "index.js",
+  "scripts": [
+    "assets/chordsheetjs.bundle.js",
+    "scripts/chordpro.js"
+  ],
+  "styles": [
+    "styles/chordpro.scss"
+  ]
+}
