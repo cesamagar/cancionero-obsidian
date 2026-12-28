@@ -9,7 +9,8 @@
 ```chords
 {c: Capo 1}
 
-{Intro} [F] [E] [F] [E]
+{Intro}
+[F] [E] [F] [E]
 
 {start_of_chorus}
 [F]Aleluya, ale[G]lu-alauya, ale[F]lu-alauya, ale[E]luya [F]gloria a [E]Dios
