@@ -5,9 +5,9 @@
   if (!window.location.pathname.includes("/cancionero/cantos/")) return;
 
   const STORAGE_KEY = "cancionero-autoscroll";
-  const DEFAULT_SPEED = 1; // píxeles por segundo
-  const MIN_SPEED = 0.5;
-  const MAX_SPEED = 10;
+  const DEFAULT_SPEED = 20; // píxeles por segundo
+  const MIN_SPEED = 5;
+  const MAX_SPEED = 100;
 
   let saved = localStorage.getItem(STORAGE_KEY);
   let state = {
@@ -28,6 +28,7 @@
   let container, btn, speedSlider, speedLabel;
   let rafId = null;
   let lastTime = null;
+  let currentScrollY = window.scrollY; // posición acumulada en punto flotante
 
   function createUI() {
     container = document.createElement("div");
@@ -44,14 +45,14 @@
     speedSlider.type = "range";
     speedSlider.min = MIN_SPEED;
     speedSlider.max = MAX_SPEED;
-    speedSlider.step = 0.5;
+    speedSlider.step = 1;
     speedSlider.value = state.speed;
     speedSlider.className = "autoscroll-speed";
-    speedSlider.title = "Velocidad de desplazamiento";
+    speedSlider.title = "Velocidad de desplazamiento (px/s)";
 
     speedLabel = document.createElement("span");
     speedLabel.className = "autoscroll-speed-label";
-    speedLabel.textContent = state.speed.toFixed(1) + " px/s";
+    speedLabel.textContent = state.speed.toFixed(0) + " px/s";
 
     container.appendChild(btn);
     container.appendChild(speedSlider);
@@ -65,7 +66,7 @@
       btn.setAttribute("aria-pressed", "true");
       btn.classList.add("active");
       btn.querySelector(".autoscroll-icon").textContent = "⏸";
-      btn.querySelector(".autoscroll-text").textContent = `Desplazando (${state.speed.toFixed(1)})`;
+      btn.querySelector(".autoscroll-text").textContent = `Desplazando (${Math.round(state.speed)} px/s)`;
     } else {
       btn.setAttribute("aria-pressed", "false");
       btn.classList.remove("active");
@@ -81,6 +82,7 @@
   function start() {
     if (state.enabled) return;
     state.enabled = true;
+    currentScrollY = window.scrollY;
     updateBtn();
     saveState();
     lastTime = null;
@@ -124,9 +126,10 @@
     const deltaTime = (timestamp - lastTime) / 1000; // segundos
     lastTime = timestamp;
 
-    // Desplazar proporcional al tiempo transcurrido y velocidad
+    // Desplazar proporcional al tiempo y velocidad
     const pixelsToMove = state.speed * deltaTime;
-    window.scrollBy(0, pixelsToMove);
+    currentScrollY += pixelsToMove;
+    window.scrollTo(0, currentScrollY);
 
     rafId = requestAnimationFrame(scrollLoop);
   }
@@ -142,10 +145,9 @@
     btn.addEventListener("click", toggle);
     speedSlider.addEventListener("input", (e) => {
       state.speed = parseFloat(e.target.value);
-      speedLabel.textContent = state.speed.toFixed(1) + " px/s";
+      speedLabel.textContent = Math.round(state.speed) + " px/s";
       saveState();
     });
-    // 'wheel' solo se dispara con interacción del usuario, no con scrollBy()
     window.addEventListener("wheel", onUserWheel, { passive: true });
   }
 
