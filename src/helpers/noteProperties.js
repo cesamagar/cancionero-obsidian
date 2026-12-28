@@ -41,7 +41,7 @@ function resolveNoteTypeFields(tipo, fieldsDefault) {
     .toLowerCase();
 
   if (tipoNormalizado === "ws" || tipoNormalizado.includes("ws")) {
-    return [];
+    return null;
   }
 
   if (tipoNormalizado === "cancionero" || tipoNormalizado.includes("cancionero")) {
@@ -173,6 +173,12 @@ function visiblePropertyGroups(noteProps, fields, showEmpty = true, options, tip
   }
 
   const resolvedFields = resolveNoteTypeFields(tipo, fields);
+
+  // Si resolvedFields es null, el tipo no tiene campos configurados (ej. WS).
+  if (resolvedFields === null) {
+    return [];
+  }
+
   const parsedRows = parseFieldRows(resolvedFields);
   const isWildcard = parsedRows === "*";
   const rows = isWildcard ? [Object.keys(noteProps)] : parsedRows;
