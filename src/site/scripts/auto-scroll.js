@@ -43,7 +43,7 @@ const speedToSlider = (s) => Math.round(s / 5);
     btn.className = "autoscroll-btn";
     btn.setAttribute("aria-pressed", "false");
     btn.title = "Activar/desactivar desplazamiento automático";
-    btn.innerHTML = '<span class="autoscroll-icon">▶</span>';
+    btn.innerHTML = '<span class="autoscroll-icon">▶</span><span class="autoscroll-text">Desplazamiento</span>';
 
     speedSlider = document.createElement("input");
     speedSlider.type = "range";
