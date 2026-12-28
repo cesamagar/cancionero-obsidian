@@ -3,9 +3,9 @@
 ---
 
 
-> [!cantos] [[Cancionero/WS's/Cantos WS\|Cantos]]
+> [!cantos] [[Cancionero/WS's/WS Cantos\|Cantos]]
 
 > [!cancioneros] [[Cancionero/WS's/WS Cancioneros\|WS Cancioneros]]
 
-> [!misa] [[WS Misa por secciones\|Misa por secciones]]
+> [!misa] [[Cancionero/WS's/WS Misa por secciones\|Misa por secciones]]
 

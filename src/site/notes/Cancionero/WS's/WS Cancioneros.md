@@ -15,7 +15,7 @@ views:
       - Tiempo-Litúrgico
       - N. Semana
       - Día-Semana
-    cardSize: 800
+    cardSize: 170
     imageAspectRatio: 1.1
 
 ```
