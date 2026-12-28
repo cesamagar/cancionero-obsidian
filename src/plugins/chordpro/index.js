@@ -46,9 +46,15 @@ function cleanLyrics(source) {
 }
 
 function renderChordBlock(source) {
-  const raw = String(source)
+  let raw = String(source)
     .replace(/\r\n?/g, "\n")
     .trim();
+
+  // Soporte para anotaciones no estandar en la linea de acordes:
+  // [*texto] -> [texto] (aparece junto a los acordes, no es un acorde real)
+  // Ejemplo: [Em]vientre [*+7]se encarn[A]o  =>  Em   +7   A
+  raw = raw.replace(/\[(\*([^\]]*))\]/g, '[$2]');
+
   const lyrics = cleanLyrics(raw);
   const encoded = escapeHtml(raw);
 

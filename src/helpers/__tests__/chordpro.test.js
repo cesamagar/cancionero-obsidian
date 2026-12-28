@@ -123,4 +123,25 @@ describe("chordpro plugin", () => {
 		expect(transposed).toContain('<div class="chord">Cm</div>');
 		expect(transposed).not.toBe(original);
 	});
+
+	it("convierte [*texto] en [texto] para que aparezca en la linea de acordes", () => {
+		const html = chordpro.renderChordBlock(
+			"[Em]vientre [*+7]se encarn[A]o",
+		);
+		expect(html).toContain('data-chordpro="[Em]vientre [+7]se encarn[A]o"');
+		expect(html).not.toContain("[*+7]");
+	});
+
+	it("elimina [*texto] del texto limpio de respaldo", () => {
+		const html = chordpro.renderChordBlock(
+			"[Em]vientre [*+7]se encarn[A]o",
+		);
+		const fallback = html.match(
+			/<pre class="chordpro-fallback">([\s\S]*?)<\/pre>/,
+		)?.[1];
+		expect(fallback).toContain("vientre se encarn");
+		expect(fallback).not.toContain("+7");
+		expect(fallback).not.toContain("[");
+		expect(fallback).not.toContain("]");
+	});
 });
