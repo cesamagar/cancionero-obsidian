@@ -5,10 +5,9 @@
   if (!window.location.pathname.includes("/cancionero/cantos/")) return;
 
   const STORAGE_KEY = "cancionero-autoscroll";
-const DEFAULT_SPEED = 1; // px por frame
-const MIN_SPEED = 0.5;
-const MAX_SPEED = 5;
-const AUTO_SCROLL_GRACE_MS = 200; // ventana de gracia para distinguir scroll automático
+  const DEFAULT_SPEED = 1; // px por frame
+  const MIN_SPEED = 0.5;
+  const MAX_SPEED = 5;
 
   let saved = localStorage.getItem(STORAGE_KEY);
   let state = {
@@ -26,9 +25,7 @@ const AUTO_SCROLL_GRACE_MS = 200; // ventana de gracia para distinguir scroll au
 
   let container, btn, speedSlider, speedLabel;
   let rafId = null;
-  let isUserScrolling = false;
-  let userScrollTimer = null;
-  let autoScrollUntil = 0; // timestamp hasta el cual ignorar scrolls automáticos
+  let expectedScrollY = 0; // Posición Y que esperamos después de cada scrollBy
 
   function createUI() {
     container = document.createElement("div");
@@ -58,7 +55,6 @@ const AUTO_SCROLL_GRACE_MS = 200; // ventana de gracia para distinguir scroll au
     container.appendChild(speedSlider);
     container.appendChild(speedLabel);
 
-    // Insertar al final del body, como elemento fijo superpuesto
     document.body.appendChild(container);
   }
 
@@ -83,6 +79,7 @@ const AUTO_SCROLL_GRACE_MS = 200; // ventana de gracia para distinguir scroll au
   function start() {
     if (state.enabled) return;
     state.enabled = true;
+    expectedScrollY = window.scrollY;
     updateBtn();
     saveState();
     scrollLoop();
@@ -107,37 +104,27 @@ const AUTO_SCROLL_GRACE_MS = 200; // ventana de gracia para distinguir scroll au
   function scrollLoop() {
     if (!state.enabled) return;
 
-    // Detectar si llegamos al final de la página y detener
+    // Detectar fin de página
     const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 10;
     if (atBottom) {
       stop();
       return;
     }
 
-    // Solo scroll si el usuario no está haciendo scroll manual
-    // y no estamos en medio de un scroll automático (ventana de gracia)
-    if (!isUserScrolling && Date.now() >= autoScrollUntil) {
-      autoScrollUntil = Date.now() + AUTO_SCROLL_GRACE_MS;
-      window.scrollBy(0, state.speed);
-    }
+    // Avanzar posición esperada y hacer scroll
+    expectedScrollY += state.speed;
+    window.scrollTo(0, expectedScrollY);
 
     rafId = requestAnimationFrame(scrollLoop);
   }
 
   function onUserScroll() {
-    // Si estamos dentro de la ventana de gracia del auto-scroll, ignorar
-    if (Date.now() < autoScrollUntil) {
-      return;
-    }
-
-    isUserScrolling = true;
-    if (userScrollTimer) clearTimeout(userScrollTimer);
-    userScrollTimer = setTimeout(() => {
-      isUserScrolling = false;
-    }, 300);
-
-    if (state.enabled) {
+    // Si el scroll actual no coincide con lo que esperábamos, es scroll del usuario
+    if (Math.abs(window.scrollY - expectedScrollY) > 1) {
       stop();
+    } else {
+      // Sincronizar la posición esperada con la real para evitar deriva
+      expectedScrollY = window.scrollY;
     }
   }
 
