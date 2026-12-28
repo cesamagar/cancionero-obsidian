@@ -7,6 +7,7 @@ const PDF_EXTENSIONS = new Set([".pdf"]);
 const AUDIO_EXTENSIONS = new Set([
   ".m4a", ".mp3", ".wav", ".ogg", ".oga", ".opus", ".aac", ".flac",
 ]);
+const DOCUMENT_EXTENSIONS = new Set([".docx", ".odt"]);
 
 const warnedMissing = new Set();
 
@@ -34,6 +35,7 @@ function getAttachmentKind(filePath) {
   const ext = path.posix.extname(normalizeTarget(filePath)).toLowerCase();
   if (PDF_EXTENSIONS.has(ext)) return "pdf";
   if (AUDIO_EXTENSIONS.has(ext)) return "audio";
+  if (DOCUMENT_EXTENSIONS.has(ext)) return "documento";
   return null;
 }
 
@@ -247,6 +249,10 @@ function renderAttachmentEmbed(value, options = {}) {
       `<a class="attachment-fallback" href="${href}" target="_blank" rel="noopener noreferrer">Abrir PDF</a>`,
       "</span>",
     ].join("");
+  }
+
+  if (link.kind === "documento") {
+    return renderAttachmentLink(value, options);
   }
 
   return null;

@@ -14,6 +14,8 @@ const {
 const index = createAttachmentIndex([
   "Cancionero/Archivos/Audio/Cordero betsaida (D cap.2).m4a",
   "Cancionero/Archivos/PDF's/Desde abajo, Ain Karem.pdf",
+  "Cancionero/Archivos/PDF's/Letra y acordes.docx",
+  "Cancionero/Archivos/PDF's/Partitura.odt",
 ]);
 
 describe("attachments", () => {
@@ -108,5 +110,36 @@ describe("attachments", () => {
     expect(pdfHtml).toContain("<iframe");
     const noteHtml = md.render("[[Nota normal]]");
     expect(noteHtml).not.toContain("attachment-link");
+  });
+
+  it("resuelve y renderiza documento .docx", () => {
+    const data = getAttachmentLinkData(
+      "[[Letra y acordes.docx|Letra]]",
+      { index }
+    );
+    expect(data).toMatchObject({
+      text: "Letra",
+      isLink: true,
+      kind: "documento",
+      isAttachment: true,
+    });
+    expect(data.href).toContain("/img/user/Cancionero/Archivos/PDF's/Letra%20y%20acordes.docx");
+
+    const html = renderAttachmentLink("[[Letra y acordes.docx]]", { index });
+    expect(html).toContain('class="attachment-link attachment-link-documento"');
+    expect(html).toContain("target=\"_blank\"");
+  });
+
+  it("resuelve y renderiza documento .odt", () => {
+    const data = getAttachmentLinkData(
+      "[[Partitura.odt]]",
+      { index }
+    );
+    expect(data.kind).toBe("documento");
+    expect(data.href).toContain("/img/user/Cancionero/Archivos/PDF's/Partitura.odt");
+
+    const html = renderAttachmentEmbed("![[Partitura.odt]]", { index });
+    expect(html).toContain('<a ');
+    expect(html).toContain("target=\"_blank\"");
   });
 });
