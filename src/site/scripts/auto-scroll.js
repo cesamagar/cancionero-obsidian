@@ -25,7 +25,7 @@
 
   let container, btn, speedSlider, speedLabel;
   let rafId = null;
-  let expectedScrollY = 0; // Posición Y que esperamos después de cada scrollBy
+  let isAutoScrolling = false; // true mientras estamos haciendo scrollBy
 
   function createUI() {
     container = document.createElement("div");
@@ -79,7 +79,6 @@
   function start() {
     if (state.enabled) return;
     state.enabled = true;
-    expectedScrollY = window.scrollY;
     updateBtn();
     saveState();
     scrollLoop();
@@ -111,20 +110,26 @@
       return;
     }
 
-    // Avanzar posición esperada y hacer scroll
-    expectedScrollY += state.speed;
-    window.scrollTo(0, expectedScrollY);
+    // Marcar que estamos haciendo scroll automático
+    isAutoScrolling = true;
+    window.scrollBy(0, state.speed);
+
+    // Después de un breve tiempo, permitir que scrolls futuros se detecten como del usuario
+    setTimeout(() => {
+      isAutoScrolling = false;
+    }, 50);
 
     rafId = requestAnimationFrame(scrollLoop);
   }
 
   function onUserScroll() {
-    // Si el scroll actual no coincide con lo que esperábamos, es scroll del usuario
-    if (Math.abs(window.scrollY - expectedScrollY) > 1) {
+    // Si estamos en medio de un scroll automático, ignorar
+    if (isAutoScrolling) {
+      return;
+    }
+
+    if (state.enabled) {
       stop();
-    } else {
-      // Sincronizar la posición esperada con la real para evitar deriva
-      expectedScrollY = window.scrollY;
     }
   }
 
