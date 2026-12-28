@@ -56,11 +56,10 @@ const speedToSlider = (s) => Math.round(s / 5);
 
     speedLabel = document.createElement("span");
     speedLabel.className = "autoscroll-speed-label";
-    speedLabel.textContent = speedSlider.value;
+    speedLabel.textContent = "";
 
     container.appendChild(btn);
     container.appendChild(speedSlider);
-    container.appendChild(speedLabel);
 
     document.body.appendChild(container);
   }
@@ -150,7 +149,6 @@ const speedToSlider = (s) => Math.round(s / 5);
     speedSlider.addEventListener("input", (e) => {
       const sliderValue = parseFloat(e.target.value);
       state.speed = sliderToSpeed(sliderValue);
-      speedLabel.textContent = sliderValue;
       saveState();
     });
     window.addEventListener("wheel", onUserWheel, { passive: true });
