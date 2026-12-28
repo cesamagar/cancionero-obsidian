@@ -8,5 +8,44 @@
 
 ```chords
 
+{start_of_chorus}
+A[F]legre la ma[D]ñana que nos [Bb]habla de [F]Ti
+A[C7]legre la ma[F]ñana (x2)
+{end_of_chorus}
+
+{star_of_verse}
+[F]En nombre de Dios [Dm]Padre, del [Bb]Hijo y del Es[F]píritu
+Sa[Dm]limos de la [Gm]noche y estre[C7]namos la au[F]rora[Dm];
+Salu[F]damos con [Bb]gozo la [C7]luz que nos [F]llega
+Re[Dm]suci[Gm]tada y re[C7]sucitado[F]ra
+{end_of_verse}
+
+{star_of_verse}
+Tu mano acerca el fuego a la sombría tierra
+Y el rostro de las cosas se alegra en tu presencia
+Silabeas el alba igual que una palabra
+Tú pronuncias el mar como sentencia
+{end_of_verse}
+
+{star_of_verse}
+Regresa desde el sueño el hombre a su memoria
+Acude a su trabajo, madruga a sus dolores
+Le confías la tierra y a la tarde la encuentras
+Rica de pan y amarga de sudores
+{end_of_verse}
+
+{star_of_verse}
+Y tú te regocijas, oh dios,y tú prolongas
+En sus pequeñas manos tus manos poderosas
+Y estáis de cuerpo entero los dos así creando
+Los dos así velando por las cosas
+{end_of_verse}
+
+{star_of_verse}
+Bendita la mañana que trae la gran noticia
+De tú presencia joven, en gloria y poderío
+La serena certeza con que el día proclama
+Que el sepulcro de cristo está vacío
+{end_of_verse}
 ```
 
