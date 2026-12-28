@@ -3,7 +3,7 @@
 ---
 
 - [!cantos]
-	[[Cantos WS\|Cantos]]
+	[[Cancionero/Cantos WS\|Cantos]]
 
 - [!cancioneros] 
 	[[Cancioneros\|Cancioneros]]
