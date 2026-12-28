@@ -5,10 +5,10 @@
   if (!window.location.pathname.includes("/cancionero/cantos/")) return;
 
   const STORAGE_KEY = "cancionero-autoscroll";
-  const DEFAULT_SPEED = 1; // px por frame
-  const MIN_SPEED = 0.5;
-  const MAX_SPEED = 5;
-  const AUTO_SCROLL_GRACE_MS = 100; // ventana de gracia para distinguir scroll automático
+const DEFAULT_SPEED = 1; // px por frame
+const MIN_SPEED = 0.5;
+const MAX_SPEED = 5;
+const AUTO_SCROLL_GRACE_MS = 200; // ventana de gracia para distinguir scroll automático
 
   let saved = localStorage.getItem(STORAGE_KEY);
   let state = {
@@ -106,6 +106,13 @@
 
   function scrollLoop() {
     if (!state.enabled) return;
+
+    // Detectar si llegamos al final de la página y detener
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 10;
+    if (atBottom) {
+      stop();
+      return;
+    }
 
     // Solo scroll si el usuario no está haciendo scroll manual
     // y no estamos en medio de un scroll automático (ventana de gracia)
