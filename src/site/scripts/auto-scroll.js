@@ -8,6 +8,7 @@
   const DEFAULT_SPEED = 1; // px por frame
   const MIN_SPEED = 0.5;
   const MAX_SPEED = 5;
+  const AUTO_SCROLL_GRACE_MS = 100; // ventana de gracia para distinguir scroll automático
 
   let saved = localStorage.getItem(STORAGE_KEY);
   let state = {
@@ -27,7 +28,7 @@
   let rafId = null;
   let isUserScrolling = false;
   let userScrollTimer = null;
-  let isAutoScrolling = false; // Nueva bandera para distinguir scroll automático
+  let autoScrollUntil = 0; // timestamp hasta el cual ignorar scrolls automáticos
 
   function createUI() {
     container = document.createElement("div");
@@ -106,17 +107,22 @@
   function scrollLoop() {
     if (!state.enabled) return;
 
-    // Solo scroll si no estamos en modo auto-scroll (evitar bucle)
-    if (!isUserScrolling && !isAutoScrolling) {
-      isAutoScrolling = true;
+    // Solo scroll si el usuario no está haciendo scroll manual
+    // y no estamos en medio de un scroll automático (ventana de gracia)
+    if (!isUserScrolling && Date.now() >= autoScrollUntil) {
+      autoScrollUntil = Date.now() + AUTO_SCROLL_GRACE_MS;
       window.scrollBy(0, state.speed);
-      isAutoScrolling = false;
     }
 
     rafId = requestAnimationFrame(scrollLoop);
   }
 
   function onUserScroll() {
+    // Si estamos dentro de la ventana de gracia del auto-scroll, ignorar
+    if (Date.now() < autoScrollUntil) {
+      return;
+    }
+
     isUserScrolling = true;
     if (userScrollTimer) clearTimeout(userScrollTimer);
     userScrollTimer = setTimeout(() => {
