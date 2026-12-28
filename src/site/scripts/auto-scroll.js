@@ -5,9 +5,9 @@
   if (!window.location.pathname.includes("/cancionero/cantos/")) return;
 
   const STORAGE_KEY = "cancionero-autoscroll";
-  const DEFAULT_SPEED = 1; // px por frame
+  const DEFAULT_SPEED = 1; // píxeles por segundo
   const MIN_SPEED = 0.5;
-  const MAX_SPEED = 5;
+  const MAX_SPEED = 10;
 
   let saved = localStorage.getItem(STORAGE_KEY);
   let state = {
@@ -27,6 +27,7 @@
 
   let container, btn, speedSlider, speedLabel;
   let rafId = null;
+  let lastTime = null;
 
   function createUI() {
     container = document.createElement("div");
@@ -50,7 +51,7 @@
 
     speedLabel = document.createElement("span");
     speedLabel.className = "autoscroll-speed-label";
-    speedLabel.textContent = state.speed.toFixed(1);
+    speedLabel.textContent = state.speed.toFixed(1) + " px/s";
 
     container.appendChild(btn);
     container.appendChild(speedSlider);
@@ -82,7 +83,8 @@
     state.enabled = true;
     updateBtn();
     saveState();
-    scrollLoop();
+    lastTime = null;
+    rafId = requestAnimationFrame(scrollLoop);
   }
 
   function stop() {
@@ -94,6 +96,7 @@
       cancelAnimationFrame(rafId);
       rafId = null;
     }
+    lastTime = null;
   }
 
   function toggle() {
@@ -101,7 +104,7 @@
     else start();
   }
 
-  function scrollLoop() {
+  function scrollLoop(timestamp) {
     if (!state.enabled) return;
 
     // Detectar fin de página
@@ -111,13 +114,25 @@
       return;
     }
 
-    window.scrollBy(0, state.speed);
+    // Calcular delta time en segundos
+    if (lastTime === null) {
+      lastTime = timestamp;
+      rafId = requestAnimationFrame(scrollLoop);
+      return;
+    }
+
+    const deltaTime = (timestamp - lastTime) / 1000; // segundos
+    lastTime = timestamp;
+
+    // Desplazar proporcional al tiempo transcurrido y velocidad
+    const pixelsToMove = state.speed * deltaTime;
+    window.scrollBy(0, pixelsToMove);
+
     rafId = requestAnimationFrame(scrollLoop);
   }
 
   function onUserWheel() {
-    // El evento 'wheel' solo se dispara con interacción del usuario
-    // (rueda del ratón/trackpad), NO con window.scrollBy() programático
+    // 'wheel' solo se dispara con interacción del usuario
     if (state.enabled) {
       stop();
     }
@@ -127,7 +142,7 @@
     btn.addEventListener("click", toggle);
     speedSlider.addEventListener("input", (e) => {
       state.speed = parseFloat(e.target.value);
-      speedLabel.textContent = state.speed.toFixed(1);
+      speedLabel.textContent = state.speed.toFixed(1) + " px/s";
       saveState();
     });
     // 'wheel' solo se dispara con interacción del usuario, no con scrollBy()
