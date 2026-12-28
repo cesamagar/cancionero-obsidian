@@ -574,7 +574,7 @@ module.exports = function(eleventyConfig) {
   }
 
   // Shared helper to transform callout blockquotes - used by both callout-block transform and canvas-markdown
-  const calloutMeta = /\[!([\w-]*)\|?(\s?.*)\](\+|\-){0,1}(\s?.*)/;
+  const calloutMeta = /\[!([^!\[\]\s|]*)\|?(\s?.*)\](\+|\-){0,1}(\s?.*)/;
   function transformCalloutBlockquotes(blockquotes) {
     for (const blockquote of blockquotes) {
       // Process nested blockquotes first
