@@ -15,6 +15,10 @@ const tocPlugin = require("eleventy-plugin-nesting-toc");
 const { parse } = require("node-html-parser");
 const htmlMinifier = require("html-minifier-terser");
 const pluginRss = require("@11ty/eleventy-plugin-rss");
+const {
+  markdownItPlugin,
+  resetAttachmentIndex,
+} = require("./src/helpers/attachments");
 
 // Minifying inline JS/CSS is the single most expensive part of the build, and
 // nearly every page carries the same inline scripts and styles from the
@@ -272,6 +276,7 @@ module.exports = function(eleventyConfig) {
     })
     .use(namedHeadingsFilter)
     .use(basesPlugin)
+    .use(markdownItPlugin)
     .use(function(md) {
       //https://github.com/DCsunset/markdown-it-mermaid-plugin
       const origFenceRule =
@@ -901,6 +906,8 @@ module.exports = function(eleventyConfig) {
       singleTags: ["link"],
     },
   });
+
+  eleventyConfig.on("eleventy.before", resetAttachmentIndex);
 
   pluginLoader.applyEleventyHooks(eleventyConfig);
 

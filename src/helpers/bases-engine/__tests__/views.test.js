@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { renderViews, formatCellValue } from "../views.js";
 import { createImageIndex } from "../imageIndex.js";
+import { createAttachmentIndex } from "../../attachments.js";
 
 // Mock query result helpers
 function makeRow(name, url, metadata = {}, formulas = {}) {
@@ -1102,6 +1103,86 @@ describe("renderViews", () => {
 			);
 			expect(result).not.toContain("[Original]");
 		});
+	});
+});
+
+describe("formatCellValue attachment rendering", () => {
+	const attachmentIndex = createAttachmentIndex([
+		"Cancionero/Archivos/PDF's/Desde abajo, Ain Karem.pdf",
+		"Cancionero/Archivos/Audio/Cordero betsaida (D cap.2).m4a",
+	]);
+	const options = { attachmentIndex };
+
+	it("renderiza wikilink de PDF como enlace de descarga/visor", () => {
+		const result = renderViews(
+			makeQueryResult([
+				singleView(
+					{ type: "table", name: "Table", order: ["file.name", "Archivos"] },
+					[
+						{
+							path: "Cancionero/Cantos/Desde abajo, Ain Karem.md",
+							url: "/cancionero/cantos/desde-abajo-ain-karem/",
+							metadata: { Archivos: ["[[Desde abajo, Ain Karem.pdf]]"] },
+						},
+					]
+				),
+			]),
+			undefined,
+			options
+		);
+		expect(result).toContain(
+			'<a href="/img/user/Cancionero/Archivos/PDF&#x27;s/Desde%20abajo%2C%20Ain%20Karem.pdf" class="attachment-link attachment-link-pdf" target="_blank" rel="noopener noreferrer">Desde abajo, Ain Karem.pdf</a>'
+		);
+		expect(result).not.toContain("[[Desde abajo, Ain Karem.pdf]]");
+		expect(result).not.toContain("/404");
+	});
+
+	it("renderiza wikilink de audio como enlace", () => {
+		const result = renderViews(
+			makeQueryResult([
+				singleView(
+					{ type: "table", name: "Table", order: ["file.name", "Grabación"] },
+					[
+						{
+							path: "Cancionero/Cantos/Cordero de Dios, Betsaida.md",
+							url: "/cancionero/cantos/cordero-de-dios-betsaida/",
+							metadata: {
+								Grabación: [
+									"[[Cordero betsaida (D cap.2).m4a|Acústico]]",
+								],
+							},
+						},
+					]
+				),
+			]),
+			undefined,
+			options
+		);
+		expect(result).toContain(
+			'<a href="/img/user/Cancionero/Archivos/Audio/Cordero%20betsaida%20(D%20cap.2).m4a" class="attachment-link attachment-link-audio" target="_blank" rel="noopener noreferrer">Acústico</a>'
+		);
+		expect(result).not.toContain("/404");
+	});
+
+	it("adjunto inexistente no devuelve enlace roto", () => {
+		const result = renderViews(
+			makeQueryResult([
+				singleView(
+					{ type: "table", name: "Table", order: ["file.name", "Archivos"] },
+					[
+						{
+							path: "Cancionero/Cantos/Test.md",
+							url: "/cancionero/cantos/test/",
+							metadata: { Archivos: ["[[No existe.pdf]]"] },
+						},
+					]
+				),
+			]),
+			undefined,
+			options
+		);
+		expect(result).toContain('<span class="attachment-missing" title="Archivo no encontrado">No existe.pdf</span>');
+		expect(result).not.toContain("/404");
 	});
 });
 

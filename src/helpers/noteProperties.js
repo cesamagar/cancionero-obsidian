@@ -14,6 +14,7 @@ const FIELD_LABELS = {
 };
 
 const SYSTEM_KEYS = new Set(["tags", "cssclasses", "permalink", "letra"]);
+const { getAttachmentLinkData } = require("./attachments");
 
 function normalizeKey(key) {
   return key
@@ -59,10 +60,13 @@ function parseMarkdownLink(value) {
   return { label, href: match[2] };
 }
 
-function toItems(value) {
+function toItems(value, options) {
   const values = Array.isArray(value) ? value : [value];
   return values.filter(hasValue).map((entry) => {
     const text = toText(entry);
+    const attachment = getAttachmentLinkData(text, options);
+    if (attachment) return attachment;
+
     const markdown = parseMarkdownLink(text);
     if (markdown) {
       return { text: markdown.label, href: markdown.href, isLink: true };
@@ -117,7 +121,7 @@ function parseFields(fields) {
   return rows === "*" ? "*" : rows.flat();
 }
 
-function visiblePropertyGroups(noteProps, fields, showEmpty = true) {
+function visiblePropertyGroups(noteProps, fields, showEmpty = true, options) {
   if (!noteProps || typeof noteProps !== "object" || Array.isArray(noteProps)) {
     return [];
   }
@@ -144,7 +148,7 @@ function visiblePropertyGroups(noteProps, fields, showEmpty = true) {
       if (seen.has(normalized) || isSystemKey(key)) continue;
       seen.add(normalized);
 
-      const items = actual ? toItems(noteProps[actual]) : [];
+      const items = actual ? toItems(noteProps[actual], options) : [];
       if (!showEmpty && items.length === 0) continue;
 
       group.push({
@@ -160,12 +164,12 @@ function visiblePropertyGroups(noteProps, fields, showEmpty = true) {
   return groups;
 }
 
-function visibleProperties(noteProps, fields, showEmpty = true) {
-  return visiblePropertyGroups(noteProps, fields, showEmpty).flat();
+function visibleProperties(noteProps, fields, showEmpty = true, options) {
+  return visiblePropertyGroups(noteProps, fields, showEmpty, options).flat();
 }
 
-function searchableProperties(noteProps, fields) {
-  return visiblePropertyGroups(noteProps, fields)
+function searchableProperties(noteProps, fields, options) {
+  return visiblePropertyGroups(noteProps, fields, true, options)
     .flat()
     .filter((row) => row.items.length > 0)
     .map((row) => `${row.label}: ${row.items.map((item) => item.text).join(", ")}`)

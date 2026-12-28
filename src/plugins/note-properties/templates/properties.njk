@@ -9,11 +9,11 @@
         <dt>{{ property.label }}</dt>
         <dd>
           {%- for item in property.items -%}
-            {%- if item.isLink -%}
-              <a href="{{ item.href }}" target="_blank" rel="noopener noreferrer">{{ item.text }}</a>
-            {%- else -%}
-              {{ item.text }}
-            {%- endif -%}
+          {%- if item.isLink -%}
+            <a href="{{ item.href }}" target="_blank" rel="noopener noreferrer"{% if item.isAttachment %} class="attachment-link attachment-link-{{ item.kind }}"{% endif %}>{{ item.text }}</a>
+          {%- else -%}
+            {{ item.text }}
+          {%- endif -%}
             {%- if not loop.last %}, {% endif -%}
           {%- endfor -%}
         </dd>

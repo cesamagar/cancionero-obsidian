@@ -8,6 +8,51 @@ body {
     //   font-size: 14px;
     //  }
     //  h1 {
-    //   color: black;
-    //  }
+    //     color: black;
+    //   }
+  }
+
+/* Adjuntos PDF y audio */
+.attachment-link {
+  color: var(--text-accent, var(--interactive-accent, currentColor));
+}
+
+.attachment-embed {
+  display: block;
+  margin: 0.75rem 0;
+}
+
+.attachment-audio audio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.attachment-pdf iframe {
+  display: block;
+  width: 100%;
+  height: min(75vh, 900px);
+  min-height: 480px;
+  border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.35));
+  border-radius: 8px;
+  background: #fff;
+}
+
+.attachment-fallback {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--text-accent, var(--interactive-accent, currentColor));
+}
+
+.attachment-missing {
+  color: var(--text-muted, inherit);
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .attachment-pdf iframe {
+    min-height: 360px;
+    height: 70vh;
+  }
 }

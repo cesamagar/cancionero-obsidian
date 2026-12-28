@@ -10,6 +10,7 @@ const {
   parseFields,
   parseFieldRows,
 } = require("../noteProperties");
+const { createAttachmentIndex } = require("../attachments");
 
 const NOTE = {
   Tipo: ["Contenido/Audio/Música/Canción"],
@@ -257,5 +258,74 @@ describe("noteProperties", () => {
     expect(visibleProperties(undefined, "*")).toEqual([]);
     expect(visibleProperties([])).toEqual([]);
     expect(searchableProperties(null)).toBe("");
+  });
+});
+
+describe("noteProperties attachments", () => {
+  const attachmentIndex = createAttachmentIndex([
+    "Cancionero/Archivos/Audio/Cordero betsaida (D cap.2).m4a",
+    "Cancionero/Archivos/PDF's/Desde abajo, Ain Karem.pdf",
+  ]);
+  const options = { index: attachmentIndex, warn: false };
+
+  it("renderiza wikilink de PDF en propiedad Archivos", () => {
+    const rows = visibleProperties(
+      { Archivos: ["[[Desde abajo, Ain Karem.pdf]]"] },
+      "Archivos",
+      true,
+      options
+    );
+    const item = rows.find((row) => row.key === "Archivos");
+    expect(item.items).toEqual([
+      {
+        text: "Desde abajo, Ain Karem.pdf",
+        href: "/img/user/Cancionero/Archivos/PDF's/Desde%20abajo%2C%20Ain%20Karem.pdf",
+        isLink: true,
+        kind: "pdf",
+        isAttachment: true,
+      },
+    ]);
+  });
+
+  it("renderiza mezcla de enlace Markdown y audio en Grabación", () => {
+    const rows = visibleProperties(
+      {
+        Grabación: [
+          "[Original](https://www.youtube.com/watch?v=4lF3gK6jJrI)",
+          "[[Cordero betsaida (D cap.2).m4a|Acústico (D cap.2)]]",
+        ],
+      },
+      "Grabación",
+      true,
+      options
+    );
+    const item = rows.find((row) => row.key === "Grabación");
+    expect(item.items).toEqual([
+      {
+        text: "Original",
+        href: "https://www.youtube.com/watch?v=4lF3gK6jJrI",
+        isLink: true,
+      },
+      {
+        text: "Acústico (D cap.2)",
+        href: "/img/user/Cancionero/Archivos/Audio/Cordero%20betsaida%20(D%20cap.2).m4a",
+        isLink: true,
+        kind: "audio",
+        isAttachment: true,
+      },
+    ]);
+  });
+
+  it("adjunto inexistente no devuelve enlace roto", () => {
+    const rows = visibleProperties(
+      { Archivos: ["[[No existe.pdf]]"] },
+      "Archivos",
+      true,
+      options
+    );
+    const item = rows.find((row) => row.key === "Archivos");
+    expect(item.items).toEqual([
+      { text: "No existe.pdf", href: null, isLink: false, kind: "pdf", isAttachment: true },
+    ]);
   });
 });

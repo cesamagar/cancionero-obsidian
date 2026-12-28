@@ -5,6 +5,7 @@
 
 const { parseWikilink, createNoteIndex } = require("./noteLinks");
 const { parseMarkdownLink } = require("../noteProperties");
+const { getAttachmentLinkData } = require("../attachments");
 const { headerToId } = require("../utils");
 const { resolveFileProperty } = require("./exprEval");
 
@@ -49,6 +50,10 @@ let imageIndex = null;
 // populated by renderViews before rendering
 let noteIndex = null;
 
+// Attachment index for resolving PDF/audio wikilinks,
+// populated by renderViews before rendering
+let attachmentIndex = null;
+
 /**
  * Render a wikilink-shaped property value as an internal link, or a
  * styled dead link when the target isn't published. Returns null when
@@ -80,6 +85,19 @@ function formatMarkdownLinkValue(value) {
 	const link = parseMarkdownLink(value);
 	if (!link) return null;
 	return `<a href="${escapeHtml(link.href)}" class="external-link" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`;
+}
+
+function formatAttachmentLinkValue(value) {
+	const data = getAttachmentLinkData(value, {
+		index: attachmentIndex || undefined,
+	});
+	if (!data) return null;
+
+	if (!data.isLink) {
+		return `<span class="attachment-missing" title="Archivo no encontrado">${escapeHtml(data.text)}</span>`;
+	}
+
+	return `<a href="${escapeHtml(data.href)}" class="attachment-link attachment-link-${data.kind}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.text)}</a>`;
 }
 
 // --- Date formatting ---
@@ -274,6 +292,9 @@ function formatCellValue(value, column, row) {
 
 	if (Array.isArray(value)) {
 		return value.map((item) => {
+			const attachmentHtml = formatAttachmentLinkValue(item);
+			if (attachmentHtml) return attachmentHtml;
+
 			const linkHtml = formatNoteLinkValue(item);
 			if (linkHtml) return linkHtml;
 			const markdownHtml = formatMarkdownLinkValue(item);
@@ -310,6 +331,9 @@ function formatCellValue(value, column, row) {
 	}
 
 	if (typeof value === "string") {
+		const attachmentHtml = formatAttachmentLinkValue(value);
+		if (attachmentHtml) return attachmentHtml;
+
 		const linkHtml = formatNoteLinkValue(value);
 		if (linkHtml) return linkHtml;
 		const markdownHtml = formatMarkdownLinkValue(value);
@@ -612,6 +636,7 @@ function renderViews(queryResult, allNotes, options) {
 	const { properties, views } = queryResult;
 
 	imageIndex = (options && options.imageIndex) || null;
+	attachmentIndex = (options && options.attachmentIndex) || null;
 	noteIndex = createNoteIndex(allNotes);
 
 	// Build URL-to-title map for resolving link display names
