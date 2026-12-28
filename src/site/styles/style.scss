@@ -404,6 +404,134 @@ a.tag:hover {
     --callout-icon: lucide-quote;
 }
 
+/* Callouts personalizados del vault (callout-manager) */
+.callout[data-callout="archivos"] {
+    --callout-icon: lucide-archive;
+}
+.callout[data-callout="grabación"] {
+    --callout-color: 189, 86, 86;
+    --callout-icon: lucide-mic;
+}
+.callout[data-callout="contenidos"],
+.callout[data-callout="fuentes"] {
+    --callout-color: 221, 100, 100;
+    --callout-icon: lucide-library;
+}
+.callout[data-callout="definición"] {
+    --callout-color: 217, 198, 99;
+    --callout-icon: lucide-book-a;
+}
+.callout[data-callout="Contenidos relacionados"] {
+    --callout-color: 170, 70, 70;
+    --callout-icon: lucide-library;
+}
+.callout[data-callout="en-proceso"] {
+    --callout-color: 233, 151, 63;
+    --callout-icon: lucide-clipboard-list;
+}
+.callout[data-callout="libros"] {
+    --callout-color: 55, 154, 85;
+    --callout-icon: lucide-library;
+}
+.callout[data-callout="links"] {
+    --callout-color: 83, 223, 221;
+    --callout-icon: link;
+}
+.callout[data-callout="oracion"] {
+    --callout-color: 83, 223, 221;
+    --callout-icon: lucide-heart-handshake;
+}
+.callout[data-callout="diario"] {
+    --callout-color: 161, 106, 73;
+    --callout-icon: lucide-clipboard-list;
+}
+.callout[data-callout="pecados"] {
+    --callout-color: 251, 70, 76;
+    --callout-icon: lucide-shield-x;
+}
+.callout[data-callout="fiesta"] {
+    --callout-color: 168, 130, 255;
+    --callout-icon: lucide-cake;
+}
+.callout[data-callout="highlight-red"],
+.callout[data-callout="note-red"] {
+    --callout-color: 251, 70, 76;
+    --callout-icon: lucide-quote;
+}
+.callout[data-callout="note-red"] {
+    --callout-icon: lucide-sticky-note;
+}
+.callout[data-callout="highlight-pink"],
+.callout[data-callout="note-pink"] {
+    --callout-color: 227, 107, 167;
+}
+.callout[data-callout="highlight-pink"] {
+    --callout-icon: lucide-highlighter;
+}
+.callout[data-callout="note-pink"] {
+    --callout-icon: lucide-sticky-note;
+}
+.callout[data-callout="note-blue"] {
+    --callout-color: 82, 139, 212;
+    --callout-icon: lucide-sticky-note;
+}
+.callout[data-callout="pin-green"] {
+    --callout-color: 68, 207, 110;
+    --callout-icon: lucide-pin;
+}
+.callout[data-callout="note-green"],
+.callout[data-callout="image-green"] {
+    --callout-color: 68, 207, 110;
+}
+.callout[data-callout="note-green"] {
+    --callout-icon: lucide-sticky-note;
+}
+.callout[data-callout="image-green"] {
+    --callout-icon: lucide-image;
+}
+.callout[data-callout="note-yellow"],
+.callout[data-callout="highlight-yellow"],
+.callout[data-callout="mage-yellow"] {
+    --callout-color: 208, 181, 48;
+}
+.callout[data-callout="note-yellow"] {
+    --callout-icon: lucide-sticky-note;
+}
+.callout[data-callout="highlight-yellow"],
+.callout[data-callout="mage-yellow"] {
+    --callout-icon: lucide-image;
+}
+.callout[data-callout="image-orange"] {
+    --callout-color: 233, 151, 63;
+    --callout-icon: lucide-image;
+}
+.callout[data-callout="highlight-blue"] {
+    --callout-color: 82, 139, 212;
+    --callout-icon: lucide-quote;
+}
+.callout[data-callout="highlight-green"] {
+    --callout-color: 68, 207, 110;
+    --callout-icon: lucide-quote;
+}
+.callout[data-callout="highlight-purple"] {
+    --callout-color: 168, 130, 255;
+    --callout-icon: lucide-quote;
+}
+.callout[data-callout="highlight-orange"] {
+    --callout-color: 233, 151, 63;
+    --callout-icon: lucide-quote;
+}
+.callout[data-callout="person"] {
+    --callout-icon: lucide-user;
+}
+.callout[data-callout="files"] {
+    --callout-color: 82, 139, 212;
+    --callout-icon: lucide-file-text;
+}
+.callout[data-callout="recursos"] {
+    /* Sin icono ni color definidos: usa valores por defecto */
+}
+
 /* Dark mode lifts every callout colour so titles stay readable. */
 :where(.theme-dark) .callout {
     --callout-color: 120, 175, 205;
@@ -449,6 +577,83 @@ a.tag:hover {
 :where(.theme-dark) .callout[data-callout="quote"],
 :where(.theme-dark) .callout[data-callout="cite"] {
     --callout-color: 170, 180, 165;
+}
+
+/* Callouts personalizados del vault - modo oscuro */
+:where(.theme-dark) .callout[data-callout="grabación"] {
+    --callout-color: 235, 120, 110;
+}
+:where(.theme-dark) .callout[data-callout="contenidos"],
+:where(.theme-dark) .callout[data-callout="fuentes"] {
+    --callout-color: 255, 150, 150;
+}
+:where(.theme-dark) .callout[data-callout="definición"] {
+    --callout-color: 255, 220, 150;
+}
+:where(.theme-dark) .callout[data-callout="Contenidos relacionados"] {
+    --callout-color: 255, 120, 120;
+}
+:where(.theme-dark) .callout[data-callout="en-proceso"] {
+    --callout-color: 255, 180, 130;
+}
+:where(.theme-dark) .callout[data-callout="libros"] {
+    --callout-color: 130, 200, 150;
+}
+:where(.theme-dark) .callout[data-callout="links"] {
+    --callout-color: 130, 255, 255;
+}
+:where(.theme-dark) .callout[data-callout="oracion"] {
+    --callout-color: 130, 255, 255;
+}
+:where(.theme-dark) .callout[data-callout="diario"] {
+    --callout-color: 230, 160, 130;
+}
+:where(.theme-dark) .callout[data-callout="pecados"] {
+    --callout-color: 255, 120, 110;
+}
+:where(.theme-dark) .callout[data-callout="fiesta"] {
+    --callout-color: 220, 160, 255;
+}
+:where(.theme-dark) .callout[data-callout="highlight-red"],
+:where(.theme-dark) .callout[data-callout="note-red"] {
+    --callout-color: 255, 120, 110;
+}
+:where(.theme-dark) .callout[data-callout="highlight-pink"],
+:where(.theme-dark) .callout[data-callout="note-pink"] {
+    --callout-color: 255, 150, 200;
+}
+:where(.theme-dark) .callout[data-callout="note-blue"] {
+    --callout-color: 150, 200, 255;
+}
+:where(.theme-dark) .callout[data-callout="pin-green"] {
+    --callout-color: 130, 255, 150;
+}
+:where(.theme-dark) .callout[data-callout="note-green"],
+:where(.theme-dark) .callout[data-callout="image-green"] {
+    --callout-color: 130, 255, 150;
+}
+:where(.theme-dark) .callout[data-callout="note-yellow"],
+:where(.theme-dark) .callout[data-callout="highlight-yellow"],
+:where(.theme-dark) .callout[data-callout="mage-yellow"] {
+    --callout-color: 255, 220, 130;
+}
+:where(.theme-dark) .callout[data-callout="image-orange"] {
+    --callout-color: 255, 180, 130;
+}
+:where(.theme-dark) .callout[data-callout="highlight-blue"] {
+    --callout-color: 150, 200, 255;
+}
+:where(.theme-dark) .callout[data-callout="highlight-green"] {
+    --callout-color: 130, 255, 150;
+}
+:where(.theme-dark) .callout[data-callout="highlight-purple"] {
+    --callout-color: 220, 160, 255;
+}
+:where(.theme-dark) .callout[data-callout="highlight-orange"] {
+    --callout-color: 255, 180, 130;
+}
+:where(.theme-dark) .callout[data-callout="files"] {
+    --callout-color: 150, 200, 255;
 }
 
 .callout {
