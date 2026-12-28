@@ -9,6 +9,10 @@ const DEFAULT_SPEED = 20; // píxeles por segundo
 const MIN_SPEED = 10;
 const MAX_SPEED = 50;
 
+// Mapeo entre slider visual (1-10) y velocidad real (px/s)
+const sliderToSpeed = (v) => v * 5;
+const speedToSlider = (s) => Math.round(s / 5);
+
   let saved = localStorage.getItem(STORAGE_KEY);
   let state = {
     enabled: false,
@@ -43,16 +47,16 @@ const MAX_SPEED = 50;
 
     speedSlider = document.createElement("input");
     speedSlider.type = "range";
-    speedSlider.min = MIN_SPEED;
-    speedSlider.max = MAX_SPEED;
+    speedSlider.min = 1;
+    speedSlider.max = 10;
     speedSlider.step = 1;
-    speedSlider.value = state.speed;
+    speedSlider.value = speedToSlider(state.speed);
     speedSlider.className = "autoscroll-speed";
-    speedSlider.title = "Velocidad de desplazamiento (px/s)";
+    speedSlider.title = "Velocidad de desplazamiento";
 
     speedLabel = document.createElement("span");
     speedLabel.className = "autoscroll-speed-label";
-    speedLabel.textContent = state.speed.toFixed(0) + " px/s";
+    speedLabel.textContent = speedSlider.value;
 
     container.appendChild(btn);
     container.appendChild(speedSlider);
@@ -66,7 +70,7 @@ const MAX_SPEED = 50;
       btn.setAttribute("aria-pressed", "true");
       btn.classList.add("active");
       btn.querySelector(".autoscroll-icon").textContent = "⏸";
-      btn.querySelector(".autoscroll-text").textContent = `Desplazando (${Math.round(state.speed)} px/s)`;
+      btn.querySelector(".autoscroll-text").textContent = "Desplazando";
     } else {
       btn.setAttribute("aria-pressed", "false");
       btn.classList.remove("active");
@@ -144,8 +148,9 @@ const MAX_SPEED = 50;
   function initListeners() {
     btn.addEventListener("click", toggle);
     speedSlider.addEventListener("input", (e) => {
-      state.speed = parseFloat(e.target.value);
-      speedLabel.textContent = Math.round(state.speed) + " px/s";
+      const sliderValue = parseFloat(e.target.value);
+      state.speed = sliderToSpeed(sliderValue);
+      speedLabel.textContent = sliderValue;
       saveState();
     });
     window.addEventListener("wheel", onUserWheel, { passive: true });
