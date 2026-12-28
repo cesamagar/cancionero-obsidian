@@ -12,7 +12,7 @@
 ¿A[C]dónde te escon[G]diste,
 A[F]mado, y me de[Dm]jaste con ge[G]mido?
 [F]Como el ciervo hu[G]iste,
-[C]ha[*(][Em][*)]biéndome he[Am]rido;
+[C]habiéndo[*(][Em][*)]me he[Am]rido;
 [F]salí tras ti cla[Dm]mado, y eras [G]ido.
 Y eras [C]ido. [F][*-][C][*-][F][*...]
 
