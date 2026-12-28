@@ -57,8 +57,11 @@ body {
   }
 }
 
-/* Auto-scroll control */
+/* Auto-scroll control - elemento fijo superpuesto */
 .autoscroll-control {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -66,8 +69,11 @@ body {
   background: var(--background-secondary, rgba(128, 128, 128, 0.08));
   border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.3));
   border-radius: var(--radius-m, 12px);
-  margin: 0.75rem 0;
+  margin: 0;
   font-size: 0.85rem;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .autoscroll-btn {

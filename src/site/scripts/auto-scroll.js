@@ -9,7 +9,6 @@
   const MIN_SPEED = 0.5;
   const MAX_SPEED = 5;
 
-  // Leer preferencia guardada
   let saved = localStorage.getItem(STORAGE_KEY);
   let state = {
     enabled: false,
@@ -24,14 +23,12 @@
     }
   }
 
-  // Elementos del DOM
   let container, btn, speedSlider, speedLabel;
   let rafId = null;
-  let lastScrollY = window.scrollY;
   let isUserScrolling = false;
   let userScrollTimer = null;
+  let isAutoScrolling = false; // Nueva bandera para distinguir scroll automático
 
-  // Crear UI
   function createUI() {
     container = document.createElement("div");
     container.className = "autoscroll-control";
@@ -60,17 +57,10 @@
     container.appendChild(speedSlider);
     container.appendChild(speedLabel);
 
-    // Insertar después del header-meta o al inicio del main
-    const headerMeta = document.querySelector(".header-meta");
-    const main = document.querySelector("main.content");
-    if (headerMeta && main) {
-      headerMeta.parentNode.insertBefore(container, headerMeta.nextSibling);
-    } else if (main) {
-      main.insertBefore(container, main.firstChild);
-    }
+    // Insertar al final del body, como elemento fijo superpuesto
+    document.body.appendChild(container);
   }
 
-  // Actualizar texto del botón
   function updateBtn() {
     if (state.enabled) {
       btn.setAttribute("aria-pressed", "true");
@@ -85,12 +75,10 @@
     }
   }
 
-  // Guardar estado
   function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
-  // Iniciar auto-scroll
   function start() {
     if (state.enabled) return;
     state.enabled = true;
@@ -99,7 +87,6 @@
     scrollLoop();
   }
 
-  // Detener auto-scroll
   function stop() {
     if (!state.enabled) return;
     state.enabled = false;
@@ -111,25 +98,24 @@
     }
   }
 
-  // Toggle
   function toggle() {
     if (state.enabled) stop();
     else start();
   }
 
-  // Bucle de scroll
   function scrollLoop() {
     if (!state.enabled) return;
 
-    // Solo scroll si el usuario no está haciendo scroll manual
-    if (!isUserScrolling) {
+    // Solo scroll si no estamos en modo auto-scroll (evitar bucle)
+    if (!isUserScrolling && !isAutoScrolling) {
+      isAutoScrolling = true;
       window.scrollBy(0, state.speed);
+      isAutoScrolling = false;
     }
 
     rafId = requestAnimationFrame(scrollLoop);
   }
 
-  // Detectar scroll manual del usuario
   function onUserScroll() {
     isUserScrolling = true;
     if (userScrollTimer) clearTimeout(userScrollTimer);
@@ -137,13 +123,11 @@
       isUserScrolling = false;
     }, 300);
 
-    // Si está activado y el usuario hace scroll, detener el auto-scroll
     if (state.enabled) {
       stop();
     }
   }
 
-  // Event listeners
   function initListeners() {
     btn.addEventListener("click", toggle);
     speedSlider.addEventListener("input", (e) => {
@@ -154,19 +138,16 @@
     window.addEventListener("scroll", onUserScroll, { passive: true });
   }
 
-  // Inicializar
   function init() {
     createUI();
     initListeners();
     updateBtn();
 
-    // Si estaba activado antes, iniciar
     if (state.enabled) {
       start();
     }
   }
 
-  // Esperar a que el DOM esté listo
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {
