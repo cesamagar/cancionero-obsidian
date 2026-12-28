@@ -3,7 +3,7 @@
 ---
 
 
-> [!grabación]- Grabación
+> [!grabación] Grabación
 > 
 
 ```chords
