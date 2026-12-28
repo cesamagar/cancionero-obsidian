@@ -6,7 +6,9 @@
 - Entrada
 	[[Cancionero/Cantos/Adeste Fideles\|Adeste Fideles]]
 - Gloria
+	[[Cancionero/Cantos/Gloria, Palazón\|Gloria, Palazón]]
 - Aleluya
+	[[Cancionero/Cantos/Aleluya, Kairoi\|Aleluya, Kairoi]]
 - Ofertorio
 	[[Cancionero/Cantos/Desde abajo, Ain Karem\|Desde abajo, Ain Karem]]
 - Santo

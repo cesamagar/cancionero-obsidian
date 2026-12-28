@@ -5,7 +5,6 @@
 
 > [!grabación]- Grabación
 
-![[Recording 20261221123058.m4a]]
 
 ```chords
 {start_of_verse}
