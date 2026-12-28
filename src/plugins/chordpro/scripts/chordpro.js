@@ -91,7 +91,12 @@
           var hasChord = Array.prototype.some.call(chords, function (chord) {
             return chord.textContent.trim() !== "";
           });
+          var lyrics = row.querySelectorAll(".lyrics");
+          var hasLyrics = Array.prototype.some.call(lyrics, function (lyric) {
+            return lyric.textContent.trim() !== "";
+          });
           row.classList.toggle("chordpro-row--no-chords", !hasChord);
+          row.classList.toggle("chordpro-row--chords-only", hasChord && !hasLyrics);
         });
         block.dataset.chordproReady = "true";
         toolbar.hidden = false;
