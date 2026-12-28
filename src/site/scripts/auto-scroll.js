@@ -43,7 +43,7 @@ const speedToSlider = (s) => Math.round(s / 5);
     btn.className = "autoscroll-btn";
     btn.setAttribute("aria-pressed", "false");
     btn.title = "Activar/desactivar desplazamiento automático";
-    btn.innerHTML = '<span class="autoscroll-icon">▶</span><span class="autoscroll-text">Desplazar</span>';
+    btn.innerHTML = '<span class="autoscroll-icon">▶</span>';
 
     speedSlider = document.createElement("input");
     speedSlider.type = "range";
@@ -69,12 +69,10 @@ const speedToSlider = (s) => Math.round(s / 5);
       btn.setAttribute("aria-pressed", "true");
       btn.classList.add("active");
       btn.querySelector(".autoscroll-icon").textContent = "⏸";
-      btn.querySelector(".autoscroll-text").textContent = "Desplazando";
     } else {
       btn.setAttribute("aria-pressed", "false");
       btn.classList.remove("active");
       btn.querySelector(".autoscroll-icon").textContent = "▶";
-      btn.querySelector(".autoscroll-text").textContent = "Desplazar";
     }
   }
 
