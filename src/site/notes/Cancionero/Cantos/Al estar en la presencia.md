@@ -9,7 +9,7 @@
 ```chords
 
 {start_of_intro}
-[A] - [C#m] - [D] - [F#m] - [E] - [A]
+[A/C#m/D/F#m/E/A]
 {end_of_intro}
 
 {start_of_verse}
