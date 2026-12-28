@@ -63,9 +63,10 @@ body {
   bottom: 1rem;
   right: 1rem;
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
   background: var(--background-secondary, rgba(128, 128, 128, 0.08));
   border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.3));
   border-radius: var(--radius-m, 12px);
@@ -109,7 +110,7 @@ body {
 }
 
 .autoscroll-speed {
-  width: 110px;
+  width: 120px;
   height: 6px;
   border-radius: 3px;
   background: var(--background-modifier-border, rgba(128, 128, 128, 0.3));
@@ -129,16 +130,18 @@ body {
 }
 
 .autoscroll-speed-label {
-  min-width: 2.5rem;
-  text-align: right;
+  text-align: center;
   font-size: 0.8rem;
   color: var(--text-muted, inherit);
 }
 
 @media (max-width: 640px) {
   .autoscroll-control {
+    bottom: 0.5rem;
+    right: 0.5rem;
+    left: 0.5rem;
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
     gap: 0.4rem;
     padding: 0.6rem 1rem;
   }
@@ -149,9 +152,5 @@ body {
 
   .autoscroll-speed {
     width: 100%;
-  }
-
-  .autoscroll-speed-label {
-    text-align: center;
   }
 }
