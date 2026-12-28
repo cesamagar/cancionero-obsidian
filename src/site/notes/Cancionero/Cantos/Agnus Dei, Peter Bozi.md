@@ -7,12 +7,14 @@
 > 
 
 ```chords
+{c: Cap: 3 o 2}
+
 [G]Ag-[D]nus [C]Dei,
 qui[Em] tollis pe[D]ccata [C]mun[G]di,
 [Am7]miserere [G]no-[D]bis. (x2)
 
 [G]Ag-[D]nus [C]Dei,
 qui[Em] tollis pe[D]ccata [C]mun[G]di,
-//: [Am7]dona [G]nobis [D]pacem. ://
+//: [Am7]dona [G]nobis pa[D]cem. ://
 ```
 
