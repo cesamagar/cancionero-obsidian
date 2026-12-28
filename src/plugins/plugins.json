@@ -32,6 +32,21 @@
         "src/plugins/banners/templates/banner.njk",
         "src/plugins/banners/templates/head.njk"
       ]
+    },
+    "callout-studio": {
+      "repo": "Callout-Studio/digital-garden",
+      "installedVersion": "1.0.1",
+      "installedRef": "v1.0.1",
+      "installedAt": "2026-12-28T09:03:13.831Z",
+      "enabled": true,
+      "files": [
+        "src/plugins/callout-studio/LICENSE",
+        "src/plugins/callout-studio/README.md",
+        "src/plugins/callout-studio/garden-plugin.json",
+        "src/plugins/callout-studio/head.njk",
+        "src/plugins/callout-studio/index.js",
+        "src/plugins/callout-studio/screenshot.png"
+      ]
     }
   }
 }
