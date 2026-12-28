@@ -3,6 +3,7 @@
 ---
 
 
+### Esquema cantos
 - Entrada
 	[[Cancionero/Cantos/Adeste Fideles\|Adeste Fideles]]
 - Gloria
@@ -10,8 +11,14 @@
 - Aleluya
 	[[Cancionero/Cantos/Aleluya, Kairoi\|Aleluya, Kairoi]]
 - Ofertorio
-	[[Cancionero/Cantos/Desde abajo, Ain Karem\|Desde abajo, Ain Karem]]
+	[[Cancionero/Cantos/Yo soy un pastorcillo\|Yo soy un pastorcillo]]
 - Santo
+	[[Cancionero/Cantos/Santo, Heandel\|Santo, Heandel]]
 - Cordero
+	[[Cancionero/Cantos/Cordero de Dios, Betsaida\|Cordero de Dios, Betsaida]]
 - Comunión
+	[[Cancionero/Cantos/Desde abajo, Ain Karem\|Desde abajo, Ain Karem]]
 - Salida
+	[[Cancionero/Cantos/El tamborilero\|El tamborilero]]
+
+
