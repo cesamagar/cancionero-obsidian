@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/cancionero/cantos-ws/","dgPassFrontmatter":true,"dg-note-properties":{}}
+{"Tipo":["WS"],"dg-publish":true,"permalink":"/cancionero/cantos-ws/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["WS"]}}
 ---
 
 
