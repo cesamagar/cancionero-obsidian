@@ -10,19 +10,21 @@
 > 	![[Alabanzas al rey (Am).mp3|Acústico (Am)]]
 
 ```chords
-{star_of_verse}
+{c: Capo 3}
+
+{start_of_verse}
 Hoy [Am]vengo a ofrecerme pos[Em]trada ante [Am]Ti
 Mi cora[Dm]zón puede estar a[E]hí
 El [Am]cielo se viste de [Dm]ga-a-la
 Ja[F]más se ha visto a[E]sí
 {end_of_verse}
 
-{star_of_bridge}
+{start_of_bridge}
 Y en hu[Dm]milde pesebre ah[F]í en Belén
 [E]Ha nacido el [E]rey
 {end_of_bridge}
 
-{star_of_chorus}
+{start_of_chorus}
 Alabanzas al [F]Re-[G]e-[D]ey
 Alabanzas al [G]Re-e-[Am]ey
 Alabanzas al [F]Re-[G]e-[C]ey
@@ -37,10 +39,9 @@ A ren[Dm]dir adora[E]ción
 a [F]Dios nueva canción
 {end_of_verse}
 
-{star_of_bridge}
+{start_of_bridge}
 Pues al [Dm]mundo ha llegado el re[F]galo de Dios
 [E]Paz y salva[E]ción
 {end_of_bridge}
 ```
 
-E
