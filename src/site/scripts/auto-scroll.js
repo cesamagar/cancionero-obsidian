@@ -25,7 +25,6 @@
 
   let container, btn, speedSlider, speedLabel;
   let rafId = null;
-  let isAutoScrolling = false; // true mientras estamos haciendo scrollBy
 
   function createUI() {
     container = document.createElement("div");
@@ -110,24 +109,13 @@
       return;
     }
 
-    // Marcar que estamos haciendo scroll automático
-    isAutoScrolling = true;
     window.scrollBy(0, state.speed);
-
-    // Después de un breve tiempo, permitir que scrolls futuros se detecten como del usuario
-    setTimeout(() => {
-      isAutoScrolling = false;
-    }, 50);
-
     rafId = requestAnimationFrame(scrollLoop);
   }
 
-  function onUserScroll() {
-    // Si estamos en medio de un scroll automático, ignorar
-    if (isAutoScrolling) {
-      return;
-    }
-
+  function onUserWheel() {
+    // El evento 'wheel' solo se dispara con interacción del usuario
+    // (rueda del ratón/trackpad), NO con window.scrollBy() programático
     if (state.enabled) {
       stop();
     }
@@ -140,7 +128,8 @@
       speedLabel.textContent = state.speed.toFixed(1);
       saveState();
     });
-    window.addEventListener("scroll", onUserScroll, { passive: true });
+    // 'wheel' solo se dispara con interacción del usuario, no con scrollBy()
+    window.addEventListener("wheel", onUserWheel, { passive: true });
   }
 
   function init() {
