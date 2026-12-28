@@ -5,7 +5,7 @@
 
 > [!cantos] [[Cancionero/WS's/Cantos WS\|Cantos]]
 
-> [!cancioneros] [[Cancionero/Cancioneros/Cancioneros\|Cancioneros]]
+> [!cancioneros] [[Cancionero/WS's/WS Cancioneros\|WS Cancioneros]]
 
 > [!misa] [[WS Misa por secciones\|Misa por secciones]]
 
