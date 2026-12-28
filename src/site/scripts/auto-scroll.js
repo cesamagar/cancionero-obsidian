@@ -5,9 +5,9 @@
   if (!window.location.pathname.includes("/cancionero/cantos/")) return;
 
   const STORAGE_KEY = "cancionero-autoscroll";
-  const DEFAULT_SPEED = 20; // píxeles por segundo
-  const MIN_SPEED = 5;
-  const MAX_SPEED = 100;
+const DEFAULT_SPEED = 20; // píxeles por segundo
+const MIN_SPEED = 10;
+const MAX_SPEED = 50;
 
   let saved = localStorage.getItem(STORAGE_KEY);
   let state = {
