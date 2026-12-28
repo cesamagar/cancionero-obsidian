@@ -102,6 +102,11 @@
   font-weight: 700;
   line-height: 1.35;
   white-space: pre;
+  margin-right: 0.4rem;
+}
+
+.chordpro-output .chord:last-child {
+  margin-right: 0;
 }
 
 .chordpro-output .chordpro-row--no-chords .chord {
