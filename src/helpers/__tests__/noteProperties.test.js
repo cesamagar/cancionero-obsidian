@@ -7,6 +7,7 @@ const {
   visibleProperties,
   visiblePropertyGroups,
   searchableProperties,
+  hiddenSearchableProperties,
   parseFields,
   parseFieldRows,
 } = require("../noteProperties");
@@ -258,6 +259,63 @@ describe("noteProperties", () => {
     expect(visibleProperties(undefined, "*")).toEqual([]);
     expect(visibleProperties([])).toEqual([]);
     expect(searchableProperties(null)).toBe("");
+  });
+});
+
+describe("noteProperties hidden searchable properties", () => {
+  const attachmentIndex = createAttachmentIndex([]);
+  const options = { index: attachmentIndex, warn: false };
+
+  it("includes Letra and other non-visible properties in hidden searchable text", () => {
+    const text = hiddenSearchableProperties(
+      NOTE,
+      "Autor, Idioma", // solo estas son visibles
+      true,
+      options
+    );
+    expect(text).toContain("Letra: Desde abajo, desde dentro, desde cerca");
+    expect(text).toContain("Grabación: https://www.youtube.com/watch?v=hSQ17dDCQIw");
+    expect(text).toContain("Tonalidad: G#");
+    expect(text).toContain("Capo: 1");
+    expect(text).not.toContain("Autor: Ain Karem"); // visible, no oculta
+    expect(text).not.toContain("Idioma: Español"); // visible, no oculta
+  });
+
+  it("excludes internal system keys (dg-*, tags, cssclasses, permalink)", () => {
+    const text = hiddenSearchableProperties(
+      {
+        Autor: "Ain Karem",
+        dgShowProperties: true,
+        permalink: "/cancionero/test/",
+        tags: ["encarnación"],
+        cssclasses: ["clase1"],
+        Letra: "Letra de prueba",
+      },
+      "Autor", // solo Autor es visible, el resto son ocultas
+      true,
+      options
+    );
+    expect(text).toContain("Letra: Letra de prueba");
+    expect(text).not.toContain("dgShowProperties");
+    expect(text).not.toContain("permalink");
+    expect(text).not.toContain("tags");
+    expect(text).not.toContain("cssclasses");
+  });
+
+  it("returns empty string when there are no hidden properties", () => {
+    const text = hiddenSearchableProperties(
+      { Autor: "Ain Karem", Idioma: "Español" },
+      "Autor, Idioma",
+      true,
+      options
+    );
+    expect(text).toBe("");
+  });
+
+  it("returns empty string for null or malformed props", () => {
+    expect(hiddenSearchableProperties(null)).toBe("");
+    expect(hiddenSearchableProperties(undefined)).toBe("");
+    expect(hiddenSearchableProperties([])).toBe("");
   });
 });
 

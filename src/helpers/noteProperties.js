@@ -176,6 +176,47 @@ function searchableProperties(noteProps, fields, options) {
     .join(" ");
 }
 
+/**
+ * Devuelve texto de búsqueda para todas las propiedades que tienen valor
+ * pero NO están en la lista de campos visibles (fields).
+ *
+ * Se excluyen claves internas del sistema (dg-*, tags, cssclasses, permalink)
+ * para no indexar metadatos del plugin. Se incluye Letra y cualquier otra
+ * propiedad personalizada del usuario.
+ *
+ * Este texto se añade al índice de búsqueda pero NO se renderiza en la página.
+ */
+function hiddenSearchableProperties(noteProps, fields, options) {
+  if (!noteProps || typeof noteProps !== "object" || Array.isArray(noteProps)) {
+    return "";
+  }
+
+  const parsedRows = parseFieldRows(fields);
+  const isWildcard = parsedRows === "*";
+  const visibleFields = isWildcard
+    ? Object.keys(noteProps)
+    : parsedRows.flat();
+  const visibleNormalized = new Set(visibleFields.map((f) => normalizeKey(f)));
+
+  const parts = [];
+
+  for (const [key, value] of Object.entries(noteProps)) {
+    const lower = key.toLowerCase();
+    // Claves internas del plugin: no indexar
+    if (lower.startsWith("dg")) continue;
+    if (["tags", "cssclasses", "permalink"].includes(lower)) continue;
+    // Ya está visible: no duplicar
+    if (visibleNormalized.has(normalizeKey(key))) continue;
+
+    const items = toItems(value, options);
+    if (items.length === 0) continue;
+
+    parts.push(`${labelFor(key)}: ${items.map((item) => item.text).join(", ")}`);
+  }
+
+  return parts.join(" ");
+}
+
 module.exports = {
   DEFAULT_FIELD_ROWS,
   DEFAULT_FIELDS,
@@ -185,4 +226,5 @@ module.exports = {
   visiblePropertyGroups,
   visibleProperties,
   searchableProperties,
+  hiddenSearchableProperties,
 };

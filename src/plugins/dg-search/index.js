@@ -1,6 +1,9 @@
 const fs = require("fs");
 const path = require("path");
-const { searchableProperties } = require("../../helpers/noteProperties");
+const {
+  searchableProperties,
+  hiddenSearchableProperties,
+} = require("../../helpers/noteProperties");
 
 // Same tag pattern as the core taggify filter (.eleventy.js).
 const tagRegex = /(^|\s|\>)(#[^\s!@#$%^&*()=+\.,\[{\]};:'"?><]+)(?!([^<]*>))/g;
@@ -32,8 +35,12 @@ module.exports = {
     });
 
     eleventyConfig.addFilter("searchableNoteContent", function (content, noteProps) {
-      const propertyText = searchableProperties(noteProps);
-      return propertyText ? `${content} ${propertyText}` : content;
+      const visibleText = searchableProperties(noteProps);
+      const hiddenText = hiddenSearchableProperties(noteProps);
+      const parts = [content];
+      if (visibleText) parts.push(visibleText);
+      if (hiddenText) parts.push(hiddenText);
+      return parts.join(" ");
     });
 
     eleventyConfig.addFilter("validJson", function (variable) {
