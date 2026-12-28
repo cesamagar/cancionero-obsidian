@@ -8,7 +8,7 @@
 
 ```chords
 
-{satart_of_chorus}
+{start_of_chorus}
 [D]VIENEN CON ALEGRÍA SEÑOR,
 CANTANDO VIENEN CON [D7]ALEGRÍA, SEÑOR,
 [G]LOS QUE CA[A]MINAN POR LA [F#m]VIDA, SE[Bm]ÑOR,
@@ -22,7 +22,7 @@ a un mundo que busca y que[A]_no alca-a-anza
 caminos de amor y de[D]_amistad.
 {end_of_verse}
 
-{satart_of_chorus}
+{start_of_chorus}
 [D]VIENEN CON ALEGRÍA SEÑOR,
 CANTANDO VIENEN CON [D7]ALEGRÍA, SEÑOR,
 [G]LOS QUE CA[A]MINAN POR LA [F#m]VIDA, SE[Bm]ÑOR,
@@ -36,7 +36,7 @@ deseos de un mundo más hu[A]ma-a-ano
 que nacen del bien y la ver[D]dad.
 {end_of_verse}
 
-{satart_of_chorus}
+{start_of_chorus}
 [D]VIENEN CON ALEGRÍA SEÑOR,
 CANTANDO VIENEN CON [D7]ALEGRÍA, SEÑOR,
 [G]LOS QUE CA[A]MINAN POR LA [F#m]VIDA, SE[Bm]ÑOR,
@@ -50,7 +50,7 @@ El mundo sabrá que por he[A]re-e-encia,
 le aguardan tristezas y do[A]lor.
 {end_of_verse}
 
-{satart_of_chorus}
+{start_of_chorus}
 [D]VIENEN CON ALEGRÍA SEÑOR,
 CANTANDO VIENEN CON [D7]ALEGRÍA, SEÑOR,
 [G]LOS QUE CA[A]MINAN POR LA [F#m]VIDA, SE[Bm]ÑOR,
