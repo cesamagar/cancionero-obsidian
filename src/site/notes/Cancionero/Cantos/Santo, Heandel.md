@@ -8,7 +8,7 @@
 
 ```chords
 {start_of_verse}
-{c: 2}
+{c: Capo 2}
 
 [Am]San[Dm]to, [G]San[C]to,
 [F]Santo es el Se[Dm]ñor
