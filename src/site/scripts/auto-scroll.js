@@ -17,7 +17,9 @@
 
   if (saved) {
     try {
-      state = JSON.parse(saved);
+      const parsed = JSON.parse(saved);
+      state.enabled = parsed.enabled === true;
+      state.speed = parseFloat(parsed.speed) || DEFAULT_SPEED;
     } catch (e) {
       // ignore
     }
@@ -62,7 +64,7 @@
       btn.setAttribute("aria-pressed", "true");
       btn.classList.add("active");
       btn.querySelector(".autoscroll-icon").textContent = "⏸";
-      btn.querySelector(".autoscroll-text").textContent = "Desplazando";
+      btn.querySelector(".autoscroll-text").textContent = `Desplazando (${state.speed.toFixed(1)})`;
     } else {
       btn.setAttribute("aria-pressed", "false");
       btn.classList.remove("active");
