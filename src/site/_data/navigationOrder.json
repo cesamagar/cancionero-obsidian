@@ -1,9 +1,11 @@
 {
   "/": [
-    "Cancionero"
+    "Cancionero",
+    "callout-studio-web"
   ],
   "/Cancionero": [
-    "Cancionero digital",
+    "HOME Cancionero digital",
+    "Cantos WS",
     "Cancioneros",
     "Cantos"
   ],
@@ -18,6 +20,15 @@
     "El niño Dios ha nacido en Belén",
     "El tamborilero",
     "Gloria, Palazón",
-    "Santo, Heandel"
+    "Santo, Heandel",
+    "A la tarde te examinarán en el amor",
+    "Acuérdate madre",
+    "Agnus Dei, Peter Bozi",
+    "Al estar en la presencia",
+    "Alabanzas al Rey",
+    "Alégrate María",
+    "Alegre la mañana",
+    "Alleluia No. 1,  Donald Fishel (Esp)",
+    "Yo soy un pastorcillo"
   ]
 }
