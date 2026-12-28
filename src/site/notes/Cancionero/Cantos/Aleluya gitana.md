@@ -9,7 +9,7 @@
 ```chords
 {c: Capo 1}
 
-{Intro}
+{c: Intro}
 [F] [E] [F] [E]
 
 {start_of_chorus}
