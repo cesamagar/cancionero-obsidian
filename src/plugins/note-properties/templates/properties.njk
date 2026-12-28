@@ -1,4 +1,6 @@
-{% set propertyGroups = noteProps | visibleNotePropertyGroups(pluginSettings.fields, pluginSettings.showEmpty) %}
+{% set tipo = noteProps.Tipo | first %}
+{% set fields = tipo | resolveFieldsForType(pluginSettings.fields) %}
+{% set propertyGroups = noteProps | visibleNotePropertyGroups(fields, pluginSettings.showEmpty, undefined, tipo) %}
 {% if settings.dgShowProperties != false and propertyGroups.length > 0 %}
 <section class="note-properties" aria-label="Propiedades de la nota">
   <div class="note-properties-groups">
@@ -12,7 +14,11 @@
           {%- if item.isLink -%}
             <a href="{{ item.href }}" target="_blank" rel="noopener noreferrer"{% if item.isAttachment %} class="attachment-link attachment-link-{{ item.kind }}"{% endif %}>{{ item.text }}</a>
           {%- else -%}
-            {{ item.text }}
+            {% if property.key == "Fecha" %}
+              {{ item.text | formatDateDDMMYYYY }}
+            {% else %}
+              {{ item.text }}
+            {% endif %}
           {%- endif -%}
             {%- if not loop.last %}, {% endif -%}
           {%- endfor -%}

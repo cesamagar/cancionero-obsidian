@@ -16,6 +16,52 @@ const FIELD_LABELS = {
 const SYSTEM_KEYS = new Set(["tags", "cssclasses", "permalink", "letra"]);
 const { getAttachmentLinkData } = require("./attachments");
 
+// Campos por tipo de nota. Cuando el tipo es undefined o no coincide, se
+// usan los campos por defecto (canciones).
+const TYPE_FIELD_ROWS = {
+  cancionero: [
+    ["Archivo"],
+    ["Ámbito", "Fecha"],
+    ["Ciclo", "Tiempo-Litúrgico"],
+    ["N. Semana", "Día-Semana"],
+  ],
+  ws: [],
+};
+
+/**
+ * Devuelve las filas de campos según el tipo de nota.
+ * - tipo "cancionero": filas específicas de cancionero
+ * - tipo "ws": sin campos (vacío)
+ * - cualquier otro / undefined: campos por defecto (canciones)
+ */
+function resolveNoteTypeFields(tipo, fieldsDefault) {
+  const tipoNormalizado = String(tipo || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+  if (tipoNormalizado === "ws" || tipoNormalizado.includes("ws")) {
+    return [];
+  }
+
+  if (tipoNormalizado === "cancionero" || tipoNormalizado.includes("cancionero")) {
+    return TYPE_FIELD_ROWS.cancionero;
+  }
+
+  return fieldsDefault;
+}
+
+/**
+ * Formatea una fecha ISO (YYYY-MM-DD o YYYY-MM-DDTHH:mm:ss) a DD-MM-YYYY.
+ * Devuelve la cadena original si no es una fecha válida.
+ */
+function formatDateDDMMYYYY(fecha) {
+  if (!fecha) return "";
+  const match = String(fecha).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return String(fecha);
+  return `${match[3]}-${match[2]}-${match[1]}`;
+}
+
 function normalizeKey(key) {
   return key
     .normalize("NFD")
@@ -121,12 +167,13 @@ function parseFields(fields) {
   return rows === "*" ? "*" : rows.flat();
 }
 
-function visiblePropertyGroups(noteProps, fields, showEmpty = true, options) {
+function visiblePropertyGroups(noteProps, fields, showEmpty = true, options, tipo) {
   if (!noteProps || typeof noteProps !== "object" || Array.isArray(noteProps)) {
     return [];
   }
 
-  const parsedRows = parseFieldRows(fields);
+  const resolvedFields = resolveNoteTypeFields(tipo, fields);
+  const parsedRows = parseFieldRows(resolvedFields);
   const isWildcard = parsedRows === "*";
   const rows = isWildcard ? [Object.keys(noteProps)] : parsedRows;
   const byNormalized = new Map(
@@ -164,8 +211,8 @@ function visiblePropertyGroups(noteProps, fields, showEmpty = true, options) {
   return groups;
 }
 
-function visibleProperties(noteProps, fields, showEmpty = true, options) {
-  return visiblePropertyGroups(noteProps, fields, showEmpty, options).flat();
+function visibleProperties(noteProps, fields, showEmpty = true, options, tipo) {
+  return visiblePropertyGroups(noteProps, fields, showEmpty, options, tipo).flat();
 }
 
 function searchableProperties(noteProps, fields, options) {
@@ -227,4 +274,6 @@ module.exports = {
   visibleProperties,
   searchableProperties,
   hiddenSearchableProperties,
+  resolveNoteTypeFields,
+  formatDateDDMMYYYY,
 };
