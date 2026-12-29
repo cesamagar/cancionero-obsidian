@@ -10,3 +10,5 @@
 
 > [!misa] [[Cancionero/WS's/WS Misa por secciones\|Misa por secciones]]
 
+> [!libro] [[Cancionero/WS's/WS Liturgia de las horas\|Liturgia de las Horas]]
+
