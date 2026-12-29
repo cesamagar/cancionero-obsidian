@@ -1,5 +1,5 @@
 ---
-{"Tipo":["Cancionero"],"Archivos":null,"Ámbito":["Misa"],"Ciclo":"B","Tiempo-Litúrgico":["Navidad"],"N. Semana":"1","Día-Semana":["1.Domingo"],"Fecha":"2026-12-27T18:18:00","dg-publish":true,"permalink":"/cancionero/cancioneros/b-nav-i-domingo-sagrada-familia-p-henar-valladolid/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["Cancionero"],"Archivos":null,"Ámbito":["Misa"],"Ciclo":"B","Tiempo-Litúrgico":["Navidad"],"N. Semana":"1","Día-Semana":["1.Domingo"],"Fecha":"2026-12-27T18:18:00"}}
+{"Tipo":["Cancionero"],"Archivos":null,"Ámbito":["Misa"],"Ciclo":"B","Tiempo-Litúrgico":["Navidad"],"N. Semana":"1","Día-Semana":["1.Domingo"],"Fecha":"2026-12-27T18:18:00","Lugar-uso":["P. Henar, Valladolid"],"dg-publish":true,"permalink":"/cancionero/cancioneros/b-nav-i-domingo-sagrada-familia-p-henar-valladolid/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["Cancionero"],"Archivos":null,"Ámbito":["Misa"],"Ciclo":"B","Tiempo-Litúrgico":["Navidad"],"N. Semana":"1","Día-Semana":["1.Domingo"],"Fecha":"2026-12-27T18:18:00","Lugar-uso":["P. Henar, Valladolid"]}}
 ---
 
 

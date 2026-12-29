@@ -1,5 +1,5 @@
 ---
-{"Tipo":["Cancionero"],"Archivos":null,"Ciclo":"B","Tiempo-Litúrgico":["Adviento"],"N. Semana":"2","Día-Semana":["1.Domingo"],"Fecha":"2026-12-06T00:00:00","dg-publish":true,"permalink":"/cancionero/cancioneros/b-adv-ii-domingo-p-henar-valladolid/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["Cancionero"],"Archivos":null,"Ciclo":"B","Tiempo-Litúrgico":["Adviento"],"N. Semana":"2","Día-Semana":["1.Domingo"],"Fecha":"2026-12-06T00:00:00"}}
+{"Tipo":["Cancionero"],"Archivos":null,"Ciclo":"B","Tiempo-Litúrgico":["Adviento"],"N. Semana":"2","Día-Semana":["1.Domingo"],"Fecha":"2026-12-06T00:00:00","Lugar-uso":["P. Henar, Valladolid"],"dg-publish":true,"permalink":"/cancionero/cancioneros/b-adv-ii-domingo-p-henar-valladolid/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["Cancionero"],"Archivos":null,"Ciclo":"B","Tiempo-Litúrgico":["Adviento"],"N. Semana":"2","Día-Semana":["1.Domingo"],"Fecha":"2026-12-06T00:00:00","Lugar-uso":["P. Henar, Valladolid"]}}
 ---
 
 

@@ -1,5 +1,5 @@
 ---
-{"Tipo":["Cancionero"],"Archivos":null,"Ámbito":["Misa"],"Ciclo":"A","Tiempo-Litúrgico":["Ordinario"],"N. Semana":"24","Día-Semana":["1.Domingo"],"Fecha":null,"dg-publish":true,"permalink":"/cancionero/cancioneros/a-to-24-domingo/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["Cancionero"],"Archivos":null,"Ámbito":["Misa"],"Ciclo":"A","Tiempo-Litúrgico":["Ordinario"],"N. Semana":"24","Día-Semana":["1.Domingo"],"Fecha":null}}
+{"Tipo":["Cancionero"],"Archivos":null,"Ámbito":["Misa"],"Ciclo":"A","Tiempo-Litúrgico":["Ordinario"],"N. Semana":"24","Día-Semana":["1.Domingo"],"Fecha":null,"Lugar-uso":["P. Henar, Valladolid"],"dg-publish":true,"permalink":"/cancionero/cancioneros/a-to-24-domingo/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["Cancionero"],"Archivos":null,"Ámbito":["Misa"],"Ciclo":"A","Tiempo-Litúrgico":["Ordinario"],"N. Semana":"24","Día-Semana":["1.Domingo"],"Fecha":null,"Lugar-uso":["P. Henar, Valladolid"]}}
 ---
 
 
