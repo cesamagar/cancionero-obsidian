@@ -151,6 +151,12 @@
     },
     "dg-timestamps": {
       "enabled": false
+    },
+    "note-properties": {
+      "settings": {
+        "fields": "Autor,Idioma|Tonalidad,Capo|BPM,Compás,Duración|Grabación,Tutorial-Canto|Tipo-Archivo,Archivos|Tiempo-Litúrgico,Ámbito,CitaBiblia",
+        "showEmpty": true
+      }
     }
   }
 }
