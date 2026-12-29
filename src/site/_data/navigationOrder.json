@@ -5,12 +5,16 @@
   ],
   "/Cancionero": [
     "HOME Cancionero digital",
-    "Cantos WS",
+    "WS's",
+    "Cantos",
     "Cancioneros",
-    "Cantos"
+    "Melodías"
   ],
-  "/Cancionero/Cancioneros": [
-    "B-Nav-I-Domingo - Sagrada Familia (P. Henar, Valladolid)"
+  "/Cancionero/WS's": [
+    "WS Cancioneros",
+    "WS Cantos",
+    "WS Liturgia de las horas",
+    "WS Misa por secciones"
   ],
   "/Cancionero/Cantos": [
     "Adeste Fideles",
@@ -29,6 +33,47 @@
     "Alégrate María",
     "Alegre la mañana",
     "Alleluia No. 1,  Donald Fishel (Esp)",
-    "Yo soy un pastorcillo"
+    "Yo soy un pastorcillo",
+    "Aleluya gitana",
+    "Aleluya Húngaro, Gável",
+    "Aleluya irlandés",
+    "Aleluya, Ain Karem",
+    "Alma vida y corazón",
+    "Amando hasta el extremo",
+    "Amor sin condición",
+    "Bienvenida tu misericordia",
+    "Cántico espiritual",
+    "Como el Padre me amó",
+    "Consolad a mi pueblo",
+    "Cordero de Dios, Jaime Cortez",
+    "Danos un corazón",
+    "El amor no dice basta",
+    "Gaudete in domino semper",
+    "Hágase - Ixcís",
+    "Magníficat - P. Bozi",
+    "Me ha mostrado el Señor",
+    "Misericordias Domini",
+    "Oh cielos, lloved de lo alto",
+    "Preparad el camino al Señor",
+    "Que se quiebre",
+    "Santa María del Camino",
+    "Santo  Jesuitas",
+    "Vienen con alegría",
+    "Virgen del Adviento"
+  ],
+  "/Cancionero/Cancioneros": [
+    "A-TO-24-Domingo (Henar, Valladolid)",
+    "B-Adv-II-Domingo (Henar, Valladolid)",
+    "B-Adv-III-Domingo - Gaudete (Henar, Valladolid)",
+    "B-Adv-IV-Domingo (Henar, Valladolid)",
+    "B-Nav-I-Domingo - Sagrada Familia (Henar, Valladolid)"
+  ],
+  "/Cancionero/Melodías": [
+    "Salmodia 1",
+    "Salmodia 10",
+    "Salmodia 3",
+    "Salmodia 5",
+    "Salmodia 8",
+    "Salmodia 9"
   ]
 }
