@@ -14,9 +14,11 @@ se a[G]legra mi espíritu en [D]Dios, mi salvador;
 porque ha mi[A]rado la humilla[Em]ción de su es[D]clava.
 {end_of_chorus}
 
+{cb_start}
 [*+][A] [Em]
 [*-][A] [Em]
 	[D] [A]
+{cb_end}
 
 {c: Si se hace la melodía inicial se omite la primera estrofa}
 + Proclama mi alma la grandeza del Señor,
