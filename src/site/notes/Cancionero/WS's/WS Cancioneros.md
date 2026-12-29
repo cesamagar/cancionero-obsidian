@@ -17,7 +17,7 @@ views:
       - N. Semana
       - Día-Semana
       - Lugar-uso
-    cardSize: 170
+    cardSize: 280
     imageAspectRatio: 1.1
 
 ```
