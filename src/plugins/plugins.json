@@ -95,7 +95,7 @@
       "installedVersion": "1.6.4",
       "installedRef": "v1.6.4",
       "installedAt": "2026-12-29T19:32:20.336Z",
-      "enabled": true,
+      "enabled": false,
       "files": [
         "src/plugins/theme-toggle/AGENTS.md",
         "src/plugins/theme-toggle/LICENSE",
