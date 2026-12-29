@@ -135,6 +135,31 @@ describe("noteProperties", () => {
     expect(searchableProperties(data)).toBe("Autor: Ain Karem");
   });
 
+  it("muestra Lugar-uso como Lugar uso en la fila de Archivo de cancionero", () => {
+    const groups = visiblePropertyGroups(
+      {
+        Tipo: ["Cancionero"],
+        Archivo: "",
+        "Lugar-uso": ["P. Henar, Valladolid"],
+      },
+      undefined,
+      true,
+      undefined,
+      "Cancionero"
+    );
+
+    expect(groups.map((group) => group.map((row) => row.key))).toEqual([
+      ["Archivo", "Lugar-uso"],
+      ["Ámbito", "Fecha"],
+      ["Ciclo", "Tiempo-Litúrgico"],
+      ["N. Semana", "Día-Semana"],
+    ]);
+    expect(groups[0][1].label).toBe("Lugar uso");
+    expect(groups[0][1].items.map((item) => item.text)).toEqual([
+      "P. Henar, Valladolid",
+    ]);
+  });
+
   it("can omit empty fields when showEmpty is false", () => {
     const groups = visiblePropertyGroups(
       {

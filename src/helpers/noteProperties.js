@@ -11,6 +11,7 @@ const DEFAULT_FIELDS = DEFAULT_FIELD_ROWS.flat();
 
 const FIELD_LABELS = {
   citabiblia: "Cita Biblia",
+  "lugar-uso": "Lugar uso",
 };
 
 const SYSTEM_KEYS = new Set(["tags", "cssclasses", "permalink", "letra"]);
@@ -20,7 +21,7 @@ const { getAttachmentLinkData } = require("./attachments");
 // usan los campos por defecto (canciones).
 const TYPE_FIELD_ROWS = {
   cancionero: [
-    ["Archivo"],
+    ["Archivo", "Lugar-uso"],
     ["Ámbito", "Fecha"],
     ["Ciclo", "Tiempo-Litúrgico"],
     ["N. Semana", "Día-Semana"],
