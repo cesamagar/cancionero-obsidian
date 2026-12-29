@@ -1,5 +1,5 @@
 ---
-{"Tipo":["WS"],"cssclasses":null,"dg-publish":true,"banner":"https://liturgiamardelplata.wordpress.com/wp-content/uploads/2018/01/misa02.jpg?w=1200","permalink":"/cancionero/ws-s/ws-misa-por-secciones/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["WS"],"cssclasses":null,"banner":"https://liturgiamardelplata.wordpress.com/wp-content/uploads/2018/01/misa02.jpg?w=1200"}}
+{"Tipo":["WS"],"cssclasses":null,"dg-publish":true,"banner":"https://liturgiamardelplata.wordpress.com/wp-content/uploads/2018/01/misa02.jpg?w=1200","banner-x":52,"banner-y":19,"permalink":"/cancionero/ws-s/ws-misa-por-secciones/","dgPassFrontmatter":true,"dg-note-properties":{"Tipo":["WS"],"cssclasses":null,"banner":"https://liturgiamardelplata.wordpress.com/wp-content/uploads/2018/01/misa02.jpg?w=1200","banner-x":52,"banner-y":19}}
 ---
 
 
