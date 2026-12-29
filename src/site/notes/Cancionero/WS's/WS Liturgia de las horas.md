@@ -13,6 +13,9 @@ views:
     order:
       - file.name
       - Ámbito
+    sort:
+      - property: file.name
+        direction: ASC
   - type: cards
     name: 4 versos + amén
     filters:
