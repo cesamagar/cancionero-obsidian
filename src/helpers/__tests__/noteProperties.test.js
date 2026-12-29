@@ -160,6 +160,33 @@ describe("noteProperties", () => {
     ]);
   });
 
+  it("muestra las filas propias de Melodía", () => {
+    const groups = visiblePropertyGroups(
+      {
+        Tipo: ["Contenido/Audio/Música/Melodía/Himno"],
+        "Tipo-Archivo": ["Acordes"],
+        Archivos: null,
+        Grabación: ["https://example.com/audio.mp3"],
+        "N. Versos": 4,
+        Tonalidad: ["Do"],
+        Capo: 3,
+        Autor: ["No visible"],
+      },
+      undefined,
+      true,
+      undefined,
+      "Contenido/Audio/Música/Melodía/Himno"
+    );
+
+    expect(groups.map((group) => group.map((row) => row.key))).toEqual([
+      ["Tipo-Archivo", "Archivos", "Grabación"],
+      ["N. Versos", "Tonalidad", "Capo"],
+    ]);
+    expect(groups[1][0].items.map((item) => item.text)).toEqual(["4"]);
+    expect(groups[1][1].items.map((item) => item.text)).toEqual(["Do"]);
+    expect(groups[1][2].items.map((item) => item.text)).toEqual(["3"]);
+  });
+
   it("can omit empty fields when showEmpty is false", () => {
     const groups = visiblePropertyGroups(
       {

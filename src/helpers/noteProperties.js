@@ -26,12 +26,17 @@ const TYPE_FIELD_ROWS = {
     ["Ciclo", "Tiempo-Litúrgico"],
     ["N. Semana", "Día-Semana"],
   ],
+  melodia: [
+    ["Tipo-Archivo", "Archivos", "Grabación"],
+    ["N. Versos", "Tonalidad", "Capo"],
+  ],
   ws: [],
 };
 
 /**
  * Devuelve las filas de campos según el tipo de nota.
  * - tipo "cancionero": filas específicas de cancionero
+ * - tipo "melodía": filas específicas de melodía
  * - tipo "ws": sin campos (vacío)
  * - cualquier otro / undefined: campos por defecto (canciones)
  */
@@ -47,6 +52,10 @@ function resolveNoteTypeFields(tipo, fieldsDefault) {
 
   if (tipoNormalizado === "cancionero" || tipoNormalizado.includes("cancionero")) {
     return TYPE_FIELD_ROWS.cancionero;
+  }
+
+  if (tipoNormalizado.includes("melodia")) {
+    return TYPE_FIELD_ROWS.melodia;
   }
 
   return fieldsDefault;
