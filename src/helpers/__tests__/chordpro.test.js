@@ -104,6 +104,59 @@ describe("chordpro plugin", () => {
 		expect(html).toContain('<div class="paragraph chorus">');
 	});
 
+	it("convierte cb_start/cb_end en cajas de comentario", () => {
+		const source = ["{cb_start}", "Nota importante", "{cb_end}"].join("\n");
+		const normalized = chordpro.normalizeCommentBoxDirectives(source);
+
+		expect(normalized).toBe(
+			["{start_of_comment}", "Nota importante", "{end_of_comment}"].join(
+				"\n",
+			),
+		);
+
+		const library = loadChordSheetBundle();
+		const song = new library.ChordProParser().parse(normalized);
+		const html = new library.HtmlDivFormatter().format(song);
+
+		expect(html).toContain('<div class="paragraph comment">');
+		expect(html).toContain("Nota importante");
+	});
+
+	it("mantiene un unico contenedor aunque haya lineas en blanco", () => {
+		const source = [
+			"{cb_start}",
+			"Primera linea",
+			"",
+			"Segunda linea",
+			"{cb_end}",
+		].join("\n");
+		const normalized = chordpro.normalizeCommentBoxDirectives(source);
+		const library = loadChordSheetBundle();
+		const song = new library.ChordProParser().parse(normalized);
+		const html = new library.HtmlDivFormatter().format(song);
+
+		expect(html.match(/<div class="paragraph comment">/g)).toHaveLength(1);
+		expect(html).toContain("Primera linea");
+		expect(html).toContain("Segunda linea");
+	});
+
+	it("mantiene el texto de cb_start/cb_end en el fallback sin directivas", () => {
+		const html = chordpro.renderChordBlock(
+			["{cb_start}", "Nota importante", "{cb_end}"].join("\n"),
+		);
+
+		expect(html).toContain(
+			'data-chordpro="{start_of_comment}\nNota importante\n{end_of_comment}"',
+		);
+
+		const fallback = html.match(
+			/<pre class="chordpro-fallback">([\s\S]*?)<\/pre>/,
+		)?.[1];
+		expect(fallback).toContain("Nota importante");
+		expect(fallback).not.toContain("cb_start");
+		expect(fallback).not.toContain("cb_end");
+	});
+
 	it("vendored bundle parses, formats and transposes chords", () => {
 		const library = loadChordSheetBundle();
 

@@ -45,6 +45,24 @@ function cleanLyrics(source) {
   return cleaned.join("\n");
 }
 
+function normalizeCommentBoxDirectives(source) {
+  return String(source)
+    .replace(
+      /\{\s*cb_start\s*\}([\s\S]*?)\{\s*cb_end\s*\}/gi,
+      function (_, content) {
+        const lines = content.split("\n");
+        for (let i = 1; i < lines.length - 1; i++) {
+          if (/^[ \t]*$/.test(lines[i])) {
+            lines[i] = " ";
+          }
+        }
+        return "{start_of_comment}" + lines.join("\n") + "{end_of_comment}";
+      },
+    )
+    .replace(/\{\s*cb_start\s*\}/gi, "{start_of_comment}")
+    .replace(/\{\s*cb_end\s*\}/gi, "{end_of_comment}");
+}
+
 function renderChordBlock(source) {
   let raw = String(source)
     .replace(/\r\n?/g, "\n")
@@ -54,6 +72,7 @@ function renderChordBlock(source) {
   // [*texto] -> [texto] (aparece junto a los acordes, no es un acorde real)
   // Ejemplo: [Em]vientre [*+7]se encarn[A]o  =>  Em   +7   A
   raw = raw.replace(/\[(\*([^\]]*))\]/g, '[$2]');
+  raw = normalizeCommentBoxDirectives(raw);
 
   const lyrics = cleanLyrics(raw);
   const encoded = escapeHtml(raw);
@@ -88,5 +107,6 @@ function setupMarkdown(md) {
 module.exports = {
   setupMarkdown,
   cleanLyrics,
+  normalizeCommentBoxDirectives,
   renderChordBlock,
 };
