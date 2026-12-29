@@ -38,12 +38,25 @@ porque ha mi[A]rado la humilla[Em]ción de su es[D]clava.
 - a los hambrientos los solma de bienes
 	y a los ricos los despide vacíos.
 
+{cb_start}
+[*+][A] [Em]
+[*-][A] [Em]
+	[D] [A]
+{cb_end}
+
 + Auxilia a Israel, su siervo, aordándose de la misericordia
 - como lo había prometido a nuestros padres
 	en favor de Abraham y su descendencia por siempre.
 
 + Gloria al Padre, y al Hijo, y al Espíritu Santo,
 - Como era en el princiio, ahora y siempre,
-	Por los siglos de los siglos. Amén. 
+	Por los siglos de los siglos. Amén.
+
+{start_of_chorus}
+Pro[A]clama mi alma la gran[Em]deza del Se[A]ñor,
+se a[G]legra mi espíritu en [D]Dios, mi salvador;
+porque ha mi[A]rado la humilla[Em]ción de su es[D]clava.
+{end_of_chorus}
+
 ```
 
