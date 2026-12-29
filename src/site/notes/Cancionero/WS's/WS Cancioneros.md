@@ -17,6 +17,17 @@ views:
       - N. Semana
       - Día-Semana
       - Lugar-uso
+    sort:
+      - property: Tiempo-Litúrgico
+        direction: ASC
+      - property: N. Semana
+        direction: ASC
+      - property: Día-Semana
+        direction: ASC
+      - property: Ciclo
+        direction: ASC
+      - property: Lugar-uso
+        direction: ASC
     cardSize: 280
     imageAspectRatio: 1.1
 
