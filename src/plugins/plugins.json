@@ -47,6 +47,22 @@
         "src/plugins/callout-studio/index.js",
         "src/plugins/callout-studio/screenshot.png"
       ]
+    },
+    "moc-nav": {
+      "repo": "oleeskild/garden-plugin-moc-nav",
+      "installedVersion": "1.0.1",
+      "installedRef": "v1.0.1",
+      "installedAt": "2026-12-29T19:30:28.526Z",
+      "enabled": true,
+      "files": [
+        "src/plugins/moc-nav/README.md",
+        "src/plugins/moc-nav/garden-plugin.json",
+        "src/plugins/moc-nav/styles/moc-nav.scss",
+        "src/plugins/moc-nav/templates/moc-nav.njk"
+      ]
+    },
+    "dg-filetree": {
+      "enabled": false
     }
   }
 }
