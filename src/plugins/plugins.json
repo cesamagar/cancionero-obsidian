@@ -148,6 +148,9 @@
         "src/plugins/theme-toggle/tests/tikz.test.cjs",
         "src/plugins/theme-toggle/tests/video.test.cjs"
       ]
+    },
+    "dg-timestamps": {
+      "enabled": false
     }
   }
 }
