@@ -8,7 +8,7 @@ filters:
     - Tipo.containsAny("Cancionero")
 views:
   - type: cards
-    name: Vista
+    name: Todos
     order:
       - file.name
       - Ciclo
