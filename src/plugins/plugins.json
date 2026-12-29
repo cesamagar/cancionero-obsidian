@@ -69,7 +69,7 @@
       "installedVersion": "1.1.6",
       "installedRef": "v1.1.6",
       "installedAt": "2026-12-29T19:31:38.732Z",
-      "enabled": true,
+      "enabled": false,
       "files": [
         "src/plugins/resizable-panes/LICENSE",
         "src/plugins/resizable-panes/README.md",
