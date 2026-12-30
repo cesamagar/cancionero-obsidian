@@ -177,6 +177,83 @@ describe("chordpro plugin", () => {
 		expect(transposed).not.toBe(original);
 	});
 
+	it("convierte comment_box/cb en cajas de comentario", () => {
+		const source = ["{comment_box: Nota importante}", "", "[C]Hola"].join(
+			"\n",
+		);
+		const normalized = chordpro.normalizeCommentDirectives(source);
+
+		expect(normalized).toBe(
+			[
+				"{start_of_comment}",
+				"Nota importante",
+				"{end_of_comment}",
+				"",
+				"[C]Hola",
+			].join("\n"),
+		);
+
+		const library = loadChordSheetBundle();
+		const song = new library.ChordProParser().parse(normalized);
+		const html = new library.HtmlDivFormatter().format(song);
+		expect(html).toContain('<div class="paragraph comment">');
+		expect(html).toContain("Nota importante");
+
+		const block = chordpro.renderChordBlock(source);
+		expect(block).toContain("{start_of_comment}\nNota importante\n{end_of_comment}");
+		const fallback = block.match(
+			/<pre class="chordpro-fallback">([\s\S]*?)<\/pre>/,
+		)?.[1];
+		expect(fallback).toContain("Nota importante");
+		expect(fallback).not.toContain("comment_box");
+	});
+
+	it("separa la caja aunque vaya precedida de comentarios inline", () => {
+		const source = [
+			"{c: aviso}",
+			"{ci: nota}",
+			"{cb: recuadro}",
+			"[C]Hola",
+		].join("\n");
+		const normalized = chordpro.normalizeCommentDirectives(source);
+
+		expect(normalized).toBe(
+			[
+				"{c: aviso}",
+				"{c: nota}",
+				"",
+				"{start_of_comment}",
+				"recuadro",
+				"{end_of_comment}",
+				"[C]Hola",
+			].join("\n"),
+		);
+
+		const library = loadChordSheetBundle();
+		const song = new library.ChordProParser().parse(normalized);
+		const html = new library.HtmlDivFormatter().format(song);
+		expect(html).toContain(
+			'<div class="paragraph"><div class="row"><div class="comment">aviso</div></div>',
+		);
+		expect(html).toContain('<div class="paragraph comment">');
+	});
+
+	it("convierte comment_italic/ci en comentarios inline", () => {
+		const library = loadChordSheetBundle();
+
+		for (const directive of ["comment_italic", "ci"]) {
+			const source = `{${directive}: Nota al margen}\n[C]Hola`;
+			const normalized = chordpro.normalizeCommentDirectives(source);
+
+			expect(normalized).toBe("{c: Nota al margen}\n[C]Hola");
+
+			const song = new library.ChordProParser().parse(normalized);
+			const html = new library.HtmlDivFormatter().format(song);
+			expect(html).toContain('<div class="comment">Nota al margen</div>');
+			expect(html).not.toContain('<div class="paragraph comment">');
+		}
+	});
+
 	it("convierte [*texto] en [texto] para que aparezca en la linea de acordes", () => {
 		const html = chordpro.renderChordBlock(
 			"[Em]vientre [*+7]se encarn[A]o",

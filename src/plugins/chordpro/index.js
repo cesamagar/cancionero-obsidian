@@ -94,6 +94,54 @@ function normalizeCommentBoxDirectives(source) {
     .replace(/\{\s*cb_end\s*\}/gi, "{end_of_comment}");
 }
 
+function normalizeCommentDirectives(source) {
+  const lines = normalizeCommentBoxDirectives(source)
+    .replace(/\r\n?/g, "\n")
+    .split("\n");
+  const result = [];
+
+  function pushBlockStart(line) {
+    if (result.length > 0 && result[result.length - 1].trim() !== "") {
+      result.push("");
+    }
+    result.push(line);
+  }
+
+  for (const line of lines) {
+    const box = line.match(
+      /^[ \t]*\{\s*(?:comment_box|cb)\s*:\s*(.*?)\s*\}[ \t]*$/i,
+    );
+    if (box) {
+      const text = box[1].trim();
+      if (text) {
+        pushBlockStart("{start_of_comment}");
+        result.push(text);
+        result.push("{end_of_comment}");
+      }
+      continue;
+    }
+
+    const italic = line.match(
+      /^[ \t]*\{\s*(?:comment_italic|ci)\s*:\s*(.*?)\s*\}[ \t]*$/i,
+    );
+    if (italic) {
+      const text = italic[1].trim();
+      if (text) {
+        result.push(`{c: ${text}}`);
+      }
+      continue;
+    }
+
+    if (/^[ \t]*\{\s*start_of_comment\b/i.test(line)) {
+      pushBlockStart(line);
+    } else {
+      result.push(line);
+    }
+  }
+
+  return result.join("\n");
+}
+
 function extractMetadata(source) {
   const metadata = { title: "", author: "" };
   const lines = [];
@@ -153,7 +201,7 @@ function renderChordBlock(source) {
   // [*texto] -> [texto] (aparece junto a los acordes, no es un acorde real)
   // Ejemplo: [Em]vientre [*+7]se encarn[A]o  =>  Em   +7   A
   raw = raw.replace(/\[(\*([^\]]*))\]/g, '[$2]');
-  raw = normalizeCommentBoxDirectives(raw);
+  raw = normalizeCommentDirectives(raw);
 
   const lyrics = cleanLyrics(raw);
   const encoded = escapeHtml(raw);
@@ -195,6 +243,7 @@ module.exports = {
   extractMetadata,
   formatCapoLabel,
   normalizeCommentBoxDirectives,
+  normalizeCommentDirectives,
   renderCapoComments,
   renderChordBlock,
 };
