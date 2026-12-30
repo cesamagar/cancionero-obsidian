@@ -10,7 +10,9 @@
 > 	![[Cordero betsaida (D cap.2).m4a]]
 
 ```chords
-{c: Capo 1 o 2}
+{title: Cordero de Dios (Betsaida)}
+{æutor: Betsaida}
+{capo: 1 o 2}
 
 [D]Co-o-or[F#m]dero de [Bm]Dios, tú que [G]quitas el pe[Em]cado del [A]mundo,
 Ten pie[Em]dad, ten pie[A]dad, de no[Bm]sotro-[A]os.

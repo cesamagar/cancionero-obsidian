@@ -7,6 +7,8 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/9O0bbMusa3U" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
+{title: Misericordias Domini}
+{autor: Taizé}
 
 {c: Capo 0}
 [Dm]Miseri[A]cordias [Dm]Domi[C]ni

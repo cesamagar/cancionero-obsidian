@@ -7,6 +7,7 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/lVQYh3gJcp0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
+{title: Vienen con alegría}
 
 {start_of_chorus}
 [D]VIENEN CON ALEGRÍA SEÑOR,

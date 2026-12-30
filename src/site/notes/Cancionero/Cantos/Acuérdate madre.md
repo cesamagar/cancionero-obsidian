@@ -7,6 +7,9 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/jCEw6rVViQE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
+{title: Acuérdate madre}
+{autor: Peregrinos de María}
+
 [D]Acuérdate [C]Madre,[G] de_tu hijo pe[D]queño,
 el último [C]de los tuyos [G]busca tu con[D]suelo.
 

@@ -7,6 +7,8 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/RXqoDfv9EBM" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
+{title: Alegre la mañana}
+{autor: Juan Antonio Espinosa}
 
 {start_of_chorus}
 A[F]legre la ma[D]ñana que nos [Bb]habla de [F]Ti

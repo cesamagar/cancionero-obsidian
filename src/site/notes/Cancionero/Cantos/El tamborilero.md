@@ -8,7 +8,7 @@
 
 
 ```chords
-
+{title: El tamborilero}
 
 {start_of_verse}
 [G]El camino que [C]lleva a Be[G]lén

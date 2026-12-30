@@ -7,7 +7,9 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/psaV__hvaKM" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
-{c: Capo 2 o 3}
+{title: Gaudete in Domino semper}
+{autor: Albert Coppo}
+{capo: 2 o 3}
 
 {start_of_chorus}
 Gau[D]dete in [A]Domino [Bm]semper.[*(][Bm][*/][Am][*)]

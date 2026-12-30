@@ -10,6 +10,8 @@
 > 	[Yuli y Josh](https://youtu.be/oHV0tx-Phw8?si=eQ3an0CB5k3tU-V2)
 
 ```chords
+{title: Como el Padre me amó}
+{autor: Kairoi}
 
 {start_of_chorus}
 [C]COMO EL [G]PADRE ME A[Am]MÓ

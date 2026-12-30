@@ -7,6 +7,9 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/vltzGzkiyXs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
+{title: Al estar en la presencia}
+{autor: Hakuna Group Music}
+{key: A}
 
 {start_of_intro}
 [A] [C#m] [D] [F#m] [E] [A]
@@ -35,4 +38,3 @@ Te [A]adoro a ti, Se[E]ñor Te a[D]do[Dm]ro a [A]Ti (x2)
 {end_of_chorus}
 ```
 
-<iframe src="/img/user/Cancionero/Archivos/PDF's/Al%20estar%20en%20la%20presencia%20-%20HKN%20(A).pdf" width="100%" height="900px" title="Al estar en la presencia - HKN (A).pdf" style="border:1px solid #ccc;"></iframe>

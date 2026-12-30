@@ -7,9 +7,11 @@
 > 
 
 ```chords
-{start_of_verse}
-{c: Capo 2}
+{title: Santo, Heandel}
+{autor: Heandel}
+{capo: 2}
 
+{start_of_verse}
 [Am]San[Dm]to, [G]San[C]to,
 [F]Santo es el Se[Dm]ñor
 Dios del [E]Uni[Am]verso.

@@ -7,6 +7,8 @@
 > 
 
 ```chords
+{title: Magníficat}
+{autor: Peter Bozi}
 
 {start_of_chorus}
 Pro[A]clama mi alma la gran[Em]deza del Se[A]ñor,

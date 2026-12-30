@@ -7,6 +7,8 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/pFnNIxgVJ5I" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
+{title: Preparad el camino al Señor}
+{autor: Conexión}
 
 {start_of_chorus}
 [E]Prepa[A]rad el ca[E]mino al Se[B7]ñor 

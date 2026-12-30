@@ -7,6 +7,7 @@
 > 
 
 ```chords
+{title: Alégrate María}
 
 {c: Intro}
 {start_of_intro}

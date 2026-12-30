@@ -7,6 +7,9 @@
 > 
 
 ```chords
+{title: Aleluya, resucitó/ Alleluia No. 1}
+{autor: Donald Fishel}
+
 Alel[E]uya, ale[C#m]luya. Demos [A]gracias ¡Resuci[B]tó!
 Alel[E]uya, ale[C#m]luya. Jesu[A]cristo es [B]Salva[E]dor. 
 

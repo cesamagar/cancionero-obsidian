@@ -6,21 +6,12 @@
 > [!grabación]- Grabación
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/hSQ17dDCQIw" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
-## Acordes
 ```chords
+{title: Desde abajo}
+{autor: Ain Karem}
+
 Desde a[G]bajo, (desde dentro), [C]desde [G]cerca
 te en[C]carnas en Naza[D]ret
 y en las [G]cosas [C] más pe[B-]queñas [E-]
 nos in[G]vitas [C]a [D]cre-[G]er.  [C/D]
-```
-
-## Dónde aparece
-```base
-filters:
-  and:
-    - file.links.contains("Desde abajo, Ain Karem")
-views:
-  - type: list
-    name: Vista
-
 ```

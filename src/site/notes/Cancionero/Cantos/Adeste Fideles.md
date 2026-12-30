@@ -7,6 +7,8 @@
 
 
 ```chords
+{title: Adeste Fideles}
+
 {start_of_verse}
 [G]Adéste,fi[D]déles, [G]laeti, trium[D]phántes
 Ve[G]nite, ve[D7]nite in [A7]Bé-e[D7]thleem:

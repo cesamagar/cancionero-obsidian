@@ -7,7 +7,9 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/TqSLsgt1aaY" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
-{c: Capo 3}
+{title: Oh cielos, lloved de lo alto}
+{autor: Martín Valverde, Kiko Arguello}
+{capo 3}
 
 {start_of_chorus}
 ¡[Em]Oh Cielos!, lloved de lo [C]alto

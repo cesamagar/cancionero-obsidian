@@ -7,7 +7,9 @@
 > 
 
 ```chords
-{c: Capo 2}
+{title: Virgen del Adviento}
+{autor: Shoensttat}
+{capo: 2}
 
 [G]Virgen del ad[C]viento, esperanza [D]nuestra;[*+7]
 de Jesús la au[G]rora, del cielo la [Em]puerta

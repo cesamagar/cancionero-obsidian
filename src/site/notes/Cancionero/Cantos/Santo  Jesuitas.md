@@ -7,6 +7,8 @@
 > ![[Santo_Jesutas_(C).mp3|Acústico C]]
 
 ```chords
+{title: Santo, Jesuitas}
+
 {start_of_chorus}
 [C]Santo, Santo, Santo-o-o, [G]Santo es el Señor,
 Dios del Uni[F]verso-[G]o, Dios del uni[C]verso-[G]o (x2)

@@ -7,6 +7,8 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/POdxOkB3Xmc" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
+{title: Consolad a mi pueblo}
+{autor: Iglesia Católica Montevideo}
 
 {start_of_verse}
 [C]Consolad a mi pueblo, di[Em]ce_el Señor,

@@ -7,6 +7,8 @@
 > [Original](https://www.youtube.com/watch?v=px_L7P_IwpE)
 
 ```chords
+{title: Amando hasta el extremo}
+{autor: Maite López}
 
 {start_of_verse}
 [Am]Déjame [C]Señor, mirarte bien por [Am]dentro

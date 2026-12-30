@@ -7,6 +7,8 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/JK169orw-gs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
+{tite: Que se quiebre}
+{autor: María Olguín}
 
 [A]Que se quiebre mi cora[E]zón,
 en [D]mil pe[A]dazos de a[E]mor;

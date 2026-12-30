@@ -7,7 +7,8 @@
 > 
 
 ```chords
-{c: Capo 3}
+{title: Alma vida y corazón}
+{capo: 3}
 
 [D] Dios te salve Reina y [G]Madre,[A] de dulzura y espe[D]ranza,[F#m][*-][Bm]
 y bendito sea Je[G]sús, que en tu [Em]vientre [*+7]se encar[A]nó,

@@ -7,7 +7,9 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/idQtFf7m4xw" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
-{c: Capo 2 o 3}
+{title: Bienvenida tu misericordia}
+{autor: Pablo Martínez}
+{capo: 2 o 3}
 
 Bienve[C]nida tu [F]misericor[C]dia
 Bienve[C]nida tu [F]consola[G]ción

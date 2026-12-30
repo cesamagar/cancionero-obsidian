@@ -7,7 +7,8 @@
 > 
 
 ```chords
-{c: Capo 1}
+{title: Aleluya gitana}
+{capo: Capo 1}
 
 {c: Intro}
 [F] [E] [F] [E]

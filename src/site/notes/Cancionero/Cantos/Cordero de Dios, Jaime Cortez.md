@@ -7,7 +7,9 @@
 > 
 
 ```chords
-{c: Capo 3}
+{title: Cordero de Dios, Jaime Cortez}
+{autor: Jaime Cortez}
+{capo: 3}
 
 //: Cor[G]dero de [D]Dios [G][*-][Em]
 que [C]quitas el pe[D]cado del [G]mundo

@@ -7,7 +7,8 @@
 > 
 
 ```chords
-{c: Capo 1 o 2}
+{title: Aleluya irlandés}
+{capo: 2}
 
 [D]A-a--[Bm]le-e--[D]lu-u-u--[A]ya, [G]a-a--[D]le-e--[Em]lu-u-u--[A]ya.
 [D]A-a--[Bm]le-e--[D]lu-u-u--[A]ya, [G]a-a--[D]le-e--[A]lu-u-u--[D]ya.

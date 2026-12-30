@@ -10,7 +10,9 @@
 > 	![[Alabanzas al rey (Am).mp3|Acústico (Am)]]
 
 ```chords
-{c: Capo 3}
+{title: Alabanzas al Rey}
+{autor: Marcela Gandara}
+{capo: Capo 3}
 
 {start_of_verse}
 Hoy [Am]vengo a ofrecerme pos[Em]trada ante [Am]Ti

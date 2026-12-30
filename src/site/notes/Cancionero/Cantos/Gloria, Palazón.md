@@ -7,6 +7,8 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/GIA_O2ZK9SY" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
+{title: Gloria, Palazón}
+{autor: Francisco Palazón}
 {c: Usualmente en G capo 2}
 
 {start_of_chorus}

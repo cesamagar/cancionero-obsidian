@@ -10,6 +10,8 @@
 > 	[Acústico](https://youtu.be/k8yI39IbG_I?si=0E9mCfSKLwcFDhrI)
 
 ```chords
+{title: Danos un corazón, hombres nuevos}
+{autor: Juan Antonio Espinosa}
 
 {start_of_chorus}
 [Am]Danos [E]un_cora[Am]zón, [F]grande [G]para_a[C]mar.

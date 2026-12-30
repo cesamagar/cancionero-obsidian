@@ -7,6 +7,9 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/6V2qpHmgtjs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
+{title: Me ha mostrado}
+{autor: Maranatha Music}
+
 //: Me ha mos[C]trado el Se[F]ño-o-or
 lo que es [G]bueno y lo que piede[*+4] Él de [C]Ti-i.
 Hacer jus[C]ticia, miseri[F]cordia

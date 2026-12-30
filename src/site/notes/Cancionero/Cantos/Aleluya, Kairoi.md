@@ -8,6 +8,9 @@
 
 ## Acordes
 ```chords
+{title: Aleluya kairoi}
+{autor: Kairoi}
+
 {c: Tono original G, nosotros en C}
 
 [G]Alelu[Bm]ya, [C]Alelu[D]ya, [G]Alelu[Bm]ya, [C]A-a[D]le-lu-[G]ya. [D](x2) [C/G](Fin).

@@ -7,7 +7,9 @@
 > 
 
 ```chords
-{c: Cap: 3 o 2}
+{title: Agnus Dei}
+{autor: Peter Bozi}
+{capo: 2}
 
 [G]Ag-[D]nus [C]Dei,
 qui[Em] tollis pe[D]ccata [C]mun[G]di,

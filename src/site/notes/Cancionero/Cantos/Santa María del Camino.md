@@ -7,7 +7,8 @@
 > 
 
 ```chords
-{c: Capo 0 o 2}
+{title: Santa María del Camino}
+{capo 0 o 2}
 
 {start_of_verse}
 [C]Mientras recorres la [F]vi[C]da,

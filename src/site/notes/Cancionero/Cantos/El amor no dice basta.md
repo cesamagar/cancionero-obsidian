@@ -7,7 +7,9 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/b9v71GXksIE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
-{c: Capo 5}
+{title: El amor no dice basta}
+{autor: Ain Karem}
+{capo: 5}
 
 {start_of_intro}
 [*Intro:] [Em] [Am] [B] [Em]

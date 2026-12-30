@@ -7,7 +7,9 @@
 > 
 
 ```chords
-{c: Capo 2}
+{title: Cántico espiritual}
+{autor: S. Juan de la Cruz, César García}
+{capo: 2}
 
 ¿A[C]dónde te escon[G]diste,
 A[F]mado, y me de[Dm]jaste con ge[G]mido?

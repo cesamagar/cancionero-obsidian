@@ -7,6 +7,8 @@
 > 
 
 ```chords
+{title: Yo soy un pastorcillo}
+
 {c: original en F, yo la hago en D}
 
 [F]

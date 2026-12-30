@@ -7,6 +7,8 @@
 > 
 
 ```chords
+{title: Aleluya Húngaro}
+{autor: Gável}
 
 [E]Ale[A]lu[E]ya, ale[B]luya, [E]ale[A]lu[E]ya, ale[B]lu[A]ya
 ```

@@ -7,7 +7,10 @@
 > 
 
 ```chords
-[D]A la [Bm]tarde [G]te examina[A]rán en el a[D]mor. (x2)
-[D]Te examina[Bm]rán, [G]en [A]el a[D]mor. (x2)
+{title: A la tarde te examinarán en el amor}
+{autor: San Juan de la Cruz}
+
+[F]A la [Dm]tarde [A#]te examina[C]rán en el a[F]mor. (x2)
+[F]Te examina[Dm]rán, [A#]en [C]el a[F]mor. (x2)
 ```
 

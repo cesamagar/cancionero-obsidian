@@ -7,6 +7,8 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/ZQhkFh3r1oY" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
+{title: Hágase}
+{autor: Ixcís}
 
 [G]Hága[Em]se_en [Bm]mi
 cuanto [C]quieras, como [G]quieras, donde [D]quieras.

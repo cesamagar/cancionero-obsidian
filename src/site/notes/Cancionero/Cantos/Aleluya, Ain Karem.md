@@ -7,7 +7,9 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/tmW2MgnLV1w" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
-{C: Capo 4 o5 }
+{title: Aleluya, Ain Karem}
+{autor: Ain Karem}
+{capo: 4 o 5}
 
 {star_of_chorus}
 ALE[Am]LUYA, [G]ALE[Am]LUYA, ¡ALE[C]LU-[D]U-U-[Am]UYA!

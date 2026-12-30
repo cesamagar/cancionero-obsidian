@@ -7,6 +7,8 @@
 > <div class="youtube-embed"><iframe src="https://www.youtube.com/embed/SkaTexpSD3U" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ```chords
+{title: Como busca la cierva}
+{autor: P. Marcos Alba MPS, Misioneros del Espíritu Santo}
 
 [D4]Como busca la cierva, corrientes de [G]a-a-[A]gua.
 Así mi alma te [Em]busca, a [Bm]ti Dios [G]mí-[D]o. (x2)
