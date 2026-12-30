@@ -61,6 +61,55 @@
     });
   }
 
+  function markCommentRows(output) {
+    output.querySelectorAll(".row").forEach(function (row) {
+      var comment = row.querySelector(".comment");
+      if (!comment) {
+        return;
+      }
+      var chords = row.querySelectorAll(".chord");
+      var hasChord = Array.prototype.some.call(chords, function (chord) {
+        return chord.textContent.trim() !== "";
+      });
+      var lyrics = row.querySelectorAll(".lyrics");
+      var hasLyrics = Array.prototype.some.call(lyrics, function (lyric) {
+        return lyric.textContent.trim() !== "";
+      });
+      var commentOnly = !hasChord && !hasLyrics;
+      row.classList.toggle("chordpro-row--comment-only", commentOnly);
+      row.classList.toggle(
+        "chordpro-row--capo",
+        commentOnly && /^Capo\s*:/i.test(comment.textContent.trim()),
+      );
+    });
+
+    output.querySelectorAll(".paragraph").forEach(function (paragraph) {
+      var rows = Array.prototype.slice.call(paragraph.children).filter(
+        function (child) {
+          return child.classList && child.classList.contains("row");
+        },
+      );
+      if (rows.length === 0) {
+        return;
+      }
+      var allComments = rows.every(function (row) {
+        return row.classList.contains("chordpro-row--comment-only");
+      });
+      var allCapo = rows.every(function (row) {
+        return row.classList.contains("chordpro-row--capo");
+      });
+      var hasCapo = rows.some(function (row) {
+        return row.classList.contains("chordpro-row--capo");
+      });
+      paragraph.classList.toggle(
+        "chordpro-paragraph--comments-only",
+        allComments,
+      );
+      paragraph.classList.toggle("chordpro-paragraph--capo-only", allCapo);
+      paragraph.classList.toggle("chordpro-paragraph--has-capo", hasCapo);
+    });
+  }
+
   function makeButton(attribute, value, label, title, className) {
     var button = document.createElement("button");
     button.type = "button";
@@ -119,7 +168,20 @@
 
   var printCleanup = null;
   var PRINT_SETTINGS_KEY = "cancionero-chordpro-print";
-  var DEFAULT_PRINT_SETTINGS = { fontSize: 12, columns: 1 };
+  var DEFAULT_PRINT_SETTINGS = {
+    fontSize: 12,
+    columns: 1,
+    showTitle: true,
+    showAuthor: true,
+    showCapo: true,
+    showComments: true,
+  };
+  var PRINT_VISIBILITY_KEYS = [
+    "showTitle",
+    "showAuthor",
+    "showCapo",
+    "showComments",
+  ];
 
   function normalizeInt(value, min, max, fallback) {
     if (!Number.isFinite(value)) {
@@ -132,6 +194,10 @@
     var settings = {
       fontSize: DEFAULT_PRINT_SETTINGS.fontSize,
       columns: DEFAULT_PRINT_SETTINGS.columns,
+      showTitle: DEFAULT_PRINT_SETTINGS.showTitle,
+      showAuthor: DEFAULT_PRINT_SETTINGS.showAuthor,
+      showCapo: DEFAULT_PRINT_SETTINGS.showCapo,
+      showComments: DEFAULT_PRINT_SETTINGS.showComments,
     };
     try {
       var saved = JSON.parse(localStorage.getItem(PRINT_SETTINGS_KEY) || "null");
@@ -148,6 +214,11 @@
           3,
           settings.columns,
         );
+        PRINT_VISIBILITY_KEYS.forEach(function (key) {
+          if (typeof saved[key] === "boolean") {
+            settings[key] = saved[key];
+          }
+        });
       }
     } catch (error) {
       // ignore
@@ -183,6 +254,15 @@
       '<h2 id="chordpro-print-dialog-title">Imprimir ChordPro en PDF</h2>',
       '<label class="chordpro-print-field"><span>Tamaño de letra</span><span class="chordpro-print-range"><input type="range" name="fontSize" min="8" max="18" step="1"><output></output></span></label>',
       '<label class="chordpro-print-field"><span>Columnas</span><select name="columns"><option value="1">1 columna</option><option value="2">2 columnas</option><option value="3">3 columnas</option></select></label>',
+      '<fieldset class="chordpro-print-field chordpro-print-fieldset">',
+      '<legend>Mostrar</legend>',
+      '<div class="chordpro-print-checks">',
+      '<label class="chordpro-print-check"><input type="checkbox" name="showTitle"> Título</label>',
+      '<label class="chordpro-print-check"><input type="checkbox" name="showAuthor"> Autor</label>',
+      '<label class="chordpro-print-check"><input type="checkbox" name="showCapo"> Capo</label>',
+      '<label class="chordpro-print-check"><input type="checkbox" name="showComments"> Comentarios</label>',
+      '</div>',
+      '</fieldset>',
       '<div class="chordpro-print-actions"><button type="button" class="chordpro-btn chordpro-print-cancel">Cancelar</button><button type="submit" class="chordpro-btn chordpro-print-submit">Imprimir PDF</button></div>',
       "</form>",
       '<aside class="chordpro-print-preview">',
@@ -198,6 +278,9 @@
 
     fontSizeInput.addEventListener("input", updatePrintPreview);
     columnsSelect.addEventListener("change", updatePrintPreview);
+    PRINT_VISIBILITY_KEYS.forEach(function (key) {
+      form.elements[key].addEventListener("change", updatePrintPreview);
+    });
 
     printDialog
       .querySelector(".chordpro-print-cancel")
@@ -225,6 +308,9 @@
         3,
         DEFAULT_PRINT_SETTINGS.columns,
       );
+      PRINT_VISIBILITY_KEYS.forEach(function (key) {
+        printSettings[key] = Boolean(form.elements[key].checked);
+      });
       savePrintSettings();
       printDialog.close();
       if (block) {
@@ -316,6 +402,12 @@
       3,
       DEFAULT_PRINT_SETTINGS.columns,
     );
+    var visibility = {
+      title: Boolean(form.elements.showTitle.checked),
+      author: Boolean(form.elements.showAuthor.checked),
+      capo: Boolean(form.elements.showCapo.checked),
+      comments: Boolean(form.elements.showComments.checked),
+    };
     var previewPages = printDialog.querySelector(
       ".chordpro-print-preview-pages",
     );
@@ -330,6 +422,63 @@
       toolbar.remove();
     }
     var header = source.querySelector(".chordpro-print-header");
+    if (header) {
+      if (!visibility.title) {
+        header
+          .querySelectorAll(".chordpro-print-title")
+          .forEach(function (node) {
+            node.remove();
+          });
+      }
+      if (!visibility.author) {
+        header
+          .querySelectorAll(".chordpro-print-author")
+          .forEach(function (node) {
+            node.remove();
+          });
+      }
+      if (
+        !header.querySelector(
+          ".chordpro-print-title, .chordpro-print-author",
+        )
+      ) {
+        header.remove();
+        header = null;
+      }
+    }
+
+    if (!visibility.capo) {
+      source.querySelectorAll(".chordpro-row--capo").forEach(function (row) {
+        row.remove();
+      });
+    }
+    if (!visibility.comments) {
+      source
+        .querySelectorAll(".paragraph.comment")
+        .forEach(function (paragraph) {
+          paragraph.remove();
+        });
+      source.querySelectorAll(".comment").forEach(function (comment) {
+        var row = comment.closest(".row");
+        if (row && row.classList.contains("chordpro-row--capo")) {
+          return;
+        }
+        if (row && !row.querySelector(".chord, .lyrics")) {
+          row.remove();
+          return;
+        }
+        comment.remove();
+      });
+    }
+    source.querySelectorAll(".paragraph").forEach(function (paragraph) {
+      if (
+        !paragraph.textContent.trim() &&
+        !paragraph.querySelector(".chord")
+      ) {
+        paragraph.remove();
+      }
+    });
+
     var sectionNodes = Array.prototype.slice.call(
       source.querySelectorAll(".chordpro-output .chordpro-section"),
     );
@@ -831,6 +980,9 @@
     var form = dialog.querySelector("form");
     form.elements.fontSize.value = String(printSettings.fontSize);
     form.elements.columns.value = String(printSettings.columns);
+    PRINT_VISIBILITY_KEYS.forEach(function (key) {
+      form.elements[key].checked = Boolean(printSettings[key]);
+    });
     form.querySelector("output").textContent = printSettings.fontSize + " pt";
     activePrintBlock = block;
 
@@ -858,11 +1010,24 @@
       String(printSettings.columns),
     );
     block.classList.add("chordpro--print-target");
+    block.classList.toggle("chordpro-hide-title", !printSettings.showTitle);
+    block.classList.toggle("chordpro-hide-author", !printSettings.showAuthor);
+    block.classList.toggle("chordpro-hide-capo", !printSettings.showCapo);
+    block.classList.toggle(
+      "chordpro-hide-comments",
+      !printSettings.showComments,
+    );
     document.body.classList.add("chordpro-print-mode");
 
     function cleanup() {
       document.body.classList.remove("chordpro-print-mode");
       block.classList.remove("chordpro--print-target");
+      block.classList.remove(
+        "chordpro-hide-title",
+        "chordpro-hide-author",
+        "chordpro-hide-capo",
+        "chordpro-hide-comments",
+      );
       block.style.removeProperty("--chordpro-print-font-size");
       block.style.removeProperty("--chordpro-print-columns");
       window.removeEventListener("afterprint", cleanup);
@@ -914,6 +1079,7 @@
           row.classList.toggle("chordpro-row--no-chords", !hasChord);
           row.classList.toggle("chordpro-row--chords-only", hasChord && !hasLyrics);
         });
+        markCommentRows(output);
         block.dataset.chordproReady = "true";
         toolbar.hidden = false;
         if (offsetLabel) {

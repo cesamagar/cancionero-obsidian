@@ -114,6 +114,38 @@
   font: inherit;
 }
 
+.chordpro-print-fieldset {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chordpro-print-fieldset legend {
+  padding: 0;
+  margin-bottom: 0.4rem;
+}
+
+.chordpro-print-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 0.75rem;
+}
+
+.chordpro-print-check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.chordpro-print-check input {
+  margin: 0;
+  accent-color: var(--interactive-accent, #8b5cf6);
+}
+
 .chordpro-print-range {
   display: flex;
   align-items: center;
@@ -579,5 +611,45 @@
   body.chordpro-print-mode .chordpro--print-target .chordpro-output .paragraph.comment {
     border-color: #bbb !important;
     background: transparent !important;
+  }
+
+  body.chordpro-print-mode .chordpro--print-target.chordpro-hide-title .chordpro-print-title {
+    display: none !important;
+  }
+
+  body.chordpro-print-mode .chordpro--print-target.chordpro-hide-author .chordpro-print-author {
+    display: none !important;
+  }
+
+  body.chordpro-print-mode .chordpro--print-target.chordpro-hide-title.chordpro-hide-author .chordpro-print-header {
+    display: none !important;
+  }
+
+  body.chordpro-print-mode .chordpro--print-target.chordpro-hide-capo .chordpro-output .row.chordpro-row--capo {
+    display: none !important;
+  }
+
+  body.chordpro-print-mode .chordpro--print-target.chordpro-hide-capo .chordpro-output .chordpro-paragraph--capo-only {
+    display: none !important;
+  }
+
+  body.chordpro-print-mode .chordpro--print-target.chordpro-hide-comments .chordpro-output .paragraph.comment {
+    display: none !important;
+  }
+
+  body.chordpro-print-mode .chordpro--print-target.chordpro-hide-comments .chordpro-output .row:not(.chordpro-row--capo) .comment {
+    display: none !important;
+  }
+
+  body.chordpro-print-mode .chordpro--print-target.chordpro-hide-comments .chordpro-output .row.chordpro-row--comment-only:not(.chordpro-row--capo) {
+    display: none !important;
+  }
+
+  body.chordpro-print-mode .chordpro--print-target.chordpro-hide-comments .chordpro-output .paragraph.chordpro-paragraph--comments-only:not(.chordpro-paragraph--has-capo) {
+    display: none !important;
+  }
+
+  body.chordpro-print-mode .chordpro--print-target.chordpro-hide-capo.chordpro-hide-comments .chordpro-output .paragraph.chordpro-paragraph--comments-only {
+    display: none !important;
   }
 }
