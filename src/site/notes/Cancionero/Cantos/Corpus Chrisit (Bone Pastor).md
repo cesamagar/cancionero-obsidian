@@ -12,25 +12,28 @@
 {capo: Capo 2 o 3}
 {key: G}
 {c: Versión corta, Carmelo Salamanca}
-{ci: Comentario ci}
-{cb: comentario cb}
 
-{c: comentario c}
-{ci: Comentario ci}
-{cb: comentario cb}
+
+{start_of_columns}
 [G]Oh, Jesús sacramen[D]tado,
 Tú mi [Am]más profundo [Em]centro.
 A mi [C]puerta tú has lla[D]mado,
 yo te abro y vienes [G]dentro.
 
-{c: comentario c}
-{ci: Comentario ci}
-{cb: comentario cb}
+
 Y mi [Am]corazón ha[D]bitas
 encen[B7]diéndolo en fer[Em]vor,
 con e[C]se fuego di[Am]vino,
 acrecen[C]tándome el a[Em]mor.
+{end_of_columns}
 
+{start_of_fullwidth}
+Texto que tendría que verse sin columnas.
+[A]Tanto con[G] acorde.
+{c: Como con comentarios}
+{end_of_fullwidth}
+
+{start_of_columns}
 {start_of_chorus}
 Bone [Em]Pastor, Panis [C]Vere,
 Jesu [Em]nostri mise[C]rere,
@@ -42,7 +45,10 @@ ten pie[Em]dad, oh Jesús [C]nuestro.
 Apa[Am]cienta [G]tu re[Em]baño.
 ¡Jesu[Em]cristo te ado[B7]ra-a-[Em]mos!
 {end_of_chours}
+{end_of_columns}
 
+{start_of_fullwidth}
 ¡Corpus [Am]Christi, Ado[B7]ramus [Em]Te!
+{end_of_fullwidth}
 ```
 
