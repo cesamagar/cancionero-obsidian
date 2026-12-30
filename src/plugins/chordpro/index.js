@@ -45,6 +45,37 @@ function cleanLyrics(source) {
   return cleaned.join("\n");
 }
 
+function formatCapoLabel(value) {
+  const text = String(value).trim();
+  if (!text) {
+    return "";
+  }
+  const rest = text.replace(/^capo\b\s*:?\s*/i, "");
+  return rest ? `Capo: ${rest}` : "Capo:";
+}
+
+function renderCapoComments(source) {
+  const lines = [];
+
+  String(source)
+    .replace(/\r\n?/g, "\n")
+    .split("\n")
+    .forEach(function (line) {
+      lines.push(line);
+      const match = line.match(/^\s*\{\s*capo\s*:\s*(.*?)\s*\}\s*$/i);
+      if (!match) {
+        return;
+      }
+
+      const label = formatCapoLabel(match[1]);
+      if (label) {
+        lines.push(`{c: ${label}}`);
+      }
+    });
+
+  return lines.join("\n");
+}
+
 function normalizeCommentBoxDirectives(source) {
   return String(source)
     .replace(
@@ -116,6 +147,8 @@ function renderChordBlock(source) {
   const metadata = extracted.metadata;
   let raw = extracted.source;
 
+  raw = renderCapoComments(raw);
+
   // Soporte para anotaciones no estandar en la linea de acordes:
   // [*texto] -> [texto] (aparece junto a los acordes, no es un acorde real)
   // Ejemplo: [Em]vientre [*+7]se encarn[A]o  =>  Em   +7   A
@@ -160,6 +193,8 @@ module.exports = {
   setupMarkdown,
   cleanLyrics,
   extractMetadata,
+  formatCapoLabel,
   normalizeCommentBoxDirectives,
+  renderCapoComments,
   renderChordBlock,
 };

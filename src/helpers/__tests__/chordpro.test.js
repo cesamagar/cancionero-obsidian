@@ -227,6 +227,44 @@ describe("chordpro plugin", () => {
 		expect(fallback).toBe("Hola");
 	});
 
+	it("renderiza capo como comentario visible sin duplicar la etiqueta", () => {
+		expect(chordpro.formatCapoLabel("Capo 2 o 3")).toBe("Capo: 2 o 3");
+		expect(chordpro.formatCapoLabel("Capo: 2")).toBe("Capo: 2");
+		expect(chordpro.formatCapoLabel("2")).toBe("Capo: 2");
+		expect(chordpro.formatCapoLabel("Capo:")).toBe("Capo:");
+		expect(chordpro.formatCapoLabel("")).toBe("");
+
+		const source = [
+			"{capo: Capo 2 o 3}",
+			"{key: G}",
+			"{c: Versión corta}",
+			"[G]Hola",
+		].join("\n");
+		const renderedSource = chordpro.renderCapoComments(source);
+		expect(renderedSource).toContain(
+			"{capo: Capo 2 o 3}\n{c: Capo: 2 o 3}",
+		);
+		expect(renderedSource).toContain("{key: G}");
+
+		const html = chordpro.renderChordBlock(source);
+		expect(html).toContain("Capo: 2 o 3");
+		const fallback = html.match(
+			/<pre class="chordpro-fallback">([\s\S]*?)<\/pre>/,
+		)?.[1];
+		expect(fallback).toBe("Hola");
+		expect(fallback).not.toContain("Capo");
+
+		const ChordSheetJS = loadChordSheetBundle();
+		const song = new ChordSheetJS.ChordProParser().parse(renderedSource);
+		const formatted = new ChordSheetJS.HtmlDivFormatter().format(song);
+		expect(formatted).toContain(
+			'<div class="comment">Capo: 2 o 3</div>',
+		);
+		expect(formatted).toContain(
+			'<div class="comment">Versión corta</div>',
+		);
+	});
+
 	it("escapa title y autor y admite author como alias", () => {
 		const html = chordpro.renderChordBlock(
 			'{title: "Hola" & <adiós>}\n{author: A & B}\n[C]Texto',

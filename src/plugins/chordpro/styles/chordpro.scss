@@ -274,6 +274,10 @@
   margin-bottom: 0 !important;
 }
 
+.chordpro-print-preview-content .chordpro-output .chordpro-preamble {
+  margin-bottom: 1.2em !important;
+}
+
 .chordpro-print-preview-content .chordpro-output .row {
   break-inside: avoid;
   page-break-inside: avoid;
@@ -370,6 +374,10 @@
 
 .chordpro-output .paragraph:last-child {
   margin-bottom: 0;
+}
+
+.chordpro-output .chordpro-preamble {
+  margin-bottom: 2rem;
 }
 
 .chordpro-output .paragraph.chorus {
@@ -528,6 +536,10 @@
 
   body.chordpro-print-mode .chordpro--print-target .chordpro-output .paragraph:last-child {
     margin-bottom: 0 !important;
+  }
+
+  body.chordpro-print-mode .chordpro--print-target .chordpro-output .chordpro-preamble {
+    margin-bottom: 1.2em !important;
   }
 
   body.chordpro-print-mode .chordpro--print-target .chordpro-output .row {

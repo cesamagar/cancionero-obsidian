@@ -23,6 +23,68 @@
     return new chordSheet.HtmlDivFormatter().format(song);
   }
 
+  function isCommentOnlyRow(row) {
+    if (!row || row.nodeType !== 1 || !row.classList.contains("row")) {
+      return false;
+    }
+    if (!row.querySelector(".comment")) {
+      return false;
+    }
+    return !row.querySelector(".chord, .lyrics, .column");
+  }
+
+  function splitLeadingComments(output) {
+    var sheet = output.querySelector(".chord-sheet");
+    if (!sheet) {
+      return;
+    }
+    var preamble = null;
+
+    function getPreamble() {
+      if (!preamble) {
+        preamble = document.createElement("div");
+        preamble.className = "chordpro-preamble";
+        output.insertBefore(preamble, sheet);
+      }
+      return preamble;
+    }
+
+    var paragraphs = Array.prototype.slice.call(sheet.children);
+    for (var i = 0; i < paragraphs.length; i++) {
+      var paragraph = paragraphs[i];
+      if (!paragraph.classList.contains("paragraph")) {
+        break;
+      }
+      if (paragraph.classList.contains("comment")) {
+        getPreamble().appendChild(paragraph);
+        continue;
+      }
+      var rows = Array.prototype.slice.call(paragraph.children).filter(
+        function (child) {
+          return child.classList && child.classList.contains("row");
+        },
+      );
+      var leading = 0;
+      while (leading < rows.length && isCommentOnlyRow(rows[leading])) {
+        leading += 1;
+      }
+      if (leading === 0) {
+        break;
+      }
+      if (leading === rows.length) {
+        getPreamble().appendChild(paragraph);
+        continue;
+      }
+      var commentParagraph = document.createElement("div");
+      commentParagraph.className = "paragraph chordpro-preamble-comments";
+      for (var j = 0; j < leading; j += 1) {
+        commentParagraph.appendChild(rows[j]);
+      }
+      getPreamble().appendChild(commentParagraph);
+      break;
+    }
+  }
+
   function makeButton(attribute, value, label, title, className) {
     var button = document.createElement("button");
     button.type = "button";
@@ -292,6 +354,7 @@
       toolbar.remove();
     }
     var header = source.querySelector(".chordpro-print-header");
+    var preamble = source.querySelector(".chordpro-preamble");
     var sheet = source.querySelector(".chordpro-output .chord-sheet");
     var paragraphs = sheet
       ? Array.prototype.slice.call(sheet.children)
@@ -331,17 +394,31 @@
     var columnGap = fontSizePx * 2;
     var columnWidth = (innerWidth - columnGap * (columns - 1)) / columns;
 
-    var headerHeight = 0;
-    if (header) {
-      var headerCopy = header.cloneNode(true);
-      measureContent.appendChild(headerCopy);
-      var headerStyle = window.getComputedStyle(headerCopy);
-      headerHeight =
-        headerCopy.getBoundingClientRect().height +
-        (parseFloat(headerStyle.marginTop) || 0) +
-        (parseFloat(headerStyle.marginBottom) || 0);
-      measureContent.removeChild(headerCopy);
-    }
+    var topHeight = 0;
+    [header, preamble].forEach(function (node) {
+      if (!node) {
+        return;
+      }
+      var parent = measureContent;
+      var holder = null;
+      if (node === preamble) {
+        holder = document.createElement("div");
+        holder.className = "chordpro-output";
+        measureContent.appendChild(holder);
+        parent = holder;
+      }
+      var copy = node.cloneNode(true);
+      parent.appendChild(copy);
+      var style = window.getComputedStyle(copy);
+      topHeight +=
+        copy.getBoundingClientRect().height +
+        (parseFloat(style.marginTop) || 0) +
+        (parseFloat(style.marginBottom) || 0);
+      parent.removeChild(copy);
+      if (holder) {
+        measureContent.removeChild(holder);
+      }
+    });
 
     measureContent.style.width = columnWidth + "px";
     measureContent.innerHTML =
@@ -372,7 +449,7 @@
     }
 
     function columnLimit() {
-      return innerHeight - (pageIndex === 0 ? headerHeight : 0);
+      return innerHeight - (pageIndex === 0 ? topHeight : 0);
     }
 
     function currentColumn() {
@@ -494,7 +571,7 @@
         return;
       }
       var available =
-        innerHeight - (pages.length === 1 ? headerHeight : 0);
+        innerHeight - (pages.length === 1 ? topHeight : 0);
       var prefix = [0];
       entries.forEach(function (entry) {
         prefix.push(prefix[prefix.length - 1] + entry.height);
@@ -573,6 +650,9 @@
 
       var output = document.createElement("div");
       output.className = "chordpro-output";
+      if (pageNumber === 0 && preamble) {
+        output.appendChild(preamble.cloneNode(true));
+      }
       var grid = document.createElement("div");
       grid.className = "chord-sheet chordpro-print-preview-columns";
       grid.style.gridTemplateColumns =
@@ -699,6 +779,7 @@
     function paint() {
       try {
         output.innerHTML = render(source, offset);
+        splitLeadingComments(output);
         output.querySelectorAll(".row").forEach(function (row) {
           var chords = row.querySelectorAll(".chord");
           var hasChord = Array.prototype.some.call(chords, function (chord) {
