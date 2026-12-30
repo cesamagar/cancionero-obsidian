@@ -62,32 +62,84 @@
       makeButton("data-chordpro-step", "1", "+", "Subir medio tono"),
     );
     toolbar.appendChild(offsetLabel);
-    toolbar.appendChild(
-      makeButton(
-        "data-chordpro-print",
-        "",
-        "Imprimir PDF",
-        "Imprimir sólo este bloque ChordPro en PDF",
-        "chordpro-btn chordpro-btn--print",
-      ),
+
+    var printButton = document.createElement("button");
+    printButton.type = "button";
+    printButton.className = "chordpro-btn chordpro-btn--print";
+    printButton.title = "Imprimir sólo este bloque ChordPro en PDF";
+    printButton.setAttribute(
+      "aria-label",
+      "Imprimir sólo este bloque ChordPro en PDF",
     );
+    printButton.setAttribute("data-chordpro-print", "");
+    printButton.innerHTML =
+      '<svg class="chordpro-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
+    toolbar.appendChild(printButton);
 
     return offsetLabel;
   }
 
   var printCleanup = null;
+  var PAGE_STYLE_ID = "chordpro-print-page-style";
+
+  function cssString(value) {
+    return (
+      '"' +
+      String(value)
+        .replace(/\\/g, "\\\\")
+        .replace(/"/g, '\\"')
+        .replace(/\r?\n/g, "\\a ") +
+      '"'
+    );
+  }
+
+  function preparePrintPageStyle(block) {
+    var existing = document.getElementById(PAGE_STYLE_ID);
+    if (existing) {
+      existing.remove();
+    }
+
+    var printTitle = block.querySelector(".chordpro-print-title");
+    var pageName =
+      (printTitle && printTitle.textContent.trim()) ||
+      document.title.trim();
+    var siteUrl = window.location.origin;
+    var date = new Date().toLocaleDateString("es-ES");
+
+    var baseStyle =
+      "font-family: Arial, Helvetica, sans-serif; font-size: 8.5pt; color: #444; vertical-align: middle;";
+
+    var style = document.createElement("style");
+    style.id = PAGE_STYLE_ID;
+    style.textContent = [
+      "@media print {",
+      "  @page {",
+      "    margin: 14mm 14mm 20mm;",
+      "    @bottom-left { content: " + cssString(pageName) + "; " + baseStyle + " }",
+      "    @bottom-center { content: " + cssString(siteUrl) + "; " + baseStyle + " }",
+      "    @bottom-right { content: " + cssString(date) + "; " + baseStyle + " }",
+      "  }",
+      "}",
+    ].join("\n");
+    document.head.appendChild(style);
+  }
 
   function printBlock(block) {
     if (printCleanup) {
       printCleanup();
     }
 
+    preparePrintPageStyle(block);
     block.classList.add("chordpro--print-target");
     document.body.classList.add("chordpro-print-mode");
 
     function cleanup() {
       document.body.classList.remove("chordpro-print-mode");
       block.classList.remove("chordpro--print-target");
+      var pageStyle = document.getElementById(PAGE_STYLE_ID);
+      if (pageStyle) {
+        pageStyle.remove();
+      }
       window.removeEventListener("afterprint", cleanup);
       if (printCleanup === cleanup) {
         printCleanup = null;
