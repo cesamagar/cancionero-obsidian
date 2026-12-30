@@ -43,6 +43,7 @@ const speedToSlider = (s) => Math.round(s / 5);
     btn.className = "autoscroll-btn";
     btn.setAttribute("aria-pressed", "false");
     btn.title = "Activar/desactivar desplazamiento automático";
+    btn.setAttribute("aria-label", "Activar/desactivar desplazamiento automático");
     btn.innerHTML = '<span class="autoscroll-icon">▶</span><span class="autoscroll-text">Desplazamiento</span>';
 
     speedSlider = document.createElement("input");
@@ -61,7 +62,14 @@ const speedToSlider = (s) => Math.round(s / 5);
     container.appendChild(btn);
     container.appendChild(speedSlider);
 
-    document.body.appendChild(container);
+    const block = document.querySelector(".chordpro[data-chordpro]");
+    const toolbar = block && block.querySelector("[data-chordpro-toolbar]");
+    if (toolbar) {
+      toolbar.appendChild(container);
+    } else {
+      container.classList.add("autoscroll-control--fixed");
+      document.body.appendChild(container);
+    }
   }
 
   function updateBtn() {
