@@ -62,14 +62,7 @@ const speedToSlider = (s) => Math.round(s / 5);
     container.appendChild(btn);
     container.appendChild(speedSlider);
 
-    const block = document.querySelector(".chordpro[data-chordpro]");
-    const toolbar = block && block.querySelector("[data-chordpro-toolbar]");
-    if (toolbar) {
-      toolbar.appendChild(container);
-    } else {
-      container.classList.add("autoscroll-control--fixed");
-      document.body.appendChild(container);
-    }
+    document.body.appendChild(container);
   }
 
   function updateBtn() {
