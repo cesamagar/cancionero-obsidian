@@ -62,8 +62,46 @@
       makeButton("data-chordpro-step", "1", "+", "Subir medio tono"),
     );
     toolbar.appendChild(offsetLabel);
+    toolbar.appendChild(
+      makeButton(
+        "data-chordpro-print",
+        "",
+        "Imprimir PDF",
+        "Imprimir sólo este bloque ChordPro en PDF",
+        "chordpro-btn chordpro-btn--print",
+      ),
+    );
 
     return offsetLabel;
+  }
+
+  var printCleanup = null;
+
+  function printBlock(block) {
+    if (printCleanup) {
+      printCleanup();
+    }
+
+    block.classList.add("chordpro--print-target");
+    document.body.classList.add("chordpro-print-mode");
+
+    function cleanup() {
+      document.body.classList.remove("chordpro-print-mode");
+      block.classList.remove("chordpro--print-target");
+      window.removeEventListener("afterprint", cleanup);
+      if (printCleanup === cleanup) {
+        printCleanup = null;
+      }
+    }
+
+    printCleanup = cleanup;
+    window.addEventListener("afterprint", cleanup);
+
+    try {
+      window.print();
+    } catch (error) {
+      cleanup();
+    }
   }
 
   function initBlock(block) {
@@ -116,6 +154,11 @@
     toolbar.addEventListener("click", function (event) {
       var button = event.target.closest("button");
       if (!button || !toolbar.contains(button)) {
+        return;
+      }
+
+      if (button.hasAttribute("data-chordpro-print")) {
+        printBlock(block);
         return;
       }
 

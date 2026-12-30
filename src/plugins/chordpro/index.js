@@ -63,10 +63,58 @@ function normalizeCommentBoxDirectives(source) {
     .replace(/\{\s*cb_end\s*\}/gi, "{end_of_comment}");
 }
 
-function renderChordBlock(source) {
-  let raw = String(source)
+function extractMetadata(source) {
+  const metadata = { title: "", author: "" };
+  const lines = [];
+
+  String(source)
     .replace(/\r\n?/g, "\n")
-    .trim();
+    .split("\n")
+    .forEach(function (line) {
+      const match = line.match(
+        /^\s*\{\s*(title|t|autor|author)\s*:\s*(.*?)\s*\}\s*$/i,
+      );
+      if (!match) {
+        lines.push(line);
+        return;
+      }
+
+      const key = match[1].toLowerCase();
+      const value = match[2].trim();
+      if (key === "title" || key === "t") {
+        if (!metadata.title) metadata.title = value;
+      } else if (!metadata.author) {
+        metadata.author = value;
+      }
+    });
+
+  return { metadata, source: lines.join("\n").trim() };
+}
+
+function renderPrintHeader(metadata) {
+  if (!metadata.title && !metadata.author) {
+    return "";
+  }
+
+  const parts = ['<div class="chordpro-print-header">'];
+  if (metadata.title) {
+    parts.push(
+      `<h1 class="chordpro-print-title">${escapeHtml(metadata.title)}</h1>`,
+    );
+  }
+  if (metadata.author) {
+    parts.push(
+      `<p class="chordpro-print-author">${escapeHtml(metadata.author)}</p>`,
+    );
+  }
+  parts.push("</div>");
+  return parts.join("\n");
+}
+
+function renderChordBlock(source) {
+  const extracted = extractMetadata(source);
+  const metadata = extracted.metadata;
+  let raw = extracted.source;
 
   // Soporte para anotaciones no estandar en la linea de acordes:
   // [*texto] -> [texto] (aparece junto a los acordes, no es un acorde real)
@@ -76,13 +124,17 @@ function renderChordBlock(source) {
 
   const lyrics = cleanLyrics(raw);
   const encoded = escapeHtml(raw);
+  const printHeader = renderPrintHeader(metadata);
 
   return [
     `<div class="chordpro" data-chordpro="${encoded}">`,
     '<div class="chordpro-toolbar" data-chordpro-toolbar hidden></div>',
+    printHeader,
     `<div class="chordpro-output" data-chordpro-output><pre class="chordpro-fallback">${escapeHtml(lyrics)}</pre></div>`,
     "</div>",
-  ].join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 function setupMarkdown(md) {
@@ -107,6 +159,7 @@ function setupMarkdown(md) {
 module.exports = {
   setupMarkdown,
   cleanLyrics,
+  extractMetadata,
   normalizeCommentBoxDirectives,
   renderChordBlock,
 };

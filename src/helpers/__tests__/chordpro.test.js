@@ -197,4 +197,46 @@ describe("chordpro plugin", () => {
 		expect(fallback).not.toContain("[");
 		expect(fallback).not.toContain("]");
 	});
+
+	it("extrae title y autor de la vista web y los prepara para impresión", () => {
+		const source = [
+			"{title: Corpus Christi}",
+			"{autor: Jésed}",
+			"[G]Hola",
+		].join("\n");
+		expect(chordpro.extractMetadata(source)).toEqual({
+			metadata: { title: "Corpus Christi", author: "Jésed" },
+			source: "[G]Hola",
+		});
+
+		const html = chordpro.renderChordBlock(source);
+		expect(html).toContain('data-chordpro="[G]Hola"');
+		expect(html).toContain(
+			'<div class="chordpro-print-header">',
+		);
+		expect(html).toContain(
+			'<h1 class="chordpro-print-title">Corpus Christi</h1>',
+		);
+		expect(html).toContain(
+			'<p class="chordpro-print-author">Jésed</p>',
+		);
+
+		const fallback = html.match(
+			/<pre class="chordpro-fallback">([\s\S]*?)<\/pre>/,
+		)?.[1];
+		expect(fallback).toBe("Hola");
+	});
+
+	it("escapa title y autor y admite author como alias", () => {
+		const html = chordpro.renderChordBlock(
+			'{title: "Hola" & <adiós>}\n{author: A & B}\n[C]Texto',
+		);
+		expect(html).toContain(
+			'<h1 class="chordpro-print-title">&quot;Hola&quot; &amp; &lt;adiós&gt;</h1>',
+		);
+		expect(html).toContain(
+			'<p class="chordpro-print-author">A &amp; B</p>',
+		);
+		expect(html).toContain('data-chordpro="[C]Texto"');
+	});
 });
