@@ -80,66 +80,18 @@
   }
 
   var printCleanup = null;
-  var PAGE_STYLE_ID = "chordpro-print-page-style";
-
-  function cssString(value) {
-    return (
-      '"' +
-      String(value)
-        .replace(/\\/g, "\\\\")
-        .replace(/"/g, '\\"')
-        .replace(/\r?\n/g, "\\a ") +
-      '"'
-    );
-  }
-
-  function preparePrintPageStyle(block) {
-    var existing = document.getElementById(PAGE_STYLE_ID);
-    if (existing) {
-      existing.remove();
-    }
-
-    var printTitle = block.querySelector(".chordpro-print-title");
-    var pageName =
-      (printTitle && printTitle.textContent.trim()) ||
-      document.title.trim();
-    var siteUrl = window.location.origin;
-    var date = new Date().toLocaleDateString("es-ES");
-
-    var baseStyle =
-      "font-family: Arial, Helvetica, sans-serif; font-size: 8.5pt; color: #444; vertical-align: middle;";
-
-    var style = document.createElement("style");
-    style.id = PAGE_STYLE_ID;
-    style.textContent = [
-      "@media print {",
-      "  @page {",
-      "    margin: 14mm 14mm 20mm;",
-      "    @bottom-left { content: " + cssString(pageName) + "; " + baseStyle + " }",
-      "    @bottom-center { content: " + cssString(siteUrl) + "; " + baseStyle + " }",
-      "    @bottom-right { content: " + cssString(date) + "; " + baseStyle + " }",
-      "  }",
-      "}",
-    ].join("\n");
-    document.head.appendChild(style);
-  }
 
   function printBlock(block) {
     if (printCleanup) {
       printCleanup();
     }
 
-    preparePrintPageStyle(block);
     block.classList.add("chordpro--print-target");
     document.body.classList.add("chordpro-print-mode");
 
     function cleanup() {
       document.body.classList.remove("chordpro-print-mode");
       block.classList.remove("chordpro--print-target");
-      var pageStyle = document.getElementById(PAGE_STYLE_ID);
-      if (pageStyle) {
-        pageStyle.remove();
-      }
       window.removeEventListener("afterprint", cleanup);
       if (printCleanup === cleanup) {
         printCleanup = null;
