@@ -175,16 +175,38 @@
   background: var(--background-secondary, rgba(128, 128, 128, 0.08));
 }
 
+.chordpro-print-preview-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chordpro-print-preview-page {
+  position: relative;
+  flex: 0 0 auto;
+}
+
 .chordpro-print-preview-paper {
-  padding: 1.25rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 210mm;
+  height: 297mm;
+  padding: 16mm;
+  overflow: hidden;
   background: #fff;
   color: #111;
-  border: 1px solid rgba(128, 128, 128, 0.25);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  outline: 1px solid rgba(128, 128, 128, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  transform: scale(var(--chordpro-preview-scale, 1));
+  transform-origin: top left;
 }
 
 .chordpro-print-preview-content {
   display: block !important;
+  box-sizing: border-box !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -229,6 +251,17 @@
 .chordpro-print-preview-content .chordpro-output .chord-sheet {
   column-count: var(--chordpro-print-columns, 1) !important;
   column-gap: 2em !important;
+  column-fill: auto !important;
+}
+
+.chordpro-print-preview-content .chordpro-output .chord-sheet.chordpro-print-preview-columns {
+  display: grid !important;
+  column-count: initial !important;
+  align-items: start;
+}
+
+.chordpro-print-preview-column {
+  min-width: 0;
 }
 
 .chordpro-print-preview-content .chordpro-output .paragraph {
@@ -260,6 +293,35 @@
   background: transparent !important;
 }
 
+.chordpro-print-measure {
+  position: fixed !important;
+  top: 0 !important;
+  left: -100000px !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.chordpro-print-measure .chordpro-print-preview-paper {
+  position: static !important;
+  transform: none !important;
+}
+
+.chordpro-print-measure .chordpro-print-preview-content {
+  height: auto !important;
+}
+
+.chordpro-print-measure .chordpro-print-preview-content .chordpro-output .chord-sheet {
+  display: block !important;
+  column-count: 1 !important;
+  column-gap: 0 !important;
+}
+
+.chordpro-print-measure-sentinel {
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 @media (max-width: 780px) {
   .chordpro-print-dialog {
     padding: 1rem;
@@ -277,10 +339,6 @@
   .chordpro-print-preview-viewport {
     max-height: 40vh;
     padding: 0.5rem;
-  }
-
-  .chordpro-print-preview-paper {
-    padding: 0.85rem;
   }
 }
 
@@ -459,6 +517,7 @@
   body.chordpro-print-mode .chordpro--print-target .chordpro-output .chord-sheet {
     column-count: var(--chordpro-print-columns, 1) !important;
     column-gap: 2em !important;
+    column-fill: auto !important;
   }
 
   body.chordpro-print-mode .chordpro--print-target .chordpro-output .paragraph {

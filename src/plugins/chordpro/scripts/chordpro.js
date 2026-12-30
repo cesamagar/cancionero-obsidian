@@ -128,6 +128,8 @@
   var printSettings = loadPrintSettings();
   var printDialog = null;
   var activePrintBlock = null;
+  var measureRoot = null;
+  var previewFrame = null;
 
   function ensurePrintDialog() {
     if (printDialog) {
@@ -147,7 +149,7 @@
       "</form>",
       '<aside class="chordpro-print-preview">',
       "<h3>Vista previa</h3>",
-      '<div class="chordpro-print-preview-viewport"><div class="chordpro-print-preview-paper"></div></div>',
+      '<div class="chordpro-print-preview-viewport"><div class="chordpro-print-preview-pages"></div></div>',
       "</aside>",
       "</div>",
     ].join("");
@@ -167,6 +169,7 @@
 
     printDialog.addEventListener("close", function () {
       activePrintBlock = null;
+      cancelPreviewFrame();
     });
 
     form.addEventListener("submit", function (event) {
@@ -192,7 +195,42 @@
     });
 
     document.body.appendChild(printDialog);
+    window.addEventListener("resize", function () {
+      if (
+        printDialog &&
+        printDialog.hasAttribute("open") &&
+        activePrintBlock
+      ) {
+        schedulePrintPreviewRender();
+      }
+    });
     return printDialog;
+  }
+
+  function getMeasureRoot() {
+    if (!measureRoot) {
+      measureRoot = document.createElement("div");
+      measureRoot.className = "chordpro-print-measure";
+      document.body.appendChild(measureRoot);
+    }
+    return measureRoot;
+  }
+
+  function cancelPreviewFrame() {
+    if (previewFrame !== null) {
+      window.cancelAnimationFrame(previewFrame);
+      previewFrame = null;
+    }
+  }
+
+  function schedulePrintPreviewRender() {
+    if (previewFrame !== null) {
+      return;
+    }
+    previewFrame = window.requestAnimationFrame(function () {
+      previewFrame = null;
+      renderPrintPreview();
+    });
   }
 
   function updatePrintPreview() {
@@ -200,44 +238,321 @@
       return;
     }
     var form = printDialog.querySelector("form");
-    var fontSizeInput = form.elements.fontSize;
-    var columnsSelect = form.elements.columns;
     var output = form.querySelector("output");
-    output.textContent = fontSizeInput.value + " pt";
-
-    var preview = printDialog.querySelector(
-      ".chordpro-print-preview-content",
-    );
-    if (!preview) {
-      return;
-    }
-    preview.style.setProperty(
-      "--chordpro-print-font-size",
-      fontSizeInput.value + "pt",
-    );
-    preview.style.setProperty(
-      "--chordpro-print-columns",
-      columnsSelect.value,
-    );
+    output.textContent = form.elements.fontSize.value + " pt";
+    schedulePrintPreviewRender();
   }
 
-  function renderPrintPreview(block) {
-    if (!printDialog || !block) {
+  function splittableNodes(nodeList) {
+    return Array.prototype.slice.call(nodeList).filter(function (node) {
+      return (
+        node.nodeType === 1 ||
+        (node.nodeType === 3 && node.textContent.trim() !== "")
+      );
+    });
+  }
+
+  function cloneParagraph(paragraph, nodes) {
+    var clone = paragraph.cloneNode(false);
+    nodes.forEach(function (node) {
+      clone.appendChild(node.cloneNode(true));
+    });
+    return clone;
+  }
+
+  function renderPrintPreview() {
+    if (!printDialog || !activePrintBlock) {
       return;
     }
-    var paper = printDialog.querySelector(".chordpro-print-preview-paper");
-    if (!paper) {
+
+    var form = printDialog.querySelector("form");
+    var fontSize = normalizeInt(
+      Number(form.elements.fontSize.value),
+      8,
+      18,
+      DEFAULT_PRINT_SETTINGS.fontSize,
+    );
+    var columns = normalizeInt(
+      Number(form.elements.columns.value),
+      1,
+      3,
+      DEFAULT_PRINT_SETTINGS.columns,
+    );
+    var previewPages = printDialog.querySelector(
+      ".chordpro-print-preview-pages",
+    );
+    if (!previewPages) {
       return;
     }
-    var clone = block.cloneNode(true);
-    clone.classList.add("chordpro-print-preview-content");
-    clone.removeAttribute("data-chordpro");
-    var toolbar = clone.querySelector(".chordpro-toolbar");
+
+    var source = activePrintBlock.cloneNode(true);
+    source.removeAttribute("data-chordpro");
+    var toolbar = source.querySelector(".chordpro-toolbar");
     if (toolbar) {
       toolbar.remove();
     }
-    paper.innerHTML = "";
-    paper.appendChild(clone);
+    var header = source.querySelector(".chordpro-print-header");
+    var sheet = source.querySelector(".chordpro-output .chord-sheet");
+    var paragraphs = sheet
+      ? Array.prototype.slice.call(sheet.children)
+      : [];
+
+    var measure = getMeasureRoot();
+    measure.innerHTML = [
+      '<div class="chordpro-print-preview-paper">',
+      '<div class="chordpro-print-preview-content"></div>',
+      "</div>",
+    ].join("");
+    var measurePage = measure.querySelector(".chordpro-print-preview-paper");
+    var measureContent = measure.querySelector(
+      ".chordpro-print-preview-content",
+    );
+    measureContent.style.setProperty(
+      "--chordpro-print-font-size",
+      fontSize + "pt",
+    );
+    measureContent.style.setProperty(
+      "--chordpro-print-columns",
+      String(columns),
+    );
+
+    var pageRect = measurePage.getBoundingClientRect();
+    var pageStyle = window.getComputedStyle(measurePage);
+    var innerWidth =
+      pageRect.width -
+      (parseFloat(pageStyle.paddingLeft) || 0) -
+      (parseFloat(pageStyle.paddingRight) || 0);
+    var innerHeight =
+      pageRect.height -
+      (parseFloat(pageStyle.paddingTop) || 0) -
+      (parseFloat(pageStyle.paddingBottom) || 0);
+    var fontSizePx =
+      parseFloat(window.getComputedStyle(measureContent).fontSize) || 16;
+    var columnGap = fontSizePx * 2;
+    var columnWidth = (innerWidth - columnGap * (columns - 1)) / columns;
+
+    var headerHeight = 0;
+    if (header) {
+      var headerCopy = header.cloneNode(true);
+      measureContent.appendChild(headerCopy);
+      var headerStyle = window.getComputedStyle(headerCopy);
+      headerHeight =
+        headerCopy.getBoundingClientRect().height +
+        (parseFloat(headerStyle.marginTop) || 0) +
+        (parseFloat(headerStyle.marginBottom) || 0);
+      measureContent.removeChild(headerCopy);
+    }
+
+    measureContent.style.width = columnWidth + "px";
+    measureContent.innerHTML =
+      '<div class="chordpro-output"><div class="chord-sheet"></div></div>';
+    var measureSheet = measureContent.querySelector(".chord-sheet");
+    var sentinel = document.createElement("div");
+    sentinel.className = "chordpro-print-measure-sentinel";
+
+    function measureNode(node) {
+      measureSheet.innerHTML = "";
+      measureSheet.appendChild(node);
+      measureSheet.appendChild(sentinel);
+      var rect = node.getBoundingClientRect();
+      var style = window.getComputedStyle(node);
+      return (
+        rect.height +
+        (parseFloat(style.marginTop) || 0) +
+        (parseFloat(style.marginBottom) || 0)
+      );
+    }
+
+    var pages = [{ columns: [] }];
+    var pageIndex = 0;
+    var columnIndex = 0;
+    var usedHeight = 0;
+    for (var i = 0; i < columns; i++) {
+      pages[0].columns.push([]);
+    }
+
+    function columnLimit() {
+      return innerHeight - (pageIndex === 0 ? headerHeight : 0);
+    }
+
+    function currentColumn() {
+      return pages[pageIndex].columns[columnIndex];
+    }
+
+    function remainingHeight() {
+      return columnLimit() - usedHeight;
+    }
+
+    function nextColumn() {
+      columnIndex += 1;
+      usedHeight = 0;
+      if (columnIndex >= columns) {
+        columnIndex = 0;
+        pageIndex += 1;
+        pages.push({ columns: [] });
+        for (var j = 0; j < columns; j++) {
+          pages[pageIndex].columns.push([]);
+        }
+      }
+    }
+
+    function placeNode(node, height) {
+      currentColumn().push(node);
+      usedHeight += height;
+    }
+
+    function fitsCount(paragraph, nodes, count, capacity) {
+      var chunk = cloneParagraph(paragraph, nodes.slice(0, count));
+      return measureNode(chunk) <= capacity + 0.5;
+    }
+
+    function findFitCount(paragraph, nodes, capacity) {
+      if (!fitsCount(paragraph, nodes, 1, capacity)) {
+        return 0;
+      }
+      var low = 1;
+      var high = nodes.length;
+      while (low < high) {
+        var mid = Math.ceil((low + high) / 2);
+        if (fitsCount(paragraph, nodes, mid, capacity)) {
+          low = mid;
+        } else {
+          high = mid - 1;
+        }
+      }
+      return low;
+    }
+
+    function placeParagraph(paragraph) {
+      var fullClone = paragraph.cloneNode(true);
+      var fullHeight = measureNode(fullClone);
+      if (fullHeight <= remainingHeight() + 0.5) {
+        placeNode(fullClone, fullHeight);
+        return;
+      }
+      if (currentColumn().length > 0) {
+        nextColumn();
+        placeParagraph(paragraph);
+        return;
+      }
+
+      var nodes = splittableNodes(paragraph.childNodes);
+      if (nodes.length <= 1) {
+        placeNode(fullClone, fullHeight);
+        return;
+      }
+
+      var remainingNodes = nodes;
+      while (remainingNodes.length > 0) {
+        var capacity = remainingHeight();
+        var fitCount = findFitCount(paragraph, remainingNodes, capacity);
+        if (fitCount === 0) {
+          if (currentColumn().length > 0) {
+            nextColumn();
+            continue;
+          }
+          var firstChunk = cloneParagraph(paragraph, [remainingNodes[0]]);
+          var firstHeight = measureNode(firstChunk);
+          placeNode(firstChunk, firstHeight);
+          remainingNodes = remainingNodes.slice(1);
+          if (remainingNodes.length > 0) {
+            nextColumn();
+          }
+          continue;
+        }
+        var chunk = cloneParagraph(
+          paragraph,
+          remainingNodes.slice(0, fitCount),
+        );
+        var chunkHeight = measureNode(chunk);
+        placeNode(chunk, chunkHeight);
+        remainingNodes = remainingNodes.slice(fitCount);
+        if (remainingNodes.length > 0) {
+          nextColumn();
+        }
+      }
+    }
+
+    if (sheet) {
+      paragraphs.forEach(placeParagraph);
+    } else {
+      var outputFallback = source.querySelector(".chordpro-output");
+      if (outputFallback) {
+        placeNode(outputFallback, 0);
+      }
+    }
+
+    previewPages.innerHTML = "";
+    var pageWrappers = [];
+    pages.forEach(function (page, pageNumber) {
+      var wrapper = document.createElement("div");
+      wrapper.className = "chordpro-print-preview-page";
+
+      var paper = document.createElement("div");
+      paper.className = "chordpro-print-preview-paper";
+
+      var content = document.createElement("div");
+      content.className = "chordpro-print-preview-content";
+      content.style.setProperty(
+        "--chordpro-print-font-size",
+        fontSize + "pt",
+      );
+      content.style.setProperty("--chordpro-print-columns", String(columns));
+      if (pageNumber === 0 && header) {
+        content.appendChild(header.cloneNode(true));
+      }
+
+      var output = document.createElement("div");
+      output.className = "chordpro-output";
+      var grid = document.createElement("div");
+      grid.className = "chord-sheet chordpro-print-preview-columns";
+      grid.style.gridTemplateColumns =
+        "repeat(" + columns + ", minmax(0, 1fr))";
+
+      page.columns.forEach(function (columnNodes) {
+        var column = document.createElement("div");
+        column.className = "chordpro-print-preview-column";
+        columnNodes.forEach(function (node) {
+          column.appendChild(node);
+        });
+        grid.appendChild(column);
+      });
+
+      output.appendChild(grid);
+      content.appendChild(output);
+      paper.appendChild(content);
+      wrapper.appendChild(paper);
+      previewPages.appendChild(wrapper);
+      pageWrappers.push(wrapper);
+    });
+
+    var viewport = printDialog.querySelector(
+      ".chordpro-print-preview-viewport",
+    );
+    if (viewport) {
+      var viewportStyle = window.getComputedStyle(viewport);
+      var availableWidth =
+        viewport.clientWidth -
+        (parseFloat(viewportStyle.paddingLeft) || 0) -
+        (parseFloat(viewportStyle.paddingRight) || 0);
+      var scale =
+        availableWidth > 0
+          ? Math.min(1, availableWidth / pageRect.width)
+          : 1;
+      if (!(scale > 0) || !Number.isFinite(scale)) {
+        scale = 1;
+      }
+      previewPages.style.setProperty(
+        "--chordpro-preview-scale",
+        String(scale),
+      );
+      pageWrappers.forEach(function (wrapper) {
+        wrapper.style.width = pageRect.width * scale + "px";
+        wrapper.style.height = pageRect.height * scale + "px";
+      });
+    }
+
+    measure.innerHTML = "";
   }
 
   function openPrintDialog(block) {
@@ -247,8 +562,6 @@
     form.elements.columns.value = String(printSettings.columns);
     form.querySelector("output").textContent = printSettings.fontSize + " pt";
     activePrintBlock = block;
-    renderPrintPreview(block);
-    updatePrintPreview();
 
     if (typeof dialog.showModal === "function") {
       if (!dialog.open) {
@@ -257,6 +570,7 @@
     } else {
       dialog.setAttribute("open", "");
     }
+    renderPrintPreview();
   }
 
   function printBlock(block) {
