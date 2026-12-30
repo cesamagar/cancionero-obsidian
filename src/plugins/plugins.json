@@ -65,7 +65,7 @@
       "installedVersion": "1.2.1",
       "installedRef": "v1.2.1",
       "installedAt": "2026-12-30T12:42:26.421Z",
-      "enabled": true,
+      "enabled": false,
       "files": [
         "src/plugins/clean-print/AGENTS.md",
         "src/plugins/clean-print/LICENSE",
