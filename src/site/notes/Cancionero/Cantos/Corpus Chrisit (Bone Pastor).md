@@ -14,18 +14,15 @@
 {c: Versión corta, Carmelo Salamanca}
 
 
-{start_of_columns}
 [G]Oh, Jesús sacramen[D]tado,
 Tú mi [Am]más profundo [Em]centro.
 A mi [C]puerta tú has lla[D]mado,
 yo te abro y vienes [G]dentro.
 
-
 Y mi [Am]corazón ha[D]bitas
 encen[B7]diéndolo en fer[Em]vor,
 con e[C]se fuego di[Am]vino,
 acrecen[C]tándome el a[Em]mor.
-{end_of_columns}
 
 {start_of_fullwidth}
 Texto que tendría que verse sin columnas.
@@ -33,7 +30,6 @@ Texto que tendría que verse sin columnas.
 {c: Como con comentarios}
 {end_of_fullwidth}
 
-{start_of_columns}
 {start_of_chorus}
 Bone [Em]Pastor, Panis [C]Vere,
 Jesu [Em]nostri mise[C]rere,
@@ -44,8 +40,7 @@ Buen Pas[Em]tor, pan verda[C]dero,
 ten pie[Em]dad, oh Jesús [C]nuestro.
 Apa[Am]cienta [G]tu re[Em]baño.
 ¡Jesu[Em]cristo te ado[B7]ra-a-[Em]mos!
-{end_of_chours}
-{end_of_columns}
+{end_of_chorus}
 
 {start_of_fullwidth}
 ¡Corpus [Am]Christi, Ado[B7]ramus [Em]Te!
