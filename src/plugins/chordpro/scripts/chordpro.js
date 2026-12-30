@@ -138,21 +138,26 @@
     printDialog.className = "chordpro-print-dialog";
     printDialog.setAttribute("aria-labelledby", "chordpro-print-dialog-title");
     printDialog.innerHTML = [
+      '<div class="chordpro-print-layout">',
       '<form method="dialog" class="chordpro-print-form">',
       '<h2 id="chordpro-print-dialog-title">Imprimir ChordPro en PDF</h2>',
       '<label class="chordpro-print-field"><span>Tamaño de letra</span><span class="chordpro-print-range"><input type="range" name="fontSize" min="8" max="18" step="1"><output></output></span></label>',
       '<label class="chordpro-print-field"><span>Columnas</span><select name="columns"><option value="1">1 columna</option><option value="2">2 columnas</option><option value="3">3 columnas</option></select></label>',
       '<div class="chordpro-print-actions"><button type="button" class="chordpro-btn chordpro-print-cancel">Cancelar</button><button type="submit" class="chordpro-btn chordpro-print-submit">Imprimir PDF</button></div>',
       "</form>",
+      '<aside class="chordpro-print-preview">',
+      "<h3>Vista previa</h3>",
+      '<div class="chordpro-print-preview-viewport"><div class="chordpro-print-preview-paper"></div></div>',
+      "</aside>",
+      "</div>",
     ].join("");
 
     var form = printDialog.querySelector("form");
     var fontSizeInput = form.elements.fontSize;
-    var output = form.querySelector("output");
+    var columnsSelect = form.elements.columns;
 
-    fontSizeInput.addEventListener("input", function () {
-      output.textContent = fontSizeInput.value + " pt";
-    });
+    fontSizeInput.addEventListener("input", updatePrintPreview);
+    columnsSelect.addEventListener("change", updatePrintPreview);
 
     printDialog
       .querySelector(".chordpro-print-cancel")
@@ -190,6 +195,51 @@
     return printDialog;
   }
 
+  function updatePrintPreview() {
+    if (!printDialog) {
+      return;
+    }
+    var form = printDialog.querySelector("form");
+    var fontSizeInput = form.elements.fontSize;
+    var columnsSelect = form.elements.columns;
+    var output = form.querySelector("output");
+    output.textContent = fontSizeInput.value + " pt";
+
+    var preview = printDialog.querySelector(
+      ".chordpro-print-preview-content",
+    );
+    if (!preview) {
+      return;
+    }
+    preview.style.setProperty(
+      "--chordpro-print-font-size",
+      fontSizeInput.value + "pt",
+    );
+    preview.style.setProperty(
+      "--chordpro-print-columns",
+      columnsSelect.value,
+    );
+  }
+
+  function renderPrintPreview(block) {
+    if (!printDialog || !block) {
+      return;
+    }
+    var paper = printDialog.querySelector(".chordpro-print-preview-paper");
+    if (!paper) {
+      return;
+    }
+    var clone = block.cloneNode(true);
+    clone.classList.add("chordpro-print-preview-content");
+    clone.removeAttribute("data-chordpro");
+    var toolbar = clone.querySelector(".chordpro-toolbar");
+    if (toolbar) {
+      toolbar.remove();
+    }
+    paper.innerHTML = "";
+    paper.appendChild(clone);
+  }
+
   function openPrintDialog(block) {
     var dialog = ensurePrintDialog();
     var form = dialog.querySelector("form");
@@ -197,6 +247,8 @@
     form.elements.columns.value = String(printSettings.columns);
     form.querySelector("output").textContent = printSettings.fontSize + " pt";
     activePrintBlock = block;
+    renderPrintPreview(block);
+    updatePrintPreview();
 
     if (typeof dialog.showModal === "function") {
       if (!dialog.open) {

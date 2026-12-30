@@ -64,7 +64,10 @@
 }
 
 .chordpro-print-dialog {
-  width: min(360px, calc(100vw - 2rem));
+  width: min(940px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  box-sizing: border-box;
   padding: 1.25rem;
   border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.4));
   border-radius: 12px;
@@ -74,6 +77,13 @@
 
 .chordpro-print-dialog::backdrop {
   background: rgba(0, 0, 0, 0.45);
+}
+
+.chordpro-print-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
 }
 
 .chordpro-print-form {
@@ -144,6 +154,134 @@
   border-color: var(--interactive-accent, #33602d);
   color: #fff;
   filter: brightness(1.05);
+}
+
+.chordpro-print-preview {
+  min-width: 0;
+}
+
+.chordpro-print-preview h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted, inherit);
+}
+
+.chordpro-print-preview-viewport {
+  max-height: 65vh;
+  overflow: auto;
+  padding: 0.75rem;
+  border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.3));
+  border-radius: 8px;
+  background: var(--background-secondary, rgba(128, 128, 128, 0.08));
+}
+
+.chordpro-print-preview-paper {
+  padding: 1.25rem;
+  background: #fff;
+  color: #111;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.chordpro-print-preview-content {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #111 !important;
+  font-size: var(--chordpro-print-font-size, 12pt) !important;
+  line-height: 1.45 !important;
+}
+
+.chordpro-print-preview-content .chordpro-toolbar {
+  display: none !important;
+}
+
+.chordpro-print-preview-content .chordpro-print-header {
+  display: block !important;
+  margin: 0 0 1.5em !important;
+  color: #111 !important;
+}
+
+.chordpro-print-preview-content .chordpro-print-title {
+  margin: 0 0 0.35em !important;
+  font-size: 1.9em !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  text-align: center !important;
+  color: #111 !important;
+}
+
+.chordpro-print-preview-content .chordpro-print-author {
+  margin: 0 !important;
+  font-size: 0.85em !important;
+  line-height: 1.3 !important;
+  text-align: right !important;
+  color: #333 !important;
+}
+
+.chordpro-print-preview-content .chordpro-output {
+  overflow: visible !important;
+}
+
+.chordpro-print-preview-content .chordpro-output .chord-sheet {
+  column-count: var(--chordpro-print-columns, 1) !important;
+  column-gap: 2em !important;
+}
+
+.chordpro-print-preview-content .chordpro-output .paragraph {
+  margin-bottom: 1.2em !important;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.chordpro-print-preview-content .chordpro-output .paragraph:last-child {
+  margin-bottom: 0 !important;
+}
+
+.chordpro-print-preview-content .chordpro-output .row {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.chordpro-print-preview-content .chordpro-output .chord,
+.chordpro-print-preview-content .chordpro-output .lyrics {
+  color: #111 !important;
+}
+
+.chordpro-print-preview-content .chordpro-output .comment {
+  color: #333 !important;
+}
+
+.chordpro-print-preview-content .chordpro-output .paragraph.comment {
+  border-color: #bbb !important;
+  background: transparent !important;
+}
+
+@media (max-width: 780px) {
+  .chordpro-print-dialog {
+    padding: 1rem;
+  }
+
+  .chordpro-print-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .chordpro-print-preview {
+    order: -1;
+  }
+
+  .chordpro-print-preview-viewport {
+    max-height: 40vh;
+    padding: 0.5rem;
+  }
+
+  .chordpro-print-preview-paper {
+    padding: 0.85rem;
+  }
 }
 
 .chordpro-offset {
@@ -345,5 +483,10 @@
 
   body.chordpro-print-mode .chordpro--print-target .chordpro-output .comment {
     color: #333 !important;
+  }
+
+  body.chordpro-print-mode .chordpro--print-target .chordpro-output .paragraph.comment {
+    border-color: #bbb !important;
+    background: transparent !important;
   }
 }
