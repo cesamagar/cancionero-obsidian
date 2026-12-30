@@ -9,14 +9,20 @@
 ```chords
 {title: Corpus Christi}
 {autor: Jésed}
+{capo: Capo 2 o 3}
+{key: G}
 {c: Versión corta, Carmelo Salamanca}
-{c: Capo 2 o 3}
+{ci: Comentario ci}
+{cb: comentario cb}
 
 [G]Oh, Jesús sacramen[D]tado,
 Tú mi [Am]más profundo [Em]centro.
 A mi [C]puerta tú has lla[D]mado,
 yo te abro y vienes [G]dentro.
 
+{c: comentario c}
+{ci: Comentario ci}
+{cb: comentario cb}
 Y mi [Am]corazón ha[D]bitas
 encen[B7]diéndolo en fer[Em]vor,
 con e[C]se fuego di[Am]vino,
