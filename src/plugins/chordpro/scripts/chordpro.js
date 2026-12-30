@@ -397,7 +397,7 @@
     }
 
     function placeNode(node, height) {
-      currentColumn().push(node);
+      currentColumn().push({ node: node, height: height });
       usedHeight += height;
     }
 
@@ -482,6 +482,75 @@
       }
     }
 
+    function balanceLastPage() {
+      var lastPage = pages[pages.length - 1];
+      var entries = [];
+      lastPage.columns.forEach(function (column) {
+        column.forEach(function (entry) {
+          entries.push(entry);
+        });
+      });
+      if (entries.length <= 1) {
+        return;
+      }
+      var available =
+        innerHeight - (pages.length === 1 ? headerHeight : 0);
+      var prefix = [0];
+      entries.forEach(function (entry) {
+        prefix.push(prefix[prefix.length - 1] + entry.height);
+      });
+      var parts = Math.min(columns, entries.length);
+      var best = null;
+
+      function consider(cuts, maxHeight) {
+        var bounds = [0].concat(cuts, [entries.length]);
+        for (var i = 0; i < bounds.length - 1; i++) {
+          if (prefix[bounds[i + 1]] - prefix[bounds[i]] > available + 0.5) {
+            return;
+          }
+        }
+        if (!best || maxHeight < best.maxHeight) {
+          best = { cuts: cuts.slice(), maxHeight: maxHeight };
+        }
+      }
+
+      function search(start, remaining, cuts, maxHeight) {
+        if (remaining === 1) {
+          var lastHeight = prefix[entries.length] - prefix[start];
+          consider(cuts, Math.max(maxHeight, lastHeight));
+          return;
+        }
+        var maxCut = entries.length - (remaining - 1);
+        for (var cut = start + 1; cut <= maxCut; cut++) {
+          var height = prefix[cut] - prefix[start];
+          if (height > available + 0.5) {
+            break;
+          }
+          cuts.push(cut);
+          search(cut, remaining - 1, cuts, Math.max(maxHeight, height));
+          cuts.pop();
+        }
+      }
+
+      search(0, parts, [], 0);
+      if (!best) {
+        return;
+      }
+
+      lastPage.columns = [];
+      for (var c = 0; c < columns; c++) {
+        lastPage.columns.push([]);
+      }
+      var bounds = [0].concat(best.cuts, [entries.length]);
+      for (var p = 0; p < bounds.length - 1; p++) {
+        for (var index = bounds[p]; index < bounds[p + 1]; index++) {
+          lastPage.columns[p].push(entries[index]);
+        }
+      }
+    }
+
+    balanceLastPage();
+
     previewPages.innerHTML = "";
     var pageWrappers = [];
     pages.forEach(function (page, pageNumber) {
@@ -509,11 +578,11 @@
       grid.style.gridTemplateColumns =
         "repeat(" + columns + ", minmax(0, 1fr))";
 
-      page.columns.forEach(function (columnNodes) {
+      page.columns.forEach(function (columnEntries) {
         var column = document.createElement("div");
         column.className = "chordpro-print-preview-column";
-        columnNodes.forEach(function (node) {
-          column.appendChild(node);
+        columnEntries.forEach(function (entry) {
+          column.appendChild(entry.node);
         });
         grid.appendChild(column);
       });

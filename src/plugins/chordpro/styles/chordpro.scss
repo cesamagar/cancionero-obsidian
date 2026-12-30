@@ -251,7 +251,7 @@
 .chordpro-print-preview-content .chordpro-output .chord-sheet {
   column-count: var(--chordpro-print-columns, 1) !important;
   column-gap: 2em !important;
-  column-fill: auto !important;
+  column-fill: balance !important;
 }
 
 .chordpro-print-preview-content .chordpro-output .chord-sheet.chordpro-print-preview-columns {
@@ -517,7 +517,7 @@
   body.chordpro-print-mode .chordpro--print-target .chordpro-output .chord-sheet {
     column-count: var(--chordpro-print-columns, 1) !important;
     column-gap: 2em !important;
-    column-fill: auto !important;
+    column-fill: balance !important;
   }
 
   body.chordpro-print-mode .chordpro--print-target .chordpro-output .paragraph {
