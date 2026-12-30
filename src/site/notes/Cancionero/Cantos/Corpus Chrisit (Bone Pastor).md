@@ -22,13 +22,7 @@ yo te abro y vienes [G]dentro.
 Y mi [Am]corazón ha[D]bitas
 encen[B7]diéndolo en fer[Em]vor,
 con e[C]se fuego di[Am]vino,
-acrecen[C]tándome el a[Em]mor.
-
-{start_of_fullwidth}
-Texto que tendría que verse sin columnas.
-[A]Tanto con[G] acorde.
-{c: Como con comentarios}
-{end_of_fullwidth}
+acrecen[D]tándome el a[Em]mor.
 
 {start_of_chorus}
 Bone [Em]Pastor, Panis [C]Vere,
@@ -42,8 +36,6 @@ Apa[Am]cienta [G]tu re[Em]baño.
 ¡Jesu[Em]cristo te ado[B7]ra-a-[Em]mos!
 {end_of_chorus}
 
-{start_of_fullwidth}
 ¡Corpus [Am]Christi, Ado[B7]ramus [Em]Te!
-{end_of_fullwidth}
 ```
 
