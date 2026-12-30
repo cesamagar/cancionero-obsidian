@@ -15,6 +15,9 @@
 {ci: Comentario ci}
 {cb: comentario cb}
 
+{c: comentario c}
+{ci: Comentario ci}
+{cb: comentario cb}
 [G]Oh, Jesús sacramen[D]tado,
 Tú mi [Am]más profundo [Em]centro.
 A mi [C]puerta tú has lla[D]mado,
