@@ -57,37 +57,92 @@ body {
   }
 }
 
-/* Auto-scroll control - elemento fijo superpuesto */
+/* Auto-scroll control - botón fijo con menú desplegable */
 .autoscroll-control {
   position: fixed;
   bottom: 1rem;
   right: 1rem;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-direction: column-reverse;
+  align-items: flex-end;
   gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  background: var(--background-secondary, rgba(128, 128, 128, 0.08));
-  border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.3));
-  border-radius: var(--radius-m, 12px);
-  margin: 0;
-  font-size: 0.85rem;
   z-index: 1000;
-  backdrop-filter: blur(4px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-size: 0.85rem;
 }
 
-.autoscroll-btn {
-  display: flex;
+.autoscroll-trigger {
+  display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.4rem 0.8rem;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
   border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.3));
   border-radius: 999px;
   background: var(--background-primary, #fff);
   color: var(--text-normal, inherit);
   font: inherit;
   font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s;
+}
+
+.autoscroll-trigger:hover,
+.autoscroll-trigger[aria-expanded="true"],
+.autoscroll-trigger.playing {
+  border-color: var(--interactive-accent, currentColor);
+  color: var(--interactive-accent, currentColor);
+}
+
+.autoscroll-trigger:focus-visible,
+.autoscroll-btn:focus-visible {
+  outline: 2px solid var(--interactive-accent, currentColor);
+  outline-offset: 2px;
+}
+
+.autoscroll-trigger-icon {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.autoscroll-panel {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(320px, calc(100vw - 2rem));
+  padding: 0.6rem 0.8rem;
+  background: var(--background-secondary, rgba(128, 128, 128, 0.08));
+  border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.3));
+  border-radius: var(--radius-m, 12px);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.autoscroll-panel[hidden] {
+  display: none;
+}
+
+.autoscroll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.3));
+  border-radius: 50%;
+  background: var(--background-primary, #fff);
+  color: var(--text-normal, inherit);
+  font: inherit;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
@@ -104,13 +159,10 @@ body {
   color: #fff;
 }
 
-.autoscroll-btn:focus-visible {
-  outline: 2px solid var(--interactive-accent, currentColor);
-  outline-offset: 2px;
-}
-
 .autoscroll-speed {
-  width: 120px;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
   height: 6px;
   border-radius: 3px;
   background: var(--background-modifier-border, rgba(128, 128, 128, 0.3));
@@ -118,6 +170,7 @@ body {
   outline: none;
   cursor: pointer;
   -webkit-appearance: none;
+  appearance: none;
 }
 
 .autoscroll-speed::-webkit-slider-thumb {
@@ -129,10 +182,13 @@ body {
   cursor: pointer;
 }
 
-.autoscroll-speed-label {
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--text-muted, inherit);
+.autoscroll-speed::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: var(--interactive-accent, currentColor);
+  cursor: pointer;
 }
 
 @media (max-width: 640px) {
@@ -140,23 +196,13 @@ body {
     bottom: 0.5rem;
     right: 0.5rem;
     left: auto;
-    width: auto;
-    max-width: calc(100vw - 1rem);
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.45rem 0.65rem;
   }
 
-  .autoscroll-btn {
-    justify-content: center;
-    padding: 0.35rem 0.55rem;
+  .autoscroll-control.open {
+    left: 0.5rem;
   }
 
-  .autoscroll-text {
-    display: none;
-  }
-
-  .autoscroll-speed {
-    width: 136px;
+  .autoscroll-control.open .autoscroll-panel {
+    width: 100%;
   }
 }

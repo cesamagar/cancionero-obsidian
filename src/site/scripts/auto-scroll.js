@@ -29,7 +29,7 @@ const speedToSlider = (s) => Math.round(s / 5);
     }
   }
 
-  let container, btn, speedSlider, speedLabel;
+  let container, trigger, panel, btn, speedSlider;
   let rafId = null;
   let lastTime = null;
   let currentScrollY = window.scrollY; // posición acumulada en punto flotante
@@ -38,13 +38,28 @@ const speedToSlider = (s) => Math.round(s / 5);
     container = document.createElement("div");
     container.className = "autoscroll-control";
 
+    trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "autoscroll-trigger";
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-controls", "autoscroll-panel");
+    trigger.title = "Mostrar controles de desplazamiento";
+    trigger.innerHTML =
+      '<svg class="autoscroll-trigger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12l7 7 7-7"/></svg>' +
+      '<span class="autoscroll-text">Desplazamiento</span>';
+
+    panel = document.createElement("div");
+    panel.id = "autoscroll-panel";
+    panel.className = "autoscroll-panel";
+    panel.hidden = true;
+
     btn = document.createElement("button");
     btn.type = "button";
     btn.className = "autoscroll-btn";
     btn.setAttribute("aria-pressed", "false");
-    btn.title = "Activar/desactivar desplazamiento automático";
-    btn.setAttribute("aria-label", "Activar/desactivar desplazamiento automático");
-    btn.innerHTML = '<span class="autoscroll-icon">▶</span><span class="autoscroll-text">Desplazamiento</span>';
+    btn.setAttribute("aria-label", "Iniciar desplazamiento");
+    btn.title = "Iniciar desplazamiento";
+    btn.innerHTML = '<span class="autoscroll-icon">▶</span>';
 
     speedSlider = document.createElement("input");
     speedSlider.type = "range";
@@ -54,13 +69,12 @@ const speedToSlider = (s) => Math.round(s / 5);
     speedSlider.value = speedToSlider(state.speed);
     speedSlider.className = "autoscroll-speed";
     speedSlider.title = "Velocidad de desplazamiento";
+    speedSlider.setAttribute("aria-label", "Velocidad de desplazamiento");
 
-    speedLabel = document.createElement("span");
-    speedLabel.className = "autoscroll-speed-label";
-    speedLabel.textContent = "";
-
-    container.appendChild(btn);
-    container.appendChild(speedSlider);
+    panel.appendChild(btn);
+    panel.appendChild(speedSlider);
+    container.appendChild(trigger);
+    container.appendChild(panel);
 
     document.body.appendChild(container);
   }
@@ -69,12 +83,28 @@ const speedToSlider = (s) => Math.round(s / 5);
     if (state.enabled) {
       btn.setAttribute("aria-pressed", "true");
       btn.classList.add("active");
+      btn.setAttribute("aria-label", "Pausar desplazamiento");
+      btn.title = "Pausar desplazamiento";
       btn.querySelector(".autoscroll-icon").textContent = "⏸";
+      trigger.classList.add("playing");
     } else {
       btn.setAttribute("aria-pressed", "false");
       btn.classList.remove("active");
+      btn.setAttribute("aria-label", "Iniciar desplazamiento");
+      btn.title = "Iniciar desplazamiento";
       btn.querySelector(".autoscroll-icon").textContent = "▶";
+      trigger.classList.remove("playing");
     }
+  }
+
+  function setPanelOpen(open) {
+    panel.hidden = !open;
+    trigger.setAttribute("aria-expanded", open ? "true" : "false");
+    container.classList.toggle("open", open);
+  }
+
+  function togglePanel() {
+    setPanelOpen(panel.hidden);
   }
 
   function saveState() {
@@ -144,6 +174,7 @@ const speedToSlider = (s) => Math.round(s / 5);
   }
 
   function initListeners() {
+    trigger.addEventListener("click", togglePanel);
     btn.addEventListener("click", toggle);
     speedSlider.addEventListener("input", (e) => {
       const sliderValue = parseFloat(e.target.value);
@@ -151,6 +182,11 @@ const speedToSlider = (s) => Math.round(s / 5);
       saveState();
     });
     window.addEventListener("wheel", onUserWheel, { passive: true });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.hidden) {
+        setPanelOpen(false);
+      }
+    });
   }
 
   function init() {
