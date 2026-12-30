@@ -2,6 +2,7 @@
   "use strict";
 
   var chordSheet = window.ChordSheetJS;
+  var chordLayout = window.ChordProLayout;
 
   function formatOffset(offset) {
     if (offset === 0) {
@@ -15,7 +16,7 @@
     );
   }
 
-  function render(source, offset) {
+  function formatSource(source, offset) {
     var song = new chordSheet.ChordProParser().parse(source);
     if (offset !== 0) {
       song = song.transpose(offset);
@@ -23,66 +24,41 @@
     return new chordSheet.HtmlDivFormatter().format(song);
   }
 
-  function isCommentOnlyRow(row) {
-    if (!row || row.nodeType !== 1 || !row.classList.contains("row")) {
-      return false;
-    }
-    if (!row.querySelector(".comment")) {
-      return false;
-    }
-    return !row.querySelector(".chord, .lyrics, .column");
+  function render(source, offset) {
+    return chordLayout.buildSections(source)
+      .map(function (section) {
+        var classes = [
+          "chordpro-section",
+          "chordpro-section--" + section.layout,
+        ];
+        if (section.preamble) {
+          classes.push("chordpro-preamble");
+        }
+        return (
+          '<div class="' +
+          classes.join(" ") +
+          '" data-chordpro-layout="' +
+          section.layout +
+          '">' +
+          formatSource(section.source, offset) +
+          "</div>"
+        );
+      })
+      .join("");
   }
 
-  function splitLeadingComments(output) {
-    var sheet = output.querySelector(".chord-sheet");
-    if (!sheet) {
-      return;
-    }
-    var preamble = null;
-
-    function getPreamble() {
-      if (!preamble) {
-        preamble = document.createElement("div");
-        preamble.className = "chordpro-preamble";
-        output.insertBefore(preamble, sheet);
+  function pruneEmptySections(output) {
+    output.querySelectorAll(".chordpro-section").forEach(function (section) {
+      section.querySelectorAll(".paragraph").forEach(function (paragraph) {
+        if (!paragraph.children.length && !paragraph.textContent.trim()) {
+          paragraph.remove();
+        }
+      });
+      var sheet = section.querySelector(".chord-sheet");
+      if (!sheet || sheet.children.length === 0) {
+        section.remove();
       }
-      return preamble;
-    }
-
-    var paragraphs = Array.prototype.slice.call(sheet.children);
-    for (var i = 0; i < paragraphs.length; i++) {
-      var paragraph = paragraphs[i];
-      if (!paragraph.classList.contains("paragraph")) {
-        break;
-      }
-      if (paragraph.classList.contains("comment")) {
-        getPreamble().appendChild(paragraph);
-        continue;
-      }
-      var rows = Array.prototype.slice.call(paragraph.children).filter(
-        function (child) {
-          return child.classList && child.classList.contains("row");
-        },
-      );
-      var leading = 0;
-      while (leading < rows.length && isCommentOnlyRow(rows[leading])) {
-        leading += 1;
-      }
-      if (leading === 0) {
-        break;
-      }
-      if (leading === rows.length) {
-        getPreamble().appendChild(paragraph);
-        continue;
-      }
-      var commentParagraph = document.createElement("div");
-      commentParagraph.className = "paragraph chordpro-preamble-comments";
-      for (var j = 0; j < leading; j += 1) {
-        commentParagraph.appendChild(rows[j]);
-      }
-      getPreamble().appendChild(commentParagraph);
-      break;
-    }
+    });
   }
 
   function makeButton(attribute, value, label, title, className) {
@@ -354,11 +330,30 @@
       toolbar.remove();
     }
     var header = source.querySelector(".chordpro-print-header");
-    var preamble = source.querySelector(".chordpro-preamble");
-    var sheet = source.querySelector(".chordpro-output .chord-sheet");
-    var paragraphs = sheet
-      ? Array.prototype.slice.call(sheet.children)
-      : [];
+    var sectionNodes = Array.prototype.slice.call(
+      source.querySelectorAll(".chordpro-output .chordpro-section"),
+    );
+    var sections = sectionNodes
+      .map(function (section) {
+        return {
+          layout: section.classList.contains("chordpro-section--fullwidth")
+            ? "fullwidth"
+            : "columns",
+          paragraphs: Array.prototype.slice.call(
+            section.querySelectorAll(".chord-sheet > .paragraph"),
+          ),
+        };
+      })
+      .filter(function (section) {
+        return section.paragraphs.length > 0;
+      });
+
+    if (sections.length === 0) {
+      var fallback = source.querySelector(".chordpro-output");
+      if (fallback) {
+        sections.push({ layout: "fullwidth", paragraphs: [fallback] });
+      }
+    }
 
     var measure = getMeasureRoot();
     measure.innerHTML = [
@@ -394,40 +389,27 @@
     var columnGap = fontSizePx * 2;
     var columnWidth = (innerWidth - columnGap * (columns - 1)) / columns;
 
-    var topHeight = 0;
-    [header, preamble].forEach(function (node) {
-      if (!node) {
-        return;
-      }
-      var parent = measureContent;
-      var holder = null;
-      if (node === preamble) {
-        holder = document.createElement("div");
-        holder.className = "chordpro-output";
-        measureContent.appendChild(holder);
-        parent = holder;
-      }
-      var copy = node.cloneNode(true);
-      parent.appendChild(copy);
-      var style = window.getComputedStyle(copy);
-      topHeight +=
-        copy.getBoundingClientRect().height +
-        (parseFloat(style.marginTop) || 0) +
-        (parseFloat(style.marginBottom) || 0);
-      parent.removeChild(copy);
-      if (holder) {
-        measureContent.removeChild(holder);
-      }
-    });
+    measureContent.style.width = innerWidth + "px";
+    var headerHeight = 0;
+    if (header) {
+      var headerCopy = header.cloneNode(true);
+      measureContent.appendChild(headerCopy);
+      var headerStyle = window.getComputedStyle(headerCopy);
+      headerHeight =
+        headerCopy.getBoundingClientRect().height +
+        (parseFloat(headerStyle.marginTop) || 0) +
+        (parseFloat(headerStyle.marginBottom) || 0);
+      measureContent.removeChild(headerCopy);
+    }
 
-    measureContent.style.width = columnWidth + "px";
     measureContent.innerHTML =
       '<div class="chordpro-output"><div class="chord-sheet"></div></div>';
     var measureSheet = measureContent.querySelector(".chord-sheet");
     var sentinel = document.createElement("div");
     sentinel.className = "chordpro-print-measure-sentinel";
 
-    function measureNode(node) {
+    function measureNodeAt(node, width) {
+      measureContent.style.width = width + "px";
       measureSheet.innerHTML = "";
       measureSheet.appendChild(node);
       measureSheet.appendChild(sentinel);
@@ -440,58 +422,20 @@
       );
     }
 
-    var pages = [{ columns: [] }];
-    var pageIndex = 0;
-    var columnIndex = 0;
-    var usedHeight = 0;
-    for (var i = 0; i < columns; i++) {
-      pages[0].columns.push([]);
-    }
-
-    function columnLimit() {
-      return innerHeight - (pageIndex === 0 ? topHeight : 0);
-    }
-
-    function currentColumn() {
-      return pages[pageIndex].columns[columnIndex];
-    }
-
-    function remainingHeight() {
-      return columnLimit() - usedHeight;
-    }
-
-    function nextColumn() {
-      columnIndex += 1;
-      usedHeight = 0;
-      if (columnIndex >= columns) {
-        columnIndex = 0;
-        pageIndex += 1;
-        pages.push({ columns: [] });
-        for (var j = 0; j < columns; j++) {
-          pages[pageIndex].columns.push([]);
-        }
-      }
-    }
-
-    function placeNode(node, height) {
-      currentColumn().push({ node: node, height: height });
-      usedHeight += height;
-    }
-
-    function fitsCount(paragraph, nodes, count, capacity) {
+    function fitsCount(paragraph, nodes, count, capacity, width) {
       var chunk = cloneParagraph(paragraph, nodes.slice(0, count));
-      return measureNode(chunk) <= capacity + 0.5;
+      return measureNodeAt(chunk, width) <= capacity + 0.5;
     }
 
-    function findFitCount(paragraph, nodes, capacity) {
-      if (!fitsCount(paragraph, nodes, 1, capacity)) {
+    function findFitCount(paragraph, nodes, capacity, width) {
+      if (!fitsCount(paragraph, nodes, 1, capacity, width)) {
         return 0;
       }
       var low = 1;
       var high = nodes.length;
       while (low < high) {
         var mid = Math.ceil((low + high) / 2);
-        if (fitsCount(paragraph, nodes, mid, capacity)) {
+        if (fitsCount(paragraph, nodes, mid, capacity, width)) {
           low = mid;
         } else {
           high = mid - 1;
@@ -500,40 +444,97 @@
       return low;
     }
 
-    function placeParagraph(paragraph) {
+    var pages = [{ bands: [] }];
+    var usedHeight = headerHeight;
+
+    function currentPage() {
+      return pages[pages.length - 1];
+    }
+
+    function newPage() {
+      pages.push({ bands: [] });
+      usedHeight = 0;
+    }
+
+    function pageRemainingHeight() {
+      return innerHeight - usedHeight;
+    }
+
+    function addBand(band, height) {
+      currentPage().bands.push(band);
+      usedHeight += height;
+    }
+
+    function makeFullBand(paragraph) {
+      var band = document.createElement("div");
+      band.className =
+        "chordpro-print-preview-band chordpro-print-preview-band--full";
+      var sheet = document.createElement("div");
+      sheet.className = "chord-sheet chordpro-print-preview-full";
+      sheet.appendChild(paragraph);
+      band.appendChild(sheet);
+      return band;
+    }
+
+    function makeColumnsBand(columnEntries) {
+      var band = document.createElement("div");
+      band.className =
+        "chordpro-print-preview-band chordpro-print-preview-band--columns";
+      var grid = document.createElement("div");
+      grid.className = "chord-sheet chordpro-print-preview-columns";
+      grid.style.gridTemplateColumns =
+        "repeat(" + columns + ", minmax(0, 1fr))";
+      columnEntries.forEach(function (entries) {
+        var column = document.createElement("div");
+        column.className = "chordpro-print-preview-column";
+        entries.forEach(function (entry) {
+          column.appendChild(entry.node);
+        });
+        grid.appendChild(column);
+      });
+      band.appendChild(grid);
+      return band;
+    }
+
+    function placeFullParagraph(paragraph) {
       var fullClone = paragraph.cloneNode(true);
-      var fullHeight = measureNode(fullClone);
-      if (fullHeight <= remainingHeight() + 0.5) {
-        placeNode(fullClone, fullHeight);
+      var fullHeight = measureNodeAt(fullClone, innerWidth);
+      if (fullHeight <= pageRemainingHeight() + 0.5) {
+        addBand(makeFullBand(fullClone), fullHeight);
         return;
       }
-      if (currentColumn().length > 0) {
-        nextColumn();
-        placeParagraph(paragraph);
+      if (usedHeight > 0.5) {
+        newPage();
+        placeFullParagraph(paragraph);
         return;
       }
 
       var nodes = splittableNodes(paragraph.childNodes);
       if (nodes.length <= 1) {
-        placeNode(fullClone, fullHeight);
+        addBand(makeFullBand(fullClone), fullHeight);
         return;
       }
 
       var remainingNodes = nodes;
       while (remainingNodes.length > 0) {
-        var capacity = remainingHeight();
-        var fitCount = findFitCount(paragraph, remainingNodes, capacity);
+        var capacity = pageRemainingHeight();
+        var fitCount = findFitCount(
+          paragraph,
+          remainingNodes,
+          capacity,
+          innerWidth,
+        );
         if (fitCount === 0) {
-          if (currentColumn().length > 0) {
-            nextColumn();
+          if (usedHeight > 0.5) {
+            newPage();
             continue;
           }
           var firstChunk = cloneParagraph(paragraph, [remainingNodes[0]]);
-          var firstHeight = measureNode(firstChunk);
-          placeNode(firstChunk, firstHeight);
+          var firstHeight = measureNodeAt(firstChunk, innerWidth);
+          addBand(makeFullBand(firstChunk), firstHeight);
           remainingNodes = remainingNodes.slice(1);
           if (remainingNodes.length > 0) {
-            nextColumn();
+            newPage();
           }
           continue;
         }
@@ -541,92 +542,225 @@
           paragraph,
           remainingNodes.slice(0, fitCount),
         );
-        var chunkHeight = measureNode(chunk);
-        placeNode(chunk, chunkHeight);
+        var chunkHeight = measureNodeAt(chunk, innerWidth);
+        addBand(makeFullBand(chunk), chunkHeight);
         remainingNodes = remainingNodes.slice(fitCount);
         if (remainingNodes.length > 0) {
-          nextColumn();
+          newPage();
         }
       }
     }
 
-    if (sheet) {
-      paragraphs.forEach(placeParagraph);
-    } else {
-      var outputFallback = source.querySelector(".chordpro-output");
-      if (outputFallback) {
-        placeNode(outputFallback, 0);
-      }
-    }
+    function layoutColumnsSection(paragraphs, firstCapacity) {
+      var fragments = [];
 
-    function balanceLastPage() {
-      var lastPage = pages[pages.length - 1];
+      function startFragment(capacity) {
+        var columnList = [];
+        for (var c = 0; c < columns; c++) {
+          columnList.push([]);
+        }
+        var fragment = {
+          capacity: capacity,
+          columns: columnList,
+          columnIndex: 0,
+          used: 0,
+        };
+        fragments.push(fragment);
+        return fragment;
+      }
+
+      function currentFragment() {
+        return fragments[fragments.length - 1];
+      }
+
+      function currentColumn() {
+        var fragment = currentFragment();
+        return fragment.columns[fragment.columnIndex];
+      }
+
+      function remainingHeight() {
+        var fragment = currentFragment();
+        return fragment.capacity - fragment.used;
+      }
+
+      function nextColumn() {
+        var fragment = currentFragment();
+        fragment.columnIndex += 1;
+        fragment.used = 0;
+        if (fragment.columnIndex >= columns) {
+          startFragment(innerHeight);
+        }
+      }
+
+      function placeEntry(node, height) {
+        var fragment = currentFragment();
+        fragment.columns[fragment.columnIndex].push({
+          node: node,
+          height: height,
+        });
+        fragment.used += height;
+      }
+
+      function placeParagraph(paragraph) {
+        var fullClone = paragraph.cloneNode(true);
+        var fullHeight = measureNodeAt(fullClone, columnWidth);
+        if (fullHeight <= remainingHeight() + 0.5) {
+          placeEntry(fullClone, fullHeight);
+          return;
+        }
+        if (currentColumn().length > 0) {
+          nextColumn();
+          placeParagraph(paragraph);
+          return;
+        }
+
+        var nodes = splittableNodes(paragraph.childNodes);
+        if (nodes.length <= 1) {
+          placeEntry(fullClone, fullHeight);
+          return;
+        }
+
+        var remainingNodes = nodes;
+        while (remainingNodes.length > 0) {
+          var capacity = remainingHeight();
+          var fitCount = findFitCount(
+            paragraph,
+            remainingNodes,
+            capacity,
+            columnWidth,
+          );
+          if (fitCount === 0) {
+            if (currentColumn().length > 0) {
+              nextColumn();
+              continue;
+            }
+            var firstChunk = cloneParagraph(paragraph, [remainingNodes[0]]);
+            var firstHeight = measureNodeAt(firstChunk, columnWidth);
+            placeEntry(firstChunk, firstHeight);
+            remainingNodes = remainingNodes.slice(1);
+            if (remainingNodes.length > 0) {
+              nextColumn();
+            }
+            continue;
+          }
+          var chunk = cloneParagraph(
+            paragraph,
+            remainingNodes.slice(0, fitCount),
+          );
+          var chunkHeight = measureNodeAt(chunk, columnWidth);
+          placeEntry(chunk, chunkHeight);
+          remainingNodes = remainingNodes.slice(fitCount);
+          if (remainingNodes.length > 0) {
+            nextColumn();
+          }
+        }
+      }
+
+      startFragment(firstCapacity);
+      paragraphs.forEach(placeParagraph);
+
+      var last = currentFragment();
       var entries = [];
-      lastPage.columns.forEach(function (column) {
+      last.columns.forEach(function (column) {
         column.forEach(function (entry) {
           entries.push(entry);
         });
       });
-      if (entries.length <= 1) {
-        return;
-      }
-      var available =
-        innerHeight - (pages.length === 1 ? topHeight : 0);
-      var prefix = [0];
-      entries.forEach(function (entry) {
-        prefix.push(prefix[prefix.length - 1] + entry.height);
-      });
-      var parts = Math.min(columns, entries.length);
-      var best = null;
+      if (entries.length > 1) {
+        var available = last.capacity;
+        var prefix = [0];
+        entries.forEach(function (entry) {
+          prefix.push(prefix[prefix.length - 1] + entry.height);
+        });
+        var parts = Math.min(columns, entries.length);
+        var best = null;
 
-      function consider(cuts, maxHeight) {
-        var bounds = [0].concat(cuts, [entries.length]);
-        for (var i = 0; i < bounds.length - 1; i++) {
-          if (prefix[bounds[i + 1]] - prefix[bounds[i]] > available + 0.5) {
+        function consider(cuts, maxHeight) {
+          var bounds = [0].concat(cuts, [entries.length]);
+          for (var i = 0; i < bounds.length - 1; i++) {
+            if (
+              prefix[bounds[i + 1]] - prefix[bounds[i]] >
+              available + 0.5
+            ) {
+              return;
+            }
+          }
+          if (!best || maxHeight < best.maxHeight) {
+            best = { cuts: cuts.slice(), maxHeight: maxHeight };
+          }
+        }
+
+        function search(start, remaining, cuts, maxHeight) {
+          if (remaining === 1) {
+            var lastHeight = prefix[entries.length] - prefix[start];
+            consider(cuts, Math.max(maxHeight, lastHeight));
             return;
           }
-        }
-        if (!best || maxHeight < best.maxHeight) {
-          best = { cuts: cuts.slice(), maxHeight: maxHeight };
-        }
-      }
-
-      function search(start, remaining, cuts, maxHeight) {
-        if (remaining === 1) {
-          var lastHeight = prefix[entries.length] - prefix[start];
-          consider(cuts, Math.max(maxHeight, lastHeight));
-          return;
-        }
-        var maxCut = entries.length - (remaining - 1);
-        for (var cut = start + 1; cut <= maxCut; cut++) {
-          var height = prefix[cut] - prefix[start];
-          if (height > available + 0.5) {
-            break;
+          var maxCut = entries.length - (remaining - 1);
+          for (var cut = start + 1; cut <= maxCut; cut++) {
+            var height = prefix[cut] - prefix[start];
+            if (height > available + 0.5) {
+              break;
+            }
+            cuts.push(cut);
+            search(cut, remaining - 1, cuts, Math.max(maxHeight, height));
+            cuts.pop();
           }
-          cuts.push(cut);
-          search(cut, remaining - 1, cuts, Math.max(maxHeight, height));
-          cuts.pop();
+        }
+
+        search(0, parts, [], 0);
+        if (best) {
+          last.columns = [];
+          for (var c = 0; c < columns; c++) {
+            last.columns.push([]);
+          }
+          var bounds = [0].concat(best.cuts, [entries.length]);
+          for (var p = 0; p < bounds.length - 1; p++) {
+            for (var index = bounds[p]; index < bounds[p + 1]; index++) {
+              last.columns[p].push(entries[index]);
+            }
+          }
         }
       }
 
-      search(0, parts, [], 0);
-      if (!best) {
-        return;
-      }
-
-      lastPage.columns = [];
-      for (var c = 0; c < columns; c++) {
-        lastPage.columns.push([]);
-      }
-      var bounds = [0].concat(best.cuts, [entries.length]);
-      for (var p = 0; p < bounds.length - 1; p++) {
-        for (var index = bounds[p]; index < bounds[p + 1]; index++) {
-          lastPage.columns[p].push(entries[index]);
-        }
-      }
+      return fragments.map(function (fragment) {
+        var height = 0;
+        fragment.columns.forEach(function (column) {
+          var sum = 0;
+          column.forEach(function (entry) {
+            sum += entry.height;
+          });
+          if (sum > height) {
+            height = sum;
+          }
+        });
+        return { columns: fragment.columns, height: height };
+      });
     }
 
-    balanceLastPage();
+    function placeColumnsSection(paragraphs) {
+      if (paragraphs.length === 0) {
+        return;
+      }
+      if (pageRemainingHeight() <= 0.5) {
+        newPage();
+      }
+      var fragments = layoutColumnsSection(paragraphs, pageRemainingHeight());
+      fragments.forEach(function (fragment, index) {
+        if (index > 0) {
+          newPage();
+        }
+        addBand(makeColumnsBand(fragment.columns), fragment.height);
+      });
+    }
+
+    sections.forEach(function (section) {
+      if (section.layout === "fullwidth") {
+        section.paragraphs.forEach(placeFullParagraph);
+      } else {
+        placeColumnsSection(section.paragraphs);
+      }
+    });
 
     previewPages.innerHTML = "";
     var pageWrappers = [];
@@ -650,25 +784,13 @@
 
       var output = document.createElement("div");
       output.className = "chordpro-output";
-      if (pageNumber === 0 && preamble) {
-        output.appendChild(preamble.cloneNode(true));
-      }
-      var grid = document.createElement("div");
-      grid.className = "chord-sheet chordpro-print-preview-columns";
-      grid.style.gridTemplateColumns =
-        "repeat(" + columns + ", minmax(0, 1fr))";
-
-      page.columns.forEach(function (columnEntries) {
-        var column = document.createElement("div");
-        column.className = "chordpro-print-preview-column";
-        columnEntries.forEach(function (entry) {
-          column.appendChild(entry.node);
-        });
-        grid.appendChild(column);
+      page.bands.forEach(function (band) {
+        output.appendChild(band);
       });
+      if (output.children.length > 0) {
+        content.appendChild(output);
+      }
 
-      output.appendChild(grid);
-      content.appendChild(output);
       paper.appendChild(content);
       wrapper.appendChild(paper);
       previewPages.appendChild(wrapper);
@@ -779,7 +901,7 @@
     function paint() {
       try {
         output.innerHTML = render(source, offset);
-        splitLeadingComments(output);
+        pruneEmptySections(output);
         output.querySelectorAll(".row").forEach(function (row) {
           var chords = row.querySelectorAll(".chord");
           var hasChord = Array.prototype.some.call(chords, function (chord) {
@@ -838,7 +960,9 @@
     if (
       !chordSheet ||
       !chordSheet.ChordProParser ||
-      !chordSheet.HtmlDivFormatter
+      !chordSheet.HtmlDivFormatter ||
+      !chordLayout ||
+      !chordLayout.buildSections
     ) {
       return;
     }

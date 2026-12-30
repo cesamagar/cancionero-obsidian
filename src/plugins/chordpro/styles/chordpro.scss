@@ -260,6 +260,16 @@
   align-items: start;
 }
 
+.chordpro-print-preview-content .chordpro-output .chord-sheet.chordpro-print-preview-full {
+  display: block !important;
+  column-count: 1 !important;
+  column-gap: 0 !important;
+}
+
+.chordpro-print-preview-band {
+  margin: 0 0 1.2em !important;
+}
+
 .chordpro-print-preview-column {
   min-width: 0;
 }
@@ -272,10 +282,6 @@
 
 .chordpro-print-preview-content .chordpro-output .paragraph:last-child {
   margin-bottom: 0 !important;
-}
-
-.chordpro-print-preview-content .chordpro-output .chordpro-preamble {
-  margin-bottom: 1.2em !important;
 }
 
 .chordpro-print-preview-content .chordpro-output .row {
@@ -376,8 +382,12 @@
   margin-bottom: 0;
 }
 
-.chordpro-output .chordpro-preamble {
+.chordpro-output .chordpro-section {
   margin-bottom: 2rem;
+}
+
+.chordpro-output .chordpro-section:last-child {
+  margin-bottom: 0;
 }
 
 .chordpro-output .paragraph.chorus {
@@ -522,10 +532,24 @@
     overflow: visible !important;
   }
 
-  body.chordpro-print-mode .chordpro--print-target .chordpro-output .chord-sheet {
+  body.chordpro-print-mode .chordpro--print-target .chordpro-output .chordpro-section {
+    margin-bottom: 1.2em !important;
+  }
+
+  body.chordpro-print-mode .chordpro--print-target .chordpro-output .chordpro-section:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  body.chordpro-print-mode .chordpro--print-target .chordpro-output .chordpro-section--columns .chord-sheet {
     column-count: var(--chordpro-print-columns, 1) !important;
     column-gap: 2em !important;
     column-fill: balance !important;
+  }
+
+  body.chordpro-print-mode .chordpro--print-target .chordpro-output .chordpro-section--fullwidth .chord-sheet {
+    display: block !important;
+    column-count: 1 !important;
+    column-gap: 0 !important;
   }
 
   body.chordpro-print-mode .chordpro--print-target .chordpro-output .paragraph {
@@ -536,10 +560,6 @@
 
   body.chordpro-print-mode .chordpro--print-target .chordpro-output .paragraph:last-child {
     margin-bottom: 0 !important;
-  }
-
-  body.chordpro-print-mode .chordpro--print-target .chordpro-output .chordpro-preamble {
-    margin-bottom: 1.2em !important;
   }
 
   body.chordpro-print-mode .chordpro--print-target .chordpro-output .row {

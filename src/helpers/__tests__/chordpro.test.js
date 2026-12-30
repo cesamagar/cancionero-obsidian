@@ -7,6 +7,7 @@ import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 const markdownIt = require("markdown-it");
 const chordpro = require("../../plugins/chordpro/index.js");
+const chordLayout = require("../../plugins/chordpro/scripts/layout.js");
 
 const SAMPLE = `{start_of_verse}
 Desde a[G]bajo, (desde dentro), [C]desde [G]cerca
@@ -252,6 +253,96 @@ describe("chordpro plugin", () => {
 			expect(html).toContain('<div class="comment">Nota al margen</div>');
 			expect(html).not.toContain('<div class="paragraph comment">');
 		}
+	});
+
+	it("separa como preambulo solo los comentarios iniciales con linea vacia", () => {
+		const separated = chordLayout.buildSections(
+			"{c: Cabecera}\n\n[G]Hola",
+		);
+		expect(separated).toEqual([
+			{ layout: "fullwidth", source: "{c: Cabecera}", preamble: true },
+			{ layout: "columns", source: "[G]Hola" },
+		]);
+
+		const attached = chordLayout.buildSections("{c: Intro}\n[G]Hola");
+		expect(attached).toEqual([
+			{ layout: "columns", source: "{c: Intro}\n[G]Hola" },
+		]);
+
+		const headerAndAttached = chordLayout.buildSections(
+			"{c: Cabecera}\n\n{c: Intro}\n[G]Hola",
+		);
+		expect(headerAndAttached).toEqual([
+			{ layout: "fullwidth", source: "{c: Cabecera}", preamble: true },
+			{ layout: "columns", source: "{c: Intro}\n[G]Hola" },
+		]);
+	});
+
+	it("mantiene metadatos y cajas de comentario en la regla de preambulo", () => {
+		const separated = chordLayout.buildSections(
+			[
+				"{capo: 2}",
+				"{c: Capo: 2}",
+				"{key: G}",
+				"",
+				"[G]Hola",
+			].join("\n"),
+		);
+		expect(separated[0]).toMatchObject({ layout: "fullwidth", preamble: true });
+
+		const attachedBox = chordLayout.buildSections(
+			"{start_of_comment}\nAviso\n{end_of_comment}\n[G]Hola",
+		);
+		expect(attachedBox).toHaveLength(1);
+		expect(attachedBox[0].layout).toBe("columns");
+
+		const separatedBox = chordLayout.buildSections(
+			"{start_of_comment}\nAviso\n{end_of_comment}\n\n[G]Hola",
+		);
+		expect(separatedBox[0]).toMatchObject({
+			layout: "fullwidth",
+			preamble: true,
+		});
+	});
+
+	it("divide bloques fullwidth y vuelve a columnas por defecto", () => {
+		const source = [
+			"{c: Cabecera}",
+			"",
+			"[G]Primera",
+			"",
+			"{start_of_fullwidth}",
+			"Texto completo",
+			"",
+			"{start_of_chorus}",
+			"[C]Coro",
+			"{end_of_chorus}",
+			"{end_of_fullwidth}",
+			"",
+			"{start_of_columns}",
+			"[D]Segunda",
+			"{end_of_columns}",
+		].join("\n");
+		const sections = chordLayout.buildSections(source);
+
+		expect(sections.map((section) => section.layout)).toEqual([
+			"fullwidth",
+			"columns",
+			"fullwidth",
+			"columns",
+		]);
+		expect(sections[0].preamble).toBe(true);
+		expect(sections[2].source).toContain("{start_of_chorus}");
+		expect(sections[2].source).not.toContain("fullwidth");
+
+		const library = loadChordSheetBundle();
+		const fullwidthSong = new library.ChordProParser().parse(
+			sections[2].source,
+		);
+		expect(fullwidthSong.warnings).toHaveLength(0);
+		expect(new library.HtmlDivFormatter().format(fullwidthSong)).toContain(
+			'<div class="paragraph chorus">',
+		);
 	});
 
 	it("convierte [*texto] en [texto] para que aparezca en la linea de acordes", () => {
