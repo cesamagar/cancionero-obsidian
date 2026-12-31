@@ -258,7 +258,6 @@
     var separator = document.createElement("div");
     separator.className = "chordpro-menu-separator";
     separator.setAttribute("role", "separator");
-    menu.appendChild(separator);
 
     var notationButton = document.createElement("button");
     notationButton.type = "button";
@@ -269,6 +268,7 @@
       '<svg class="chordpro-menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span data-chordpro-notation-label>Acordes: Americano</span>';
     updateNotationButton(notationButton, "american");
     menu.appendChild(notationButton);
+    menu.appendChild(separator);
 
     var exportSection = document.createElement("div");
     exportSection.className = "chordpro-menu-section";
@@ -1331,7 +1331,10 @@
         return;
       }
 
-      if (button.closest(".chordpro-menu")) {
+      if (
+        button.closest(".chordpro-menu") &&
+        !button.hasAttribute("data-chordpro-notation-toggle")
+      ) {
         setMenuOpen(false);
       }
 
