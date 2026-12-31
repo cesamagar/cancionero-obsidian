@@ -132,6 +132,65 @@
   outline-offset: -2px;
 }
 
+.chordpro-menu-section {
+  padding: 0.1rem 0.15rem 0.15rem;
+}
+
+.chordpro-menu-section-label {
+  padding: 0.15rem 0.5rem 0.4rem;
+  color: var(--text-muted, inherit);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.chordpro-menu-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.chordpro-menu-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.35rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.35));
+  border-radius: 8px;
+  background: var(--background-primary, transparent);
+  color: var(--text-normal, inherit);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.chordpro-menu-action:hover {
+  border-color: var(--interactive-accent, currentColor);
+  background: var(--background-secondary, rgba(128, 128, 128, 0.08));
+  color: var(--interactive-accent, inherit);
+}
+
+.chordpro-menu-action:focus-visible {
+  outline: 2px solid var(--interactive-accent, currentColor);
+  outline-offset: 2px;
+}
+
+.chordpro-menu-action .chordpro-menu-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
 .chordpro-menu-icon {
   width: 1rem;
   height: 1rem;

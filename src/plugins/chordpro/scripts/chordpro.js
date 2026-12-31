@@ -182,9 +182,22 @@
     separator.setAttribute("role", "separator");
     menu.appendChild(separator);
 
+    var exportSection = document.createElement("div");
+    exportSection.className = "chordpro-menu-section";
+    exportSection.setAttribute("role", "group");
+
+    var exportLabel = document.createElement("div");
+    exportLabel.className = "chordpro-menu-section-label";
+    exportLabel.id = menuId + "-export";
+    exportLabel.textContent = "Exportar";
+    exportSection.setAttribute("aria-labelledby", exportLabel.id);
+
+    var exportActions = document.createElement("div");
+    exportActions.className = "chordpro-menu-actions";
+
     var downloadButton = document.createElement("button");
     downloadButton.type = "button";
-    downloadButton.className = "chordpro-menu-item chordpro-menu-item--download";
+    downloadButton.className = "chordpro-menu-action";
     downloadButton.title = "Descargar fuente ChordPro original (.cho)";
     downloadButton.setAttribute(
       "aria-label",
@@ -192,12 +205,11 @@
     );
     downloadButton.setAttribute("data-chordpro-download", "");
     downloadButton.innerHTML =
-      '<svg class="chordpro-menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Descargar ChordPro</span>';
-    menu.appendChild(downloadButton);
+      '<svg class="chordpro-menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m10 13-2 2 2 2"/><path d="m14 17 2-2-2-2"/></svg><span>ChordPro</span>';
 
     var printButton = document.createElement("button");
     printButton.type = "button";
-    printButton.className = "chordpro-menu-item chordpro-menu-item--print";
+    printButton.className = "chordpro-menu-action";
     printButton.title = "Imprimir sólo este bloque ChordPro en PDF";
     printButton.setAttribute(
       "aria-label",
@@ -205,8 +217,13 @@
     );
     printButton.setAttribute("data-chordpro-print", "");
     printButton.innerHTML =
-      '<svg class="chordpro-menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Imprimir</span>';
-    menu.appendChild(printButton);
+      '<svg class="chordpro-menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg><span>PDF</span>';
+
+    exportActions.appendChild(downloadButton);
+    exportActions.appendChild(printButton);
+    exportSection.appendChild(exportLabel);
+    exportSection.appendChild(exportActions);
+    menu.appendChild(exportSection);
 
     menuWrap.appendChild(menuButton);
     menuWrap.appendChild(menu);
@@ -1220,7 +1237,7 @@
         return;
       }
 
-      if (button.classList.contains("chordpro-menu-item")) {
+      if (button.closest(".chordpro-menu")) {
         setMenuOpen(false);
       }
 
