@@ -5,13 +5,13 @@
   if (!window.location.pathname.includes("/cancionero/cantos/")) return;
 
   const STORAGE_KEY = "cancionero-autoscroll";
-const DEFAULT_SPEED = 20; // píxeles por segundo
-const MIN_SPEED = 10;
-const MAX_SPEED = 50;
+  const DEFAULT_SPEED = 20; // píxeles por segundo
+  const MIN_SPEED = 10;
+  const MAX_SPEED = 50;
 
-// Mapeo entre slider visual (1-10) y velocidad real (px/s)
-const sliderToSpeed = (v) => v * 5;
-const speedToSlider = (s) => Math.round(s / 5);
+  // Mapeo entre slider visual (1-10) y velocidad real (px/s)
+  const sliderToSpeed = (v) => v * 5;
+  const speedToSlider = (s) => Math.round(s / 5);
 
   let saved = localStorage.getItem(STORAGE_KEY);
   let state = {
@@ -29,8 +29,8 @@ const speedToSlider = (s) => Math.round(s / 5);
     }
   }
 
-  let container, trigger = null, panel, btn, speedSlider;
-  let embeddedMount = null;
+  let container, panel, btn, speedSlider, closeBtn;
+  let menuMount = null;
   let rafId = null;
   let lastTime = null;
   let currentScrollY = window.scrollY; // posición acumulada en punto flotante
@@ -55,61 +55,65 @@ const speedToSlider = (s) => Math.round(s / 5);
     speedSlider.setAttribute("aria-label", "Velocidad de desplazamiento");
   }
 
-  function createEmbeddedUI(mount) {
-    embeddedMount = mount;
-    container = document.createElement("div");
-    container.className = "autoscroll-control autoscroll-control--embedded";
-
-    const label = document.createElement("div");
-    label.className = "autoscroll-label";
-    label.textContent = "Desplazamiento";
-
-    panel = document.createElement("div");
-    panel.className = "autoscroll-panel";
-
-    createControls();
-    panel.appendChild(btn);
-    panel.appendChild(speedSlider);
-    container.appendChild(label);
-    container.appendChild(panel);
-    mount.appendChild(container);
+  function createMenuButton(mount) {
+    menuMount = mount;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chordpro-menu-item";
+    button.setAttribute("data-autoscroll-open", "");
+    button.title = "Mostrar controles de desplazamiento";
+    button.innerHTML =
+      '<svg class="chordpro-menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12l7 7 7-7"/></svg>' +
+      "<span>Desplazamiento</span>";
+    button.addEventListener("click", showControl);
+    mount.appendChild(button);
   }
 
-  function createFloatingUI() {
+  function createFloatingControl() {
     container = document.createElement("div");
     container.className = "autoscroll-control";
-
-    trigger = document.createElement("button");
-    trigger.type = "button";
-    trigger.className = "autoscroll-trigger";
-    trigger.setAttribute("aria-expanded", "false");
-    trigger.setAttribute("aria-controls", "autoscroll-panel");
-    trigger.title = "Mostrar controles de desplazamiento";
-    trigger.innerHTML =
-      '<svg class="autoscroll-trigger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12l7 7 7-7"/></svg>' +
-      '<span class="autoscroll-text">Desplazamiento</span>';
+    container.hidden = true;
 
     panel = document.createElement("div");
-    panel.id = "autoscroll-panel";
     panel.className = "autoscroll-panel";
-    panel.hidden = true;
+    panel.setAttribute("role", "group");
+    panel.setAttribute("aria-label", "Control de desplazamiento");
 
     createControls();
+
+    closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "autoscroll-close";
+    closeBtn.setAttribute("aria-label", "Cerrar control de desplazamiento");
+    closeBtn.title = "Cerrar control de desplazamiento";
+    closeBtn.innerHTML = "&times;";
+    closeBtn.addEventListener("click", hideControl);
+
     panel.appendChild(btn);
     panel.appendChild(speedSlider);
-    container.appendChild(trigger);
+    panel.appendChild(closeBtn);
     container.appendChild(panel);
-
     document.body.appendChild(container);
   }
 
   function createUI() {
     const mount = document.querySelector("[data-chordpro-autoscroll]");
+    createFloatingControl();
     if (mount) {
-      createEmbeddedUI(mount);
-      return;
+      createMenuButton(mount);
+      container.hidden = true;
+    } else {
+      container.hidden = false;
     }
-    createFloatingUI();
+  }
+
+  function showControl() {
+    container.hidden = false;
+  }
+
+  function hideControl() {
+    stop();
+    container.hidden = true;
   }
 
   function updateBtn() {
@@ -119,21 +123,15 @@ const speedToSlider = (s) => Math.round(s / 5);
       btn.setAttribute("aria-label", "Pausar desplazamiento");
       btn.title = "Pausar desplazamiento";
       btn.querySelector(".autoscroll-icon").textContent = "⏸";
-      if (trigger) {
-        trigger.classList.add("playing");
-      }
     } else {
       btn.setAttribute("aria-pressed", "false");
       btn.classList.remove("active");
       btn.setAttribute("aria-label", "Iniciar desplazamiento");
       btn.title = "Iniciar desplazamiento";
       btn.querySelector(".autoscroll-icon").textContent = "▶";
-      if (trigger) {
-        trigger.classList.remove("playing");
-      }
     }
-    if (embeddedMount) {
-      const wrap = embeddedMount.closest(".chordpro-menu-wrap");
+    if (menuMount) {
+      const wrap = menuMount.closest(".chordpro-menu-wrap");
       const toggle = wrap ? wrap.querySelector(".chordpro-menu-toggle") : null;
       if (toggle) {
         toggle.classList.toggle("is-playing", state.enabled);
@@ -141,24 +139,12 @@ const speedToSlider = (s) => Math.round(s / 5);
     }
   }
 
-  function setPanelOpen(open) {
-    if (!trigger) return;
-    panel.hidden = !open;
-    trigger.setAttribute("aria-expanded", open ? "true" : "false");
-    container.classList.toggle("open", open);
-  }
-
-  function togglePanel() {
-    if (!trigger) return;
-    setPanelOpen(panel.hidden);
-  }
-
   function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
   function start() {
-    if (state.enabled) return;
+    if (rafId !== null) return;
     state.enabled = true;
     currentScrollY = window.scrollY;
     updateBtn();
@@ -188,7 +174,9 @@ const speedToSlider = (s) => Math.round(s / 5);
     if (!state.enabled) return;
 
     // Detectar fin de página
-    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 10;
+    const atBottom =
+      window.scrollY + window.innerHeight >=
+      document.documentElement.scrollHeight - 10;
     if (atBottom) {
       stop();
       return;
@@ -207,7 +195,7 @@ const speedToSlider = (s) => Math.round(s / 5);
     // Desplazar proporcional al tiempo y velocidad
     const pixelsToMove = state.speed * deltaTime;
     currentScrollY += pixelsToMove;
-    window.scrollTo(0, currentScrollY);
+    window.scrollTo({ top: currentScrollY, left: 0, behavior: "instant" });
 
     rafId = requestAnimationFrame(scrollLoop);
   }
@@ -220,9 +208,6 @@ const speedToSlider = (s) => Math.round(s / 5);
   }
 
   function initListeners() {
-    if (trigger) {
-      trigger.addEventListener("click", togglePanel);
-    }
     btn.addEventListener("click", toggle);
     speedSlider.addEventListener("input", (e) => {
       const sliderValue = parseFloat(e.target.value);
@@ -230,11 +215,6 @@ const speedToSlider = (s) => Math.round(s / 5);
       saveState();
     });
     window.addEventListener("wheel", onUserWheel, { passive: true });
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && trigger && !panel.hidden) {
-        setPanelOpen(false);
-      }
-    });
   }
 
   function init() {
@@ -243,6 +223,7 @@ const speedToSlider = (s) => Math.round(s / 5);
     updateBtn();
 
     if (state.enabled) {
+      showControl();
       start();
     }
   }

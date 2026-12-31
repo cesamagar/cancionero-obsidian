@@ -1167,8 +1167,11 @@
         return;
       }
 
-      if (button.hasAttribute("data-chordpro-print")) {
+      if (button.classList.contains("chordpro-menu-item")) {
         setMenuOpen(false);
+      }
+
+      if (button.hasAttribute("data-chordpro-print")) {
         openPrintDialog(block);
         return;
       }
