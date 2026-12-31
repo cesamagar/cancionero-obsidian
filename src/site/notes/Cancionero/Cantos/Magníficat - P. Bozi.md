@@ -10,6 +10,7 @@
 {title: Magníficat}
 {autor: Peter Bozi}
 
+{start_of_fullwith}
 {start_of_chorus}
 Pro[A]clama mi alma la gran[Em]deza del Se[A]ñor,
 se a[G]legra mi espíritu en [D]Dios, mi salvador;
@@ -21,6 +22,7 @@ porque ha mi[A]rado la humilla[Em]ción de su es[D]clava.
 [*-][A] [Em]
 	[D] [A]
 {cb_end}
+{end_of_fullwith}
 
 {c: Si se hace la melodía inicial se omite la primera estrofa}
 + Proclama mi alma la grandeza del Señor,
@@ -48,11 +50,13 @@ porque ha mi[A]rado la humilla[Em]ción de su es[D]clava.
 - Como era en el princiio, ahora y siempre,
 	Por los siglos de los siglos. Amén.
 
+{start_of_fullwith}
 {start_of_chorus}
 Pro[A]clama mi alma la gran[Em]deza del Se[A]ñor,
 se a[G]legra mi espíritu en [D]Dios, mi salvador;
 porque ha mi[A]rado la humilla[Em]ción de su es[D]clava.
 {end_of_chorus}
+{end_of_fullwith}
 
 ```
 
