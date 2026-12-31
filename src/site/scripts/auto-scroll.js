@@ -29,12 +29,53 @@ const speedToSlider = (s) => Math.round(s / 5);
     }
   }
 
-  let container, trigger, panel, btn, speedSlider;
+  let container, trigger = null, panel, btn, speedSlider;
+  let embeddedMount = null;
   let rafId = null;
   let lastTime = null;
   let currentScrollY = window.scrollY; // posición acumulada en punto flotante
 
-  function createUI() {
+  function createControls() {
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "autoscroll-btn";
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-label", "Iniciar desplazamiento");
+    btn.title = "Iniciar desplazamiento";
+    btn.innerHTML = '<span class="autoscroll-icon">▶</span>';
+
+    speedSlider = document.createElement("input");
+    speedSlider.type = "range";
+    speedSlider.min = 1;
+    speedSlider.max = 10;
+    speedSlider.step = 1;
+    speedSlider.value = speedToSlider(state.speed);
+    speedSlider.className = "autoscroll-speed";
+    speedSlider.title = "Velocidad de desplazamiento";
+    speedSlider.setAttribute("aria-label", "Velocidad de desplazamiento");
+  }
+
+  function createEmbeddedUI(mount) {
+    embeddedMount = mount;
+    container = document.createElement("div");
+    container.className = "autoscroll-control autoscroll-control--embedded";
+
+    const label = document.createElement("div");
+    label.className = "autoscroll-label";
+    label.textContent = "Desplazamiento";
+
+    panel = document.createElement("div");
+    panel.className = "autoscroll-panel";
+
+    createControls();
+    panel.appendChild(btn);
+    panel.appendChild(speedSlider);
+    container.appendChild(label);
+    container.appendChild(panel);
+    mount.appendChild(container);
+  }
+
+  function createFloatingUI() {
     container = document.createElement("div");
     container.className = "autoscroll-control";
 
@@ -53,30 +94,22 @@ const speedToSlider = (s) => Math.round(s / 5);
     panel.className = "autoscroll-panel";
     panel.hidden = true;
 
-    btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "autoscroll-btn";
-    btn.setAttribute("aria-pressed", "false");
-    btn.setAttribute("aria-label", "Iniciar desplazamiento");
-    btn.title = "Iniciar desplazamiento";
-    btn.innerHTML = '<span class="autoscroll-icon">▶</span>';
-
-    speedSlider = document.createElement("input");
-    speedSlider.type = "range";
-    speedSlider.min = 1;
-    speedSlider.max = 10;
-    speedSlider.step = 1;
-    speedSlider.value = speedToSlider(state.speed);
-    speedSlider.className = "autoscroll-speed";
-    speedSlider.title = "Velocidad de desplazamiento";
-    speedSlider.setAttribute("aria-label", "Velocidad de desplazamiento");
-
+    createControls();
     panel.appendChild(btn);
     panel.appendChild(speedSlider);
     container.appendChild(trigger);
     container.appendChild(panel);
 
     document.body.appendChild(container);
+  }
+
+  function createUI() {
+    const mount = document.querySelector("[data-chordpro-autoscroll]");
+    if (mount) {
+      createEmbeddedUI(mount);
+      return;
+    }
+    createFloatingUI();
   }
 
   function updateBtn() {
@@ -86,24 +119,37 @@ const speedToSlider = (s) => Math.round(s / 5);
       btn.setAttribute("aria-label", "Pausar desplazamiento");
       btn.title = "Pausar desplazamiento";
       btn.querySelector(".autoscroll-icon").textContent = "⏸";
-      trigger.classList.add("playing");
+      if (trigger) {
+        trigger.classList.add("playing");
+      }
     } else {
       btn.setAttribute("aria-pressed", "false");
       btn.classList.remove("active");
       btn.setAttribute("aria-label", "Iniciar desplazamiento");
       btn.title = "Iniciar desplazamiento";
       btn.querySelector(".autoscroll-icon").textContent = "▶";
-      trigger.classList.remove("playing");
+      if (trigger) {
+        trigger.classList.remove("playing");
+      }
+    }
+    if (embeddedMount) {
+      const wrap = embeddedMount.closest(".chordpro-menu-wrap");
+      const toggle = wrap ? wrap.querySelector(".chordpro-menu-toggle") : null;
+      if (toggle) {
+        toggle.classList.toggle("is-playing", state.enabled);
+      }
     }
   }
 
   function setPanelOpen(open) {
+    if (!trigger) return;
     panel.hidden = !open;
     trigger.setAttribute("aria-expanded", open ? "true" : "false");
     container.classList.toggle("open", open);
   }
 
   function togglePanel() {
+    if (!trigger) return;
     setPanelOpen(panel.hidden);
   }
 
@@ -174,7 +220,9 @@ const speedToSlider = (s) => Math.round(s / 5);
   }
 
   function initListeners() {
-    trigger.addEventListener("click", togglePanel);
+    if (trigger) {
+      trigger.addEventListener("click", togglePanel);
+    }
     btn.addEventListener("click", toggle);
     speedSlider.addEventListener("input", (e) => {
       const sliderValue = parseFloat(e.target.value);
@@ -183,7 +231,7 @@ const speedToSlider = (s) => Math.round(s / 5);
     });
     window.addEventListener("wheel", onUserWheel, { passive: true });
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !panel.hidden) {
+      if (e.key === "Escape" && trigger && !panel.hidden) {
         setPanelOpen(false);
       }
     });

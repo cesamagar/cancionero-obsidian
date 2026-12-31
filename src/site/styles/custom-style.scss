@@ -191,6 +191,31 @@ body {
   cursor: pointer;
 }
 
+.autoscroll-control--embedded {
+  position: static;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.4rem;
+  z-index: auto;
+  font-size: 0.9rem;
+}
+
+.autoscroll-control--embedded .autoscroll-label {
+  font-weight: 600;
+  color: var(--text-normal, inherit);
+}
+
+.autoscroll-control--embedded .autoscroll-panel {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
 @media (max-width: 640px) {
   .autoscroll-control {
     bottom: 0.5rem;

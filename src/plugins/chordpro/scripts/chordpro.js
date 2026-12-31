@@ -3,6 +3,7 @@
 
   var chordSheet = window.ChordSheetJS;
   var chordLayout = window.ChordProLayout;
+  var menuSequence = 0;
 
   function formatOffset(offset) {
     if (offset === 0) {
@@ -150,9 +151,40 @@
     );
     toolbar.appendChild(offsetLabel);
 
+    var menuId = "chordpro-menu-" + (++menuSequence);
+    var menuWrap = document.createElement("div");
+    menuWrap.className = "chordpro-menu-wrap";
+
+    var menuButton = document.createElement("button");
+    menuButton.type = "button";
+    menuButton.className = "chordpro-btn chordpro-menu-toggle";
+    menuButton.title = "Opciones";
+    menuButton.setAttribute("aria-label", "Abrir menú de opciones");
+    menuButton.setAttribute("aria-haspopup", "true");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-controls", menuId);
+    menuButton.setAttribute("data-chordpro-menu-toggle", "");
+    menuButton.innerHTML =
+      '<svg class="chordpro-menu-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+
+    var menu = document.createElement("div");
+    menu.id = menuId;
+    menu.className = "chordpro-menu";
+    menu.hidden = true;
+
+    var autoscrollMount = document.createElement("div");
+    autoscrollMount.className = "chordpro-menu-autoscroll";
+    autoscrollMount.setAttribute("data-chordpro-autoscroll", "");
+    menu.appendChild(autoscrollMount);
+
+    var separator = document.createElement("div");
+    separator.className = "chordpro-menu-separator";
+    separator.setAttribute("role", "separator");
+    menu.appendChild(separator);
+
     var printButton = document.createElement("button");
     printButton.type = "button";
-    printButton.className = "chordpro-btn chordpro-btn--print";
+    printButton.className = "chordpro-menu-item chordpro-menu-item--print";
     printButton.title = "Imprimir sólo este bloque ChordPro en PDF";
     printButton.setAttribute(
       "aria-label",
@@ -160,8 +192,12 @@
     );
     printButton.setAttribute("data-chordpro-print", "");
     printButton.innerHTML =
-      '<svg class="chordpro-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
-    toolbar.appendChild(printButton);
+      '<svg class="chordpro-menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Imprimir</span>';
+    menu.appendChild(printButton);
+
+    menuWrap.appendChild(menuButton);
+    menuWrap.appendChild(menu);
+    toolbar.appendChild(menuWrap);
 
     return offsetLabel;
   }
@@ -1095,13 +1131,44 @@
       }
     }
 
+    var menu = toolbar.querySelector(".chordpro-menu");
+    var menuButton = toolbar.querySelector(".chordpro-menu-toggle");
+
+    function setMenuOpen(open) {
+      if (!menu || !menuButton) {
+        return;
+      }
+      menu.hidden = !open;
+      menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    document.addEventListener("click", function (event) {
+      if (menu && !menu.hidden && !toolbar.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (menu && !menu.hidden && event.key === "Escape") {
+        setMenuOpen(false);
+        if (menuButton) {
+          menuButton.focus();
+        }
+      }
+    });
+
     toolbar.addEventListener("click", function (event) {
       var button = event.target.closest("button");
       if (!button || !toolbar.contains(button)) {
         return;
       }
 
+      if (button.hasAttribute("data-chordpro-menu-toggle")) {
+        setMenuOpen(menu ? menu.hidden : false);
+        return;
+      }
+
       if (button.hasAttribute("data-chordpro-print")) {
+        setMenuOpen(false);
         openPrintDialog(block);
         return;
       }
