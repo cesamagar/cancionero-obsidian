@@ -4,6 +4,84 @@
   var chordSheet = window.ChordSheetJS;
   var chordLayout = window.ChordProLayout;
   var menuSequence = 0;
+  var NOTE_NAMES = {
+    C: "Do",
+    D: "Re",
+    E: "Mi",
+    F: "Fa",
+    G: "Sol",
+    A: "La",
+    B: "Si",
+  };
+  var NOTATION_STORAGE_KEY = "cancionero-chordpro-notation";
+
+  function translateChordPart(part) {
+    var match = /^([A-G])([#b♭♯]?)(.*)$/.exec(part);
+    if (!match) {
+      return part;
+    }
+    return NOTE_NAMES[match[1]] + match[2] + match[3];
+  }
+
+  function translateChordName(chord) {
+    return String(chord)
+      .split("/")
+      .map(translateChordPart)
+      .join("/");
+  }
+
+  function applyChordNotation(output, notation) {
+    if (notation !== "spanish") {
+      return;
+    }
+    output.querySelectorAll(".chord").forEach(function (chord) {
+      var text = chord.textContent.trim();
+      if (text) {
+        chord.textContent = translateChordName(text);
+      }
+    });
+  }
+
+  function loadChordNotation() {
+    try {
+      return window.localStorage.getItem(NOTATION_STORAGE_KEY) === "spanish"
+        ? "spanish"
+        : "american";
+    } catch (error) {
+      return "american";
+    }
+  }
+
+  function saveChordNotation(notation) {
+    try {
+      window.localStorage.setItem(NOTATION_STORAGE_KEY, notation);
+    } catch (error) {
+      // ignore
+    }
+  }
+
+  function updateNotationButton(button, notation) {
+    if (!button) {
+      return;
+    }
+    var isSpanish = notation === "spanish";
+    var label = button.querySelector("[data-chordpro-notation-label]");
+    if (label) {
+      label.textContent = isSpanish
+        ? "Acordes: Español"
+        : "Acordes: Americano";
+    }
+    var action = isSpanish
+      ? "Cambiar a nomenclatura americana (C, D, E…)"
+      : "Cambiar a nomenclatura española (Do, Re, Mi…)";
+    button.title = action;
+    button.setAttribute(
+      "aria-label",
+      (isSpanish ? "Acordes: Español" : "Acordes: Americano") +
+        ". " +
+        action,
+    );
+  }
 
   function formatOffset(offset) {
     if (offset === 0) {
@@ -181,6 +259,16 @@
     separator.className = "chordpro-menu-separator";
     separator.setAttribute("role", "separator");
     menu.appendChild(separator);
+
+    var notationButton = document.createElement("button");
+    notationButton.type = "button";
+    notationButton.className =
+      "chordpro-menu-item chordpro-menu-item--notation";
+    notationButton.setAttribute("data-chordpro-notation-toggle", "");
+    notationButton.innerHTML =
+      '<svg class="chordpro-menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span data-chordpro-notation-label>Acordes: Americano</span>';
+    updateNotationButton(notationButton, "american");
+    menu.appendChild(notationButton);
 
     var exportSection = document.createElement("div");
     exportSection.className = "chordpro-menu-section";
@@ -1168,6 +1256,7 @@
 
     var source = block.getAttribute("data-chordpro") || "";
     var offset = 0;
+    var notation = loadChordNotation();
 
     function paint() {
       try {
@@ -1186,6 +1275,7 @@
           row.classList.toggle("chordpro-row--chords-only", hasChord && !hasLyrics);
         });
         markCommentRows(output);
+        applyChordNotation(output, notation);
         block.dataset.chordproReady = "true";
         toolbar.hidden = false;
         if (offsetLabel) {
@@ -1203,6 +1293,10 @@
 
     var menu = toolbar.querySelector(".chordpro-menu");
     var menuButton = toolbar.querySelector(".chordpro-menu-toggle");
+    var notationButton = toolbar.querySelector(
+      "[data-chordpro-notation-toggle]",
+    );
+    updateNotationButton(notationButton, notation);
 
     function setMenuOpen(open) {
       if (!menu || !menuButton) {
@@ -1248,6 +1342,14 @@
 
       if (button.hasAttribute("data-chordpro-download")) {
         downloadChordproSource(block);
+        return;
+      }
+
+      if (button.hasAttribute("data-chordpro-notation-toggle")) {
+        notation = notation === "spanish" ? "american" : "spanish";
+        saveChordNotation(notation);
+        updateNotationButton(notationButton, notation);
+        paint();
         return;
       }
 
