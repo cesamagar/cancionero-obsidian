@@ -182,6 +182,19 @@
     separator.setAttribute("role", "separator");
     menu.appendChild(separator);
 
+    var downloadButton = document.createElement("button");
+    downloadButton.type = "button";
+    downloadButton.className = "chordpro-menu-item chordpro-menu-item--download";
+    downloadButton.title = "Descargar fuente ChordPro original (.cho)";
+    downloadButton.setAttribute(
+      "aria-label",
+      "Descargar fuente ChordPro original (.cho)",
+    );
+    downloadButton.setAttribute("data-chordpro-download", "");
+    downloadButton.innerHTML =
+      '<svg class="chordpro-menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Descargar ChordPro</span>';
+    menu.appendChild(downloadButton);
+
     var printButton = document.createElement("button");
     printButton.type = "button";
     printButton.className = "chordpro-menu-item chordpro-menu-item--print";
@@ -1082,6 +1095,46 @@
     }
   }
 
+  function slugifyFilename(text) {
+    return (
+      String(text || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "cancion"
+    );
+  }
+
+  function getSongTitle(block) {
+    var title = block.querySelector(".chordpro-print-title");
+    if (title && title.textContent.trim()) {
+      return title.textContent.trim();
+    }
+    var heading = document.querySelector(".content h1");
+    if (heading && heading.textContent.trim()) {
+      return heading.textContent.trim();
+    }
+    return "cancion";
+  }
+
+  function downloadChordproSource(block) {
+    var source = block.getAttribute("data-chordpro") || "";
+    var filename = slugifyFilename(getSongTitle(block)) + ".cho";
+    var blob = new Blob([source], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.hidden = true;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+  }
+
   function initBlock(block) {
     if (block.dataset.chordproReady === "true") {
       return;
@@ -1173,6 +1226,11 @@
 
       if (button.hasAttribute("data-chordpro-print")) {
         openPrintDialog(block);
+        return;
+      }
+
+      if (button.hasAttribute("data-chordpro-download")) {
+        downloadChordproSource(block);
         return;
       }
 
