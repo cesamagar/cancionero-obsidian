@@ -40,12 +40,6 @@ porque ha mi[A]rado la humilla[Em]ción de su es[D]clava.
 - a los hambrientos los solma de bienes
 	y a los ricos los despide vacíos.
 
-{cb_start}
-[*+][A] [Em]
-[*-][A] [Em]
-	[D] [A]
-{cb_end}
-
 + Auxilia a Israel, su siervo, aordándose de la misericordia
 - como lo había prometido a nuestros padres
 	en favor de Abraham y su descendencia por siempre.
