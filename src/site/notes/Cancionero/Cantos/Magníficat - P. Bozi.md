@@ -22,9 +22,10 @@ porque ha mi[A]rado la humilla[Em]ción de su es[D]clava.
 [*-][A] [Em]
 	[D] [A]
 {cb_end}
-{end_of_fullwidth}
 
 {c: Si se hace la melodía inicial se omite la primera estrofa}
+{end_of_fullwidth}
+
 + Proclama mi alma la grandeza del Señor,
 - se alegra mi esíritu en Dios mi salvador;
 	porque ha mirado la humillación de su esclava.
