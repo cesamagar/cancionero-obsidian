@@ -52,9 +52,7 @@ porque ha mi[A]rado la humilla[Em]ción de su es[D]clava.
 
 {start_of_fullwidth}
 {start_of_chorus}
-Pro[A]clama mi alma la gran[Em]deza del Se[A]ñor,
-se a[G]legra mi espíritu en [D]Dios, mi salvador;
-porque ha mi[A]rado la humilla[Em]ción de su es[D]clava.
+Pro[A]clama mi alma...
 {end_of_chorus}
 {end_of_fullwidth}
 
